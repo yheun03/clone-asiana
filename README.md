@@ -25,6 +25,18 @@ npm run generate
 
 `build`는 `.output/server/index.mjs`를 생성하는 SSR 서버 빌드이며 `node .output/server/index.mjs`로 실행합니다. 정적 호스팅은 `generate`의 `.output/public/`을 사용합니다.
 
+## GitHub Pages 배포
+
+```sh
+npm run deploy
+```
+
+현재 로컬 소스를 `/cloneAsiana/` 경로로 정적 빌드하고 `yheun03/cloneAsiana`의 `gh-pages` 브랜치에 업로드합니다. 최초 배포 시 Pages 소스도 해당 브랜치로 연결합니다. Git 원격 저장소 쓰기 권한과 [GitHub CLI](https://cli.github.com/) 로그인이 필요합니다. 인증이 안 되어 있다면 `gh auth login`을 먼저 실행합니다.
+
+배포 주소: [https://yheun03.github.io/cloneAsiana/](https://yheun03.github.io/cloneAsiana/)
+
+공개 업로드 없이 배포용 빌드만 검사하려면 `npm run generate:pages`를 실행합니다. 빌드 결과는 `.output/public/`이며 `.nojekyll`과 직접 주소 진입용 `404.html`을 포함합니다. GitHub Pages에서 동적 예약 상세 주소를 직접 열면 HTTP 상태는 404일 수 있지만 클라이언트 라우터가 해당 화면을 표시합니다.
+
 ## 기술과 구조
 
 Vue 3, Nuxt 4, Nuxt 내부 Vite 빌더, TypeScript strict, SCSS, Pinia를 사용합니다. 저장소 루트를 앱 루트로 유지합니다.

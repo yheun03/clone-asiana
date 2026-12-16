@@ -14,23 +14,28 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "npm run test:unit && npm run typecheck && npm run lint && npm run build",
-    "test:unit": "vitest run"
+    "test:unit": "vitest run",
+    "generate:pages": "node scripts/deploy.ts --build-only",
+    "deploy": "node scripts/deploy.ts"
   },
   "dependencies": {
+    "@pinia/nuxt": "^0.11.0",
     "nuxt": "^4.7.1",
-    "vue": "^3.5.0",
-    "vue-router": "^5.5.3",
     "pinia": "^3.0.0",
-    "@pinia/nuxt": "^0.11.0"
+    "vue": "^3.5.0",
+    "vue-router": "^5.5.3"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.0.0",
+    "@types/gh-pages": "^6.1.0",
+    "@types/node": "^24.19.5",
     "eslint": "^10.17.0",
-    "typescript": "^5.9.0",
-    "vue-tsc": "^3.0.0",
-    "sass": "^1.89.0",
+    "gh-pages": "^6.3.0",
     "prettier": "^3.0.0",
-    "vitest": "^4.0.0"
+    "sass": "^1.89.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0",
+    "vue-tsc": "^3.0.0"
   },
   "engines": {
     "node": ">=24.19.0"
