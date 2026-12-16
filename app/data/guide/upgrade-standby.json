@@ -1,0 +1,44 @@
+{
+  "slug": "upgrade-standby",
+  "title": "업그레이드 스탠바이",
+  "section": "여행",
+  "group": "유료 부가서비스",
+  "source": "https://flyasiana.com/C/KR/KO/contents/upgrade-standby",
+  "intro": "대상 항공편의 좌석 업그레이드 신청 절차를 살펴보세요.",
+  "tabs": [
+    {
+      "label": "업그레이드 스탠바이",
+      "sections": [
+        {
+          "title": "서비스 개요",
+          "text": "예약 상황에 따라 선정된 항공편의 업그레이드를 신청하는 서비스입니다. 서비스 운영 기간과 대상 조건을 공식 안내에서 확인해 주세요.",
+          "images": [
+            {
+              "file": "img_ugiu_info.jpg",
+              "alt": "업그레이드 스탠바이 서비스 안내"
+            }
+          ]
+        },
+        {
+          "title": "신청 절차",
+          "steps": [
+            "대상 예약 확인",
+            "가격과 제공 서비스 확인",
+            "업그레이드 신청",
+            "출발 전 확정 여부 확인"
+          ]
+        },
+        {
+          "title": "유의사항",
+          "text": "신청이 좌석 확정을 의미하지 않습니다. 확정 여부와 제공 서비스 범위, 환불 조건을 반드시 확인해 주세요.",
+          "links": [
+            {
+              "label": "예약 내역 확인",
+              "to": "/guide/reservations"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

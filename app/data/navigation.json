@@ -454,5 +454,13 @@
     "group": "유료 부가서비스",
     "source": "https://flyasiana.com/C/KR/KO/contents/front-zone",
     "path": "/guide/front-zone"
+  },
+  {
+    "slug": "upgrade-standby",
+    "title": "업그레이드 스탠바이",
+    "section": "여행",
+    "group": "유료 부가서비스",
+    "source": "https://flyasiana.com/C/KR/KO/contents/upgrade-standby",
+    "path": "/guide/upgrade-standby"
   }
 ]
