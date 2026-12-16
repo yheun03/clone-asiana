@@ -446,5 +446,13 @@
     "group": "유료 부가서비스",
     "source": "https://flyasiana.com/C/KR/KO/contents/duo-seat",
     "path": "/guide/duo-seat"
+  },
+  {
+    "slug": "front-zone",
+    "title": "프런트 존",
+    "section": "여행",
+    "group": "유료 부가서비스",
+    "source": "https://flyasiana.com/C/KR/KO/contents/front-zone",
+    "path": "/guide/front-zone"
   }
 ]

@@ -1,0 +1,46 @@
+{
+  "slug": "front-zone",
+  "title": "프런트 존",
+  "section": "여행",
+  "group": "유료 부가서비스",
+  "source": "https://flyasiana.com/C/KR/KO/contents/front-zone",
+  "intro": "이코노미 앞쪽 구역의 좌석에서 여행을 시작하세요.",
+  "tabs": [
+    {
+      "label": "프런트 존",
+      "sections": [
+        {
+          "title": "프런트 존 안내",
+          "text": "이코노미 클래스 앞 구역에 위치하여 도착 후 이동에 편리한 좌석 상품입니다.",
+          "images": [
+            {
+              "file": "63123fc3-f6c4-403a-8e0b-1429e5c921d5.jpeg",
+              "alt": "프런트 존 좌석 안내"
+            }
+          ]
+        },
+        {
+          "title": "구매와 배정 안내",
+          "table": {
+            "headers": ["구분", "확인 내용"],
+            "rows": [
+              ["사전 구매", "예약 항공편에서 좌석과 가격 확인"],
+              ["체크인 시점", "잔여 좌석과 배정 가능 여부 확인"],
+              ["일정 변경", "재배정과 환불 조건 확인"]
+            ]
+          },
+          "links": [
+            {
+              "label": "예약 조회",
+              "to": "/guide/reservations"
+            },
+            {
+              "label": "사전 좌석 배정",
+              "to": "/guide/advance-seats"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
