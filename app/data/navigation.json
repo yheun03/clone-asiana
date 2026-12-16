@@ -350,5 +350,13 @@
     "group": "기내에서",
     "source": "https://flyasiana.com/C/KR/KO/contents/contents",
     "path": "/guide/entertainment"
+  },
+  {
+    "slug": "cabin-etiquette",
+    "title": "기내환경 및 에티켓",
+    "section": "여행",
+    "group": "기내에서",
+    "source": "https://flyasiana.com/C/KR/KO/contents/in-flight-health",
+    "path": "/guide/cabin-etiquette"
   }
 ]
