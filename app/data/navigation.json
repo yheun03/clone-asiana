@@ -126,5 +126,13 @@
     "group": "체크인 안내",
     "source": "https://flyasiana.com/C/KR/KO/contents/kiosk-self-check-in",
     "path": "/guide/airport-check-in"
+  },
+  {
+    "slug": "exit-seat",
+    "title": "국내선 비상구 우선 배정",
+    "section": "여행 준비",
+    "group": "체크인 안내",
+    "source": "https://flyasiana.com/C/KR/KO/contents/exit-check-in",
+    "path": "/guide/exit-seat"
   }
 ]
