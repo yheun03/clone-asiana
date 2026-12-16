@@ -414,5 +414,13 @@
     "group": "항공기 정보",
     "source": "https://flyasiana.com/C/KR/KO/contents/a321-neo",
     "path": "/guide/a321-neo"
+  },
+  {
+    "slug": "a321-200",
+    "title": "A321-200",
+    "section": "여행",
+    "group": "항공기 정보",
+    "source": "https://flyasiana.com/C/KR/KO/contents/a321-100-200",
+    "path": "/guide/a321-200"
   }
 ]
