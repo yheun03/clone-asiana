@@ -1,0 +1,38 @@
+{
+  "slug": "find-mileage",
+  "title": "내 마일리지 찾기",
+  "section": "아시아나클럽",
+  "group": "회원제도",
+  "source": "https://flyasiana.com/C/KR/KO/contents/merge-member",
+  "intro": "회원번호를 정리하고 연락처 정보를 최신 상태로 관리하세요.",
+  "tabs": [
+    {
+      "label": "내 마일리지 찾기",
+      "sections": [
+        {
+          "title": "회원번호 통합 신청",
+          "text": "여러 회원번호를 보유한 경우 본인 확인과 통합 대상 조회를 거쳐 신청할 수 있습니다.",
+          "steps": ["본인 확인", "통합 대상 회원번호 조회", "통합 내용 확인", "신청 결과 확인"],
+          "images": [
+            {
+              "file": "5f64fccd-5ed2-4609-a843-71743652acb6.png",
+              "alt": "회원번호 통합 안내"
+            }
+          ]
+        },
+        {
+          "title": "연락처 업데이트",
+          "text": "연락처 조회와 변경 절차를 확인하세요. 데모 입력은 서버로 전송되거나 저장되지 않습니다.",
+          "links": [
+            {
+              "label": "데모 회원 정보 보기",
+              "to": "/my-asiana?tab=profile"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hero": "findMileage.jpg",
+  "widget": "merge"
+}

@@ -502,5 +502,13 @@
     "group": "회원제도",
     "source": "https://flyasiana.com/C/KR/KO/contents/newsletter",
     "path": "/guide/special-programs"
+  },
+  {
+    "slug": "find-mileage",
+    "title": "내 마일리지 찾기",
+    "section": "아시아나클럽",
+    "group": "회원제도",
+    "source": "https://flyasiana.com/C/KR/KO/contents/merge-member",
+    "path": "/guide/find-mileage"
   }
 ]
