@@ -526,5 +526,13 @@
     "group": "마일리지적립",
     "source": "https://flyasiana.com/C/KR/KO/contents/information-on-earning-star-alliance-miles",
     "path": "/guide/partner-mileage"
+  },
+  {
+    "slug": "earn-partners",
+    "title": "마일리지 적립 제휴사",
+    "section": "아시아나클럽",
+    "group": "마일리지적립",
+    "source": "https://flyasiana.com/C/KR/KO/club/earn-mileage-mall?menuId=CM201802220000728447",
+    "path": "/guide/earn-partners"
   }
 ]
