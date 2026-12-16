@@ -110,7 +110,7 @@ function selectTab(index: number) {
               :key="airport.code"
               :value="airport.code"
             >
-              {{ airport.city }} {{ airport.code }}
+              {{ airport.code }} {{ airport.city }}
             </option>
           </select>
           <img
@@ -139,7 +139,7 @@ function selectTab(index: number) {
               :key="airport.code"
               :value="airport.code"
             >
-              {{ airport.city }} {{ airport.code }}
+              {{ airport.code }} {{ airport.city }}
             </option>
           </select>
           <img

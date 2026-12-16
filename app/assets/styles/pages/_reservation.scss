@@ -1,6 +1,7 @@
 @use '../abstracts/variables' as *;
 
 .app-button {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -50,6 +51,9 @@
   line-height: 1.7;
 }
 .reservation-page__toolbar {
+  > button {
+    flex-shrink: 0;
+  }
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -170,10 +174,12 @@
 }
 .flight-dates {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(76px, 1fr));
+  overflow-x: auto;
   margin: 48px 0 24px;
   border-bottom: 1px solid #999;
   button {
+    white-space: nowrap;
     min-height: 76px;
     padding: 14px 4px;
     border: 1px solid #eee;

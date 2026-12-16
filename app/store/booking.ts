@@ -35,41 +35,70 @@ export const useBookingStore = defineStore('booking', () => {
       ((outbound.value?.price ?? 0) + (trip.value === 'round' ? (inbound.value?.price ?? 0) : 0)) *
       adults.value,
   )
-  const passengerComplete = computed(
-    () =>
+  const passengerComplete = computed(() => {
+    const cutoff = new Date()
+    cutoff.setUTCFullYear(cutoff.getUTCFullYear() - 12)
+    const maximum = cutoff.toISOString().slice(0, 10)
+    return (
       passengers.value.length === adults.value &&
       passengers.value.every(
         (item) =>
-          /^[A-Z -]+$/.test(item.lastName) &&
-          /^[A-Z -]+$/.test(item.firstName) &&
-          Boolean(item.birthDate && item.gender && item.nationality),
+          /^[A-Z]+(?:[ -][A-Z]+)*$/.test(item.lastName) &&
+          /^[A-Z]+(?:[ -][A-Z]+)*$/.test(item.firstName) &&
+          /^\d{4}-\d{2}-\d{2}$/.test(item.birthDate) &&
+          item.birthDate >= '1900-01-01' &&
+          item.birthDate <= maximum &&
+          ['M', 'F'].includes(item.gender) &&
+          ['KR', 'JP', 'US', 'CN', 'GB'].includes(item.nationality),
       ) &&
-      Boolean(contact.value.email && contact.value.phone && passengerConsent.value),
-  )
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.value.email) &&
+      /^[0-9+ -]{8,20}$/.test(contact.value.phone) &&
+      passengerConsent.value
+    )
+  })
 
   // 실제 운항 스케줄과 운임이 아닌 퍼블리싱용 예제입니다.
-  const flights = computed<Flight[]>(() => {
-    if (!route.value) return []
-    return fixture.flights.map((item, index) => ({
-      id: item.id,
-      departure: item.departure,
-      arrival: ['11:20', '15:40', '20:50'][index] ?? '20:50',
-      duration: route.value!.duration,
-      aircraft: item.aircraft,
-      economy: route.value!.economy + item.extra,
-      business: route.value!.business + item.extra,
-      seats: item.seats,
-    }))
-  })
+  function createFlights(reverse: boolean): Flight[] {
+    const currentRoute = route.value
+    if (!currentRoute) return []
+    const originOffset = fixture.airports.find((item) => item.code === origin.value)?.utcOffset ?? 9
+    const destinationOffset =
+      fixture.airports.find((item) => item.code === destination.value)?.utcOffset ?? 9
+    const timeDifference = (destinationOffset - originOffset) * (reverse ? -60 : 60)
+    return fixture.flights.map((item) => {
+      const [hour = 0, minute = 0] = item.departure.split(':').map(Number)
+      const arrivalMinutes = hour * 60 + minute + currentRoute.durationMinutes + timeDifference
+      const localMinutes = ((arrivalMinutes % 1440) + 1440) % 1440
+      return {
+        id: item.id,
+        departure: item.departure,
+        arrival: `${String(Math.floor(localMinutes / 60)).padStart(2, '0')}:${String(localMinutes % 60).padStart(2, '0')}`,
+        dayOffset: Math.floor(arrivalMinutes / 1440),
+        duration: currentRoute.duration,
+        aircraft: item.aircraft,
+        economy: currentRoute.economy + item.extra,
+        business: currentRoute.business + item.extra,
+        seats: item.seats,
+      }
+    })
+  }
+  const flights = computed(() => createFlights(false))
+  const returnFlights = computed(() => createFlights(true))
 
   function clearSelection() {
     outbound.value = null
     inbound.value = null
     passengers.value = []
+    contact.value = { email: '', phone: '' }
     passengerConsent.value = false
   }
 
+  watch([origin, destination, trip, departDate, returnDate, adults, cabin], clearSelection, {
+    flush: 'sync',
+  })
+
   function selectFlight(leg: 'outbound' | 'inbound', flight: Flight, fare: 'economy' | 'business') {
+    if (flight.seats < adults.value) return
     const selection = { flight, cabin: fare, price: flight[fare] }
     if (leg === 'outbound') outbound.value = selection
     else inbound.value = selection
@@ -143,6 +172,7 @@ export const useBookingStore = defineStore('booking', () => {
     currentReservationId,
     route,
     flights,
+    returnFlights,
     selected,
     total,
     passengerComplete,

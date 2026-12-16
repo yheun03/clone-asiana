@@ -41,8 +41,7 @@ const segments = computed(() => [
       class="flight-itinerary__segment"
     >
       <header>
-        <strong>{{ segment.label }}</strong
-        ><span>{{ segment.date }}</span
+        <strong>{{ segment.label }}</strong><span>{{ segment.date }}</span
         ><span>{{ segment.selection?.cabin === 'business' ? '비즈니스' : '이코노미' }}</span>
       </header>
       <div class="flight-itinerary__route">
@@ -52,13 +51,19 @@ const segments = computed(() => [
           <b>{{ segment.selection?.flight.departure }}</b>
         </div>
         <div class="flight-itinerary__airline">
-          <span>{{ segment.selection?.flight.id }}</span
-          ><i /><small>{{ segment.selection?.flight.duration }} / 직항</small>
+          <span>{{ segment.selection?.flight.id }}</span><i /><small
+            >{{ segment.selection?.flight.duration }} / 직항</small
+          >
         </div>
         <div>
           <strong>{{ segment.destination }}</strong>
           <p>{{ city(segment.destination) }}</p>
-          <b>{{ segment.selection?.flight.arrival }}</b>
+          <b
+            >{{ segment.selection?.flight.arrival
+            }}<small v-if="segment.selection?.flight.dayOffset">
+              +{{ segment.selection.flight.dayOffset }}일</small
+            ></b
+          >
         </div>
       </div>
       <footer>{{ segment.selection?.flight.aircraft }} / 퍼블리싱용 예제 항공편</footer>

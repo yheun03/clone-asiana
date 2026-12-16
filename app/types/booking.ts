@@ -9,6 +9,7 @@ export interface Flight {
   id: string
   departure: string
   arrival: string
+  dayOffset?: number
   duration: string
   aircraft: string
   economy: number

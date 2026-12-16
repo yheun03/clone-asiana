@@ -177,6 +177,26 @@
     }
   }
 }
+.booking__dates {
+  display: flex;
+  gap: 12px;
+  flex: 2;
+  min-width: 0;
+  .booking__field {
+    padding: 0 2px 7px;
+  }
+  span {
+    color: #777;
+    font-size: 11px;
+  }
+  input {
+    padding-right: 0;
+  }
+}
+.booking__field:focus-within {
+  border-color: $booking-red;
+}
+
 .integration-banner {
   margin-top: 32px;
   border-radius: 16px;
@@ -386,6 +406,26 @@
   }
 }
 @media (max-width: 1200px) {
+  .booking__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    position: relative;
+    gap: 16px 28px;
+  }
+  .booking__swap {
+    position: absolute;
+    left: calc(50% - 14px);
+    top: 12px;
+    z-index: 1;
+  }
+  .booking__dates,
+  .booking__submit {
+    grid-column: 1 / -1;
+  }
+  .booking__field:first-child {
+    margin-right: 16px;
+  }
+
   .page-width {
     width: 90%;
   }
@@ -403,7 +443,7 @@
       font-size: 12px;
     }
     &__fields {
-      gap: 10px;
+      gap: 16px 28px;
     }
     &__submit {
       padding-inline: 16px;
@@ -458,7 +498,7 @@
       }
     }
     &__dropdown {
-      top: 142px;
+      top: 100%;
       padding: 24px;
       gap: 12px;
     }
@@ -500,7 +540,7 @@
     &__fields {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 12px 28px;
       position: relative;
     }
     &__swap {
@@ -631,6 +671,26 @@
     }
     &__close {
       flex-shrink: 0;
+    }
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .site-header__main {
+    height: auto;
+    flex-wrap: wrap;
+    padding-top: 12px;
+  }
+  .site-header nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    margin: 8px 0 0;
+    gap: 20px;
+    button {
+      white-space: nowrap;
+      font-size: 17px;
+      padding: 18px 0;
     }
   }
 }

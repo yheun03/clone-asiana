@@ -12,15 +12,17 @@ const detail = ref('')
 const legs = computed(() =>
   booking.trip === 'round' ? (['outbound', 'inbound'] as const) : (['outbound'] as const),
 )
-const sortedFlights = computed(() =>
-  [...booking.flights]
-    .filter((flight) => !hideSoldOut.value || flight.seats >= booking.adults)
-    .sort((a, b) =>
-      sort.value === 'price'
-        ? a[booking.cabin] - b[booking.cabin]
-        : a.departure.localeCompare(b.departure),
-    ),
-)
+const sortedFlights = computed(() => {
+  const sortList = (flights: Flight[]) =>
+    [...flights]
+      .filter((flight) => !hideSoldOut.value || flight.seats >= booking.adults)
+      .sort((a, b) =>
+        sort.value === 'price'
+          ? a[booking.cabin] - b[booking.cabin]
+          : a.departure.localeCompare(b.departure),
+      )
+  return { outbound: sortList(booking.flights), inbound: sortList(booking.returnFlights) }
+})
 const city = (code: string) => fixture.airports.find((item) => item.code === code)?.city ?? code
 
 useSeoMeta({ title: '항공편 선택 | 아시아나항공 데모' })
@@ -215,7 +217,7 @@ async function next() {
               </thead>
               <tbody>
                 <template
-                  v-for="flight in sortedFlights"
+                  v-for="flight in sortedFlights[leg]"
                   :key="flight.id"
                 >
                   <tr :class="{ 'is-selected': booking[leg]?.flight.id === flight.id }">
@@ -230,7 +232,12 @@ async function next() {
                           <span>{{ flight.duration }}</span><i /><small>직항</small>
                         </div>
                         <div>
-                          <strong>{{ flight.arrival }}</strong><span>{{
+                          <strong
+                            >{{ flight.arrival
+                            }}<small v-if="flight.dayOffset">
+                              +{{ flight.dayOffset }}일</small
+                            ></strong
+                          ><span>{{
                             leg === 'outbound' ? booking.destination : booking.origin
                           }}</span>
                         </div>

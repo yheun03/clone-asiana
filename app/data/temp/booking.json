@@ -1,13 +1,61 @@
 {
   "airports": [
-    { "code": "ICN", "city": "서울 / 인천", "name": "인천국제공항", "region": "한국" },
-    { "code": "GMP", "city": "서울 / 김포", "name": "김포국제공항", "region": "한국" },
-    { "code": "CJU", "city": "제주", "name": "제주국제공항", "region": "한국" },
-    { "code": "NRT", "city": "도쿄 / 나리타", "name": "나리타국제공항", "region": "일본" },
-    { "code": "KIX", "city": "오사카 / 간사이", "name": "간사이국제공항", "region": "일본" },
-    { "code": "BKK", "city": "방콕", "name": "수완나품국제공항", "region": "동남아" },
-    { "code": "LHR", "city": "런던 / 히드로", "name": "히드로공항", "region": "유럽" },
-    { "code": "CAN", "city": "광저우", "name": "바이윈국제공항", "region": "중국" }
+    {
+      "code": "ICN",
+      "city": "서울 / 인천",
+      "name": "인천국제공항",
+      "region": "한국",
+      "utcOffset": 9
+    },
+    {
+      "code": "GMP",
+      "city": "서울 / 김포",
+      "name": "김포국제공항",
+      "region": "한국",
+      "utcOffset": 9
+    },
+    {
+      "code": "CJU",
+      "city": "제주",
+      "name": "제주국제공항",
+      "region": "한국",
+      "utcOffset": 9
+    },
+    {
+      "code": "NRT",
+      "city": "도쿄 / 나리타",
+      "name": "나리타국제공항",
+      "region": "일본",
+      "utcOffset": 9
+    },
+    {
+      "code": "KIX",
+      "city": "오사카 / 간사이",
+      "name": "간사이국제공항",
+      "region": "일본",
+      "utcOffset": 9
+    },
+    {
+      "code": "BKK",
+      "city": "방콕",
+      "name": "수완나품국제공항",
+      "region": "동남아",
+      "utcOffset": 7
+    },
+    {
+      "code": "LHR",
+      "city": "런던 / 히드로",
+      "name": "히드로공항",
+      "region": "유럽",
+      "utcOffset": 0
+    },
+    {
+      "code": "CAN",
+      "city": "광저우",
+      "name": "바이윈국제공항",
+      "region": "중국",
+      "utcOffset": 8
+    }
   ],
   "routes": [
     {
@@ -15,49 +63,54 @@
       "destination": "NRT",
       "economy": 216800,
       "business": 558000,
-      "duration": "2시간 20분"
+      "duration": "2시간 20분",
+      "durationMinutes": 140
     },
     {
       "origin": "ICN",
       "destination": "KIX",
       "economy": 192400,
       "business": 498000,
-      "duration": "1시간 50분"
+      "duration": "1시간 50분",
+      "durationMinutes": 110
     },
     {
       "origin": "ICN",
       "destination": "BKK",
       "economy": 335800,
       "business": 968000,
-      "duration": "6시간 10분"
+      "duration": "6시간 10분",
+      "durationMinutes": 370
     },
     {
       "origin": "ICN",
       "destination": "LHR",
       "economy": 779400,
       "business": 2298000,
-      "duration": "14시간 30분"
+      "duration": "14시간 30분",
+      "durationMinutes": 870
     },
     {
       "origin": "ICN",
       "destination": "CAN",
       "economy": 298450,
       "business": 788000,
-      "duration": "4시간 10분"
+      "duration": "4시간 10분",
+      "durationMinutes": 250
     },
     {
       "origin": "GMP",
       "destination": "CJU",
       "economy": 78500,
       "business": 158000,
-      "duration": "1시간 10분"
+      "duration": "1시간 10분",
+      "durationMinutes": 70
     }
   ],
   "flights": [
     {
       "id": "DEMO101",
       "departure": "09:00",
-      "arrivalOffset": 0,
       "aircraft": "A350-900",
       "extra": 0,
       "seats": 9
@@ -65,7 +118,6 @@
     {
       "id": "DEMO103",
       "departure": "13:20",
-      "arrivalOffset": 0,
       "aircraft": "A321-neo",
       "extra": 18000,
       "seats": 5
@@ -73,7 +125,6 @@
     {
       "id": "DEMO105",
       "departure": "18:30",
-      "arrivalOffset": 0,
       "aircraft": "A330-300",
       "extra": 42000,
       "seats": 2

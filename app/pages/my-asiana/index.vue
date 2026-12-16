@@ -94,8 +94,7 @@ function saveProfile() {
                 <span class="member-panel__tier">{{ member.tier }}</span>
                 <div>
                   <h2>
-                    <strong>{{ savedName }}</strong
-                    >님, 반갑습니다.
+                    <strong>{{ savedName }}</strong>님, 반갑습니다.
                   </h2>
                   <p>아시아나클럽 {{ member.number }}</p>
                   <NuxtLink :to="{ query: { tab: 'profile' } }">회원 정보 보기 ›</NuxtLink>
@@ -149,13 +148,13 @@ function saveProfile() {
                 </header>
                 <div class="reservation-card__route">
                   <p>
-                    <strong>{{ reservation.origin }}</strong
-                    >{{ city(reservation.origin) }}
+                    <strong>{{ reservation.origin }}</strong>{{ city(reservation.origin) }}
                   </p>
                   <span>→</span>
                   <p>
-                    <strong>{{ reservation.destination }}</strong
-                    >{{ city(reservation.destination) }}
+                    <strong>{{ reservation.destination }}</strong>{{
+                      city(reservation.destination)
+                    }}
                   </p>
                 </div>
                 <footer>
@@ -236,18 +235,15 @@ function saveProfile() {
                   :class="{ 'is-cancelled': reservation.status === 'cancelled' }"
                   >{{
                     reservation.status === 'confirmed' ? '데모 예약 완료' : '데모 예약 취소'
-                  }}</span
-                ><span>{{ reservation.id }}</span>
+                  }}</span><span>{{ reservation.id }}</span>
               </header>
               <div class="reservation-card__route">
                 <p>
-                  <strong>{{ reservation.origin }}</strong
-                  >{{ city(reservation.origin) }}
+                  <strong>{{ reservation.origin }}</strong>{{ city(reservation.origin) }}
                 </p>
                 <span>→</span>
                 <p>
-                  <strong>{{ reservation.destination }}</strong
-                  >{{ city(reservation.destination) }}
+                  <strong>{{ reservation.destination }}</strong>{{ city(reservation.destination) }}
                 </p>
               </div>
               <footer>
