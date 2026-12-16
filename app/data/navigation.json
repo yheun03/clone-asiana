@@ -294,5 +294,13 @@
     "group": "공항에서",
     "source": "https://flyasiana.com/C/KR/KO/travel/airport/lounge",
     "path": "/guide/lounge"
+  },
+  {
+    "slug": "incheon-transit",
+    "title": "인천공항 환승프로그램",
+    "section": "여행",
+    "group": "공항에서",
+    "source": "https://flyasiana.com/C/KR/KO/contents/incheon-transit",
+    "path": "/guide/incheon-transit"
   }
 ]
