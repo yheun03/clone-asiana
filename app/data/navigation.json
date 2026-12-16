@@ -302,5 +302,13 @@
     "group": "공항에서",
     "source": "https://flyasiana.com/C/KR/KO/contents/incheon-transit",
     "path": "/guide/incheon-transit"
+  },
+  {
+    "slug": "coatroom",
+    "title": "코트룸 서비스",
+    "section": "여행",
+    "group": "공항에서",
+    "source": "https://flyasiana.com/C/KR/KO/contents/coatroom-service",
+    "path": "/guide/coatroom"
   }
 ]
