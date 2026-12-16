@@ -6,5 +6,13 @@
     "group": "항공권 예약",
     "path": "/booking",
     "source": "https://flyasiana.com/C/KR/KO/menu/id/CM201802220000728255"
+  },
+  {
+    "slug": "mileage-seats",
+    "title": "마일리지 좌석 조회",
+    "section": "예약",
+    "group": "항공권 예약",
+    "source": "https://flyasiana.com/I/KR/KO/MileageSeatSearch.do",
+    "path": "/guide/mileage-seats"
   }
 ]
