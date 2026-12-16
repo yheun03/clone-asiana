@@ -1,0 +1,44 @@
+{
+  "slug": "extra-legroom",
+  "title": "엑스트라 레그룸 좌석",
+  "section": "여행",
+  "group": "유료 부가서비스",
+  "source": "https://flyasiana.com/C/KR/KO/contents/advanced-reservation-for-preferred-seating",
+  "intro": "보다 여유로운 앞 공간의 좌석을 확인하세요.",
+  "tabs": [
+    {
+      "label": "엑스트라 레그룸 좌석",
+      "sections": [
+        {
+          "title": "좌석 안내",
+          "text": "일반 좌석보다 앞 공간이 넓은 좌석 상품입니다. 비상구 좌석을 포함하는 경우 별도의 안전 요건이 적용됩니다.",
+          "images": [
+            {
+              "file": "9181087c-5470-4b2a-8007-b7b91bcf08c4.jpeg",
+              "alt": "엑스트라 레그룸 좌석 안내"
+            }
+          ]
+        },
+        {
+          "title": "구매 전 확인",
+          "items": [
+            "기종과 좌석 위치에 따라 팔걸이와 수납 방식이 다를 수 있습니다.",
+            "비상구 좌석의 대상 요건을 반드시 확인하세요.",
+            "노선별 가격과 구매 시간을 공식 안내에서 확인하세요."
+          ],
+          "links": [
+            {
+              "label": "예약 내역",
+              "to": "/guide/reservations"
+            },
+            {
+              "label": "A350 좌석 배치도",
+              "to": "/guide/a350-900"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "widget": "seat-selection"
+}
