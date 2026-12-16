@@ -118,5 +118,13 @@
     "group": "체크인 안내",
     "source": "https://flyasiana.com/C/KR/KO/contents/online-check-in",
     "path": "/guide/online-check-in"
+  },
+  {
+    "slug": "airport-check-in",
+    "title": "공항 체크인",
+    "section": "여행 준비",
+    "group": "체크인 안내",
+    "source": "https://flyasiana.com/C/KR/KO/contents/kiosk-self-check-in",
+    "path": "/guide/airport-check-in"
   }
 ]
