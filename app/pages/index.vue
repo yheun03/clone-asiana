@@ -56,17 +56,26 @@ onUnmounted(() => clearInterval(timer))
           aria-label="이전 통합 배너"
           @click="integration = 1 - integration"
         >
-          ‹</button
+          <img
+            :src="image('slide_prev.png')"
+            alt=""
+          /></button
         ><button
           aria-label="다음 통합 배너"
           @click="integration = 1 - integration"
         >
-          ›</button
+          <img
+            :src="image('slide_next.png')"
+            alt=""
+          /></button
         ><button
           :aria-label="paused ? '재생' : '일시정지'"
           @click="paused = !paused"
         >
-          {{ paused ? '▷' : 'Ⅱ' }}
+          <img
+            :src="image(paused ? 'slide_play.png' : 'slide_pause.png')"
+            alt=""
+          />
         </button>
       </div>
       <section
@@ -99,17 +108,26 @@ onUnmounted(() => clearInterval(timer))
               aria-label="이전 배너"
               @click="banner = (banner + 5) % 6"
             >
-              ‹</button
+              <img
+                :src="image('slide_prev.png')"
+                alt=""
+              /></button
             ><button
               aria-label="다음 배너"
               @click="banner = (banner + 1) % 6"
             >
-              ›</button
+              <img
+                :src="image('slide_next.png')"
+                alt=""
+              /></button
             ><button
               :aria-label="paused ? '재생' : '일시정지'"
               @click="paused = !paused"
             >
-              {{ paused ? '▷' : 'Ⅱ' }}
+              <img
+                :src="image(paused ? 'slide_play.png' : 'slide_pause.png')"
+                alt=""
+              />
             </button>
           </div>
         </div>

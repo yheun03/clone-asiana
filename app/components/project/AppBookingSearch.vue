@@ -92,9 +92,20 @@ function selectTab(index: number) {
           aria-label="관심노선"
           @click="dialog = '관심노선'"
         >
-          ★
+          <img
+            :src="image('ico_star_off.png')"
+            alt=""
+          />
         </button>
-        <div class="booking__extra"><button @click="dialog = '쿠폰 조회'">▤ 쿠폰 조회</button></div>
+        <div class="booking__extra">
+          <button @click="dialog = '쿠폰 조회'">
+            <img
+              :src="image('ico_coupon.png')"
+              alt=""
+            />
+            쿠폰 조회
+          </button>
+        </div>
       </div>
       <form
         class="booking__fields"
@@ -201,7 +212,11 @@ function selectTab(index: number) {
           class="booking__submit"
           type="submit"
         >
-          ⌕ 항공권 조회
+          <img
+            :src="image('ico_search.png')"
+            alt=""
+          />
+          항공권 조회
         </button>
       </form>
       <p

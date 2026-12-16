@@ -37,6 +37,12 @@ function openMenu(title: string) {
           :key="item"
           @click="openMenu(item)"
         >
+          <img
+            v-if="item === '대한민국 | 한국어'"
+            class="site-header__locale-icon"
+            :src="image('ico_earth.png')"
+            alt=""
+          />
           {{ item }}
         </button>
       </div>

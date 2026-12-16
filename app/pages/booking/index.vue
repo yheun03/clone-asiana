@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { image } from '~/constants/assets'
 import { useBookingStore } from '~/store/booking'
 import fixture from '~/data/temp/booking.json'
 import type { Flight } from '~/types/booking'
@@ -158,7 +159,13 @@ async function next() {
           :aria-label="leg === 'outbound' ? '가는 편' : '오는 편'"
         >
           <header class="flight-section__heading">
-            <h2>{{ leg === 'outbound' ? '첫 번째 여정' : '두 번째 여정' }}</h2>
+            <h2>
+              <img
+                :src="image('ico_airplane_b_02.svg')"
+                alt=""
+              />
+              {{ leg === 'outbound' ? '첫 번째 여정' : '두 번째 여정' }}
+            </h2>
             <p>
               <strong>{{ leg === 'outbound' ? booking.origin : booking.destination }}</strong>
               {{ city(leg === 'outbound' ? booking.origin : booking.destination) }} <span>›</span>

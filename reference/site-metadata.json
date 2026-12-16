@@ -1,0 +1,90 @@
+{
+  "source": "https://flyasiana.com/C/KR/KO/index",
+  "title": "아시아나항공 | 항공권 예약",
+  "description": "아시아나항공 공식 웹사이트 - 편리하게 항공권을 예약하세요",
+  "openGraph": {
+    "type": "website",
+    "title": "ASIANA AIRLINES",
+    "siteName": "ASIANA AIRLINES",
+    "image": "https://flyasiana.com/C/pc/image/sub/shareimage.jpg",
+    "url": ""
+  },
+  "twitter": {
+    "card": "summary",
+    "title": "ASIANA AIRLINES",
+    "image": "https://flyasiana.com/C/pc/image/sub/shareimage.jpg",
+    "url": ""
+  },
+  "assets": [
+    {
+      "url": "https://flyasiana.com/C/pc/image/favicon/asiana_apple_icon-16X16.png",
+      "path": "public/icons/asiana_apple_icon-16X16.png",
+      "bytes": 2345
+    },
+    {
+      "url": "https://flyasiana.com/C/pc/image/favicon/asiana_apple_icon-32X32.png",
+      "path": "public/icons/asiana_apple_icon-32X32.png",
+      "bytes": 2967
+    },
+    {
+      "url": "https://flyasiana.com/C/pc/image/favicon/asiana_apple_icon-57X57.png",
+      "path": "public/icons/asiana_apple_icon-57X57.png",
+      "bytes": 3158
+    },
+    {
+      "url": "https://flyasiana.com/C/pc/image/favicon/asiana_apple_icon-60X60.png",
+      "path": "public/icons/asiana_apple_icon-60X60.png",
+      "bytes": 3356
+    },
+    {
+      "url": "https://flyasiana.com/C/pc/image/favicon/asiana_apple_icon-72X72.png",
+      "path": "public/icons/asiana_apple_icon-72X72.png",
+      "bytes": 3381
+    },
+    {
+      "url": "https://flyasiana.com/C/pc/image/favicon/asiana_apple_icon-76X76.png",
+      "path": "public/icons/asiana_apple_icon-76X76.png",
+      "bytes": 3612
+    },
+    {
+      "url": "https://flyasiana.com/C/pc/image/favicon/asiana_apple_icon-114X114.png",
+      "path": "public/icons/asiana_apple_icon-114X114.png",
+      "bytes": 5003
+    },
+    {
+      "url": "https://flyasiana.com/C/pc/image/favicon/asiana_apple_icon-120X120.png",
+      "path": "public/icons/asiana_apple_icon-120X120.png",
+      "bytes": 6091
+    },
+    {
+      "url": "https://flyasiana.com/C/pc/image/favicon/asiana_apple_icon-144X144.png",
+      "path": "public/icons/asiana_apple_icon-144X144.png",
+      "bytes": 6249
+    },
+    {
+      "url": "https://flyasiana.com/C/pc/image/favicon/asiana_apple_icon-152X152.png",
+      "path": "public/icons/asiana_apple_icon-152X152.png",
+      "bytes": 6341
+    },
+    {
+      "url": "https://flyasiana.com/C/pc/image/favicon/asiana_apple_icon-180X180.png",
+      "path": "public/icons/asiana_apple_icon-180X180.png",
+      "bytes": 8556
+    },
+    {
+      "url": "https://m.flyasiana.com/C/mobile/image/favicon/asiana_apple_icon-16X16.png",
+      "path": "public/icons/asiana_mobile_icon-16X16.png",
+      "bytes": 2345
+    },
+    {
+      "url": "https://m.flyasiana.com/C/mobile/image/favicon/asiana_apple_icon-32X32.png",
+      "path": "public/icons/asiana_mobile_icon-32X32.png",
+      "bytes": 2967
+    },
+    {
+      "url": "https://flyasiana.com/C/pc/image/sub/shareimage.jpg",
+      "path": "public/social/shareimage.jpg",
+      "bytes": 105704
+    }
+  ]
+}
