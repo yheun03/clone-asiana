@@ -1,0 +1,46 @@
+{
+  "slug": "magic-pass",
+  "title": "매직보딩패스",
+  "section": "여행",
+  "group": "매직보딩패스",
+  "source": "https://flyasiana.com/C/KR/KO/travel/mbp/main",
+  "intro": "탑승권을 보관하고 여행지의 제휴 혜택을 확인하세요.",
+  "tabs": [
+    {
+      "label": "혜택 안내",
+      "sections": [
+        {
+          "title": "탑승권으로 이용하는 혜택",
+          "text": "국내선과 국제선 탑승권을 제시하는 제휴 혜택입니다. 제휴사별 이용 기간, 조건과 제외 항공편을 확인해 주세요.",
+          "images": [
+            {
+              "file": "title_magic_boarding_pass.png",
+              "alt": "매직보딩패스"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "모바일 탑승권 보관",
+      "sections": [
+        {
+          "title": "모바일 탑승권 준비",
+          "steps": [
+            "탑승권의 항공편과 이름 확인",
+            "이용 가능한 방식으로 탑승권 보관",
+            "제휴사 이용 기간과 조건 확인",
+            "현장에서 탑승권 제시"
+          ],
+          "images": [
+            {
+              "file": "7081e98e-da33-4584-b7cf-c38ad6edb80c.jpeg",
+              "alt": "모바일 탑승권 보관 안내"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "widget": "magic-pass"
+}

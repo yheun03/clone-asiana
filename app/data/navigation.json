@@ -478,5 +478,13 @@
     "group": "유료 부가서비스",
     "source": "https://flyasiana.com/C/KR/KO/contents/passengers-with-special-requirements",
     "path": "/guide/paid-assistance"
+  },
+  {
+    "slug": "magic-pass",
+    "title": "매직보딩패스",
+    "section": "여행",
+    "group": "매직보딩패스",
+    "source": "https://flyasiana.com/C/KR/KO/travel/mbp/main",
+    "path": "/guide/magic-pass"
   }
 ]
