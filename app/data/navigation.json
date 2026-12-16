@@ -318,5 +318,13 @@
     "group": "기내에서",
     "source": "https://flyasiana.com/C/KR/KO/contents/class-information",
     "path": "/guide/cabin-classes"
+  },
+  {
+    "slug": "meals",
+    "title": "기내식/음료",
+    "section": "여행",
+    "group": "기내에서",
+    "source": "https://flyasiana.com/C/KR/KO/contents/in-flight-meals-business-class",
+    "path": "/guide/meals"
   }
 ]
