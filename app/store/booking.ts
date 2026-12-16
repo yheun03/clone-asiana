@@ -17,6 +17,7 @@ export const useBookingStore = defineStore('booking', () => {
   const passengerConsent = ref(false)
   const reservations = ref<DemoReservation[]>([])
   const hydrated = ref(false)
+  const storageMessage = ref('')
   const currentReservationId = ref('')
 
   const route = computed(() =>
@@ -137,6 +138,7 @@ export const useBookingStore = defineStore('booking', () => {
     passengerConsent,
     reservations,
     hydrated,
+    storageMessage,
     currentReservationId,
     route,
     flights,
