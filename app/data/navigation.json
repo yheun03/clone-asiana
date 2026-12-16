@@ -198,5 +198,13 @@
     "group": "수하물",
     "source": "https://flyasiana.com/C/KR/KO/contents/baggage-compensation-liability",
     "path": "/guide/baggage-compensation"
+  },
+  {
+    "slug": "special-assistance",
+    "title": "도움이 필요한 고객",
+    "section": "여행 준비",
+    "group": "도움이 필요한 고객",
+    "source": "https://flyasiana.com/C/KR/KO/contents/disabled-passenger",
+    "path": "/guide/special-assistance"
   }
 ]

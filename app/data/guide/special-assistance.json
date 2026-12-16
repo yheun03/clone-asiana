@@ -1,0 +1,42 @@
+{
+  "slug": "special-assistance",
+  "title": "도움이 필요한 고객",
+  "section": "여행 준비",
+  "group": "도움이 필요한 고객",
+  "source": "https://flyasiana.com/C/KR/KO/contents/disabled-passenger",
+  "intro": "이동, 시각과 청각에 도움이 필요한 고객을 위한 서비스를 안내합니다.",
+  "tabs": [
+    {
+      "label": "도움이 필요한 고객",
+      "sections": [
+        {
+          "title": "서비스 안내",
+          "table": {
+            "headers": ["구분", "이용 준비"],
+            "rows": [
+              ["이동 지원", "휠체어와 공항 이동 지원 사전 신청"],
+              ["시각 지원", "이동 안내와 서비스견 동반 조건 확인"],
+              ["청각 지원", "필요한 안내 방법을 예약과 수속 시 전달"]
+            ]
+          }
+        },
+        {
+          "title": "신청 절차",
+          "steps": [
+            "예약 시 필요한 지원 전달",
+            "출발 공항과 항공편 확인",
+            "보조기구와 동반 사항 확인",
+            "공항 직원 안내에 따라 이용"
+          ],
+          "links": [
+            {
+              "label": "의료 도움이 필요한 고객",
+              "to": "/guide/medical-assistance"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hero": "help_visual_disabledP.png"
+}
