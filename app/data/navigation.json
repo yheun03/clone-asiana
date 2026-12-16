@@ -462,5 +462,13 @@
     "group": "유료 부가서비스",
     "source": "https://flyasiana.com/C/KR/KO/contents/upgrade-standby",
     "path": "/guide/upgrade-standby"
+  },
+  {
+    "slug": "cabin-wifi",
+    "title": "기내 Wi-Fi",
+    "section": "여행",
+    "group": "유료 부가서비스",
+    "source": "https://flyasiana.com/C/KR/KO/contents/cabin-wi-fi",
+    "path": "/guide/cabin-wifi"
   }
 ]
