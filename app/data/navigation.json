@@ -214,5 +214,13 @@
     "group": "도움이 필요한 고객",
     "source": "https://flyasiana.com/C/KR/KO/contents/elderly-passenger",
     "path": "/guide/elderly-passenger"
+  },
+  {
+    "slug": "pregnant-passenger",
+    "title": "임신 중인 승객",
+    "section": "여행 준비",
+    "group": "도움이 필요한 고객",
+    "source": "https://flyasiana.com/C/KR/KO/contents/pregnant-passenger",
+    "path": "/guide/pregnant-passenger"
   }
 ]
