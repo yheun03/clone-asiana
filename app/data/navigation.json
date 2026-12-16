@@ -158,5 +158,13 @@
     "group": "수하물",
     "source": "https://flyasiana.com/C/KR/KO/contents/user-guide",
     "path": "/guide/baggage-guide"
+  },
+  {
+    "slug": "checked-baggage",
+    "title": "위탁 수하물",
+    "section": "여행 준비",
+    "group": "수하물",
+    "source": "https://flyasiana.com/C/KR/KO/contents/free-baggage",
+    "path": "/guide/checked-baggage"
   }
 ]
