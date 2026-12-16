@@ -102,5 +102,13 @@
     "group": "취항지정보",
     "source": "https://flyasiana.com/C/KR/KO/menu/id/CM201802220000728279",
     "path": "/guide/destinations"
+  },
+  {
+    "slug": "cabin-diary",
+    "title": "객실승무원 여행일기",
+    "section": "예약",
+    "group": "취항지정보",
+    "source": "https://flyasiana.com/C/KR/KO/menu/id/CM201901160001126270",
+    "path": "/guide/cabin-diary"
   }
 ]
