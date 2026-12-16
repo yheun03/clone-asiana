@@ -558,5 +558,13 @@
     "group": "마일리지사용",
     "source": "https://flyasiana.com/C/KR/KO/contents/koreanair-mileage-tickets",
     "path": "/guide/partner-awards"
+  },
+  {
+    "slug": "mileage-mall",
+    "title": "마일리지사용몰",
+    "section": "아시아나클럽",
+    "group": "마일리지사용",
+    "source": "https://flyasiana.com/C/KR/KO/club/use-mileage-mall",
+    "path": "/guide/mileage-mall"
   }
 ]

@@ -1,0 +1,48 @@
+{
+  "slug": "mileage-mall",
+  "title": "마일리지사용몰",
+  "section": "아시아나클럽",
+  "group": "마일리지사용",
+  "source": "https://flyasiana.com/C/KR/KO/club/use-mileage-mall",
+  "intro": "마일리지 사용몰의 이용 방법과 운영 공지를 확인하세요.",
+  "tabs": [
+    {
+      "label": "마일리지사용몰",
+      "sections": [
+        {
+          "title": "마일리지 사용처",
+          "images": [
+            {
+              "file": "logoShop_logo_02.png",
+              "alt": "아시아나 로고샵"
+            },
+            {
+              "file": "dutyfree_logo_02.png",
+              "alt": "아시아나 기내면세"
+            },
+            {
+              "file": "ozmileShop_logo_02.png",
+              "alt": "OZ마일샵"
+            }
+          ],
+          "text": "상품 구성과 사용 가능 마일리지는 사용몰별 운영 정책을 따릅니다. 최신 운영 공지를 먼저 확인하세요."
+        },
+        {
+          "title": "이용 전 확인",
+          "items": [
+            "사용몰 운영 변경과 종료 공지를 확인하세요.",
+            "마일리지는 본인 사용 원칙과 상품별 조건이 적용됩니다.",
+            "환불 시 사용한 마일리지의 유효기간 기준이 적용될 수 있습니다.",
+            "이 데모에서는 상품 주문과 마일리지 차감을 제공하지 않습니다."
+          ],
+          "links": [
+            {
+              "label": "내 마일리지 확인",
+              "to": "/my-asiana?tab=mileage"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
