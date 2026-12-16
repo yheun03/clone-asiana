@@ -510,5 +510,13 @@
     "group": "회원제도",
     "source": "https://flyasiana.com/C/KR/KO/contents/merge-member",
     "path": "/guide/find-mileage"
+  },
+  {
+    "slug": "earn-mileage",
+    "title": "아시아나항공",
+    "section": "아시아나클럽",
+    "group": "마일리지적립",
+    "source": "https://flyasiana.com/C/KR/KO/contents/earning-mileage",
+    "path": "/guide/earn-mileage"
   }
 ]
