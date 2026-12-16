@@ -1,0 +1,271 @@
+@use '../abstracts/variables' as *;
+
+.site-header {
+  position: relative;
+  z-index: 5;
+  background: white;
+  &__utility {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #444;
+    font-size: 12px;
+    button {
+      padding: 0 16px;
+    }
+    button:first-child {
+      padding-left: 0;
+    }
+    span {
+      color: #ccc;
+    }
+  }
+  &__corporate {
+    color: #b3264c;
+    font-weight: bold;
+  }
+  &__main {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  &__logo {
+    width: 216px;
+    display: block;
+  }
+  nav {
+    display: flex;
+    gap: 66px;
+    margin-left: 60px;
+    button {
+      font-size: 20px;
+      font-weight: 700;
+      padding: 25px 0;
+    }
+  }
+  &__icons {
+    display: flex;
+    gap: 20px;
+    button {
+      padding: 0;
+      width: 32px;
+    }
+    img {
+      display: block;
+      width: 100%;
+    }
+  }
+  &__dropdown {
+    position: absolute;
+    top: 122px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 36px 10%;
+    box-shadow: 0 8px 12px #0002;
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    border-top: 1px solid #eee;
+    strong {
+      width: 100%;
+      font-size: 22px;
+    }
+    button {
+      padding: 10px 0;
+      min-width: 160px;
+      text-align: left;
+      span {
+        margin-left: 16px;
+      }
+    }
+  }
+}
+.site-footer {
+  background: #f6f6f6;
+  border-top: 1px solid #ddd;
+  padding: 35px 0 70px;
+  &__links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #ddd;
+    h2 {
+      font-size: 17px;
+      margin-bottom: 18px;
+    }
+    section > div {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    button {
+      text-align: left;
+      padding: 0;
+      color: #555;
+      font-size: 13px;
+    }
+  }
+  &__company {
+    margin-top: 28px;
+    color: #666;
+    font-size: 12px;
+    line-height: 2;
+    p:last-child {
+      margin-top: 16px;
+    }
+  }
+  &__awards {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+    margin-top: 30px;
+    img {
+      max-width: 210px;
+      max-height: 45px;
+      object-fit: contain;
+    }
+  }
+  &__archive {
+    margin-top: 26px;
+    font-size: 11px;
+    color: #888;
+  }
+}
+.chatbot {
+  position: fixed;
+  bottom: 14%;
+  right: 20px;
+  background: #ffc1d6;
+  padding: 16px 50px;
+  border-radius: 20px;
+  img {
+    width: 44px;
+    height: 34px;
+    display: block;
+  }
+}
+.cookie-banner {
+  position: fixed;
+  z-index: 10;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #bfc0c2;
+  font-size: 13px;
+  .page-width {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    gap: 20px;
+  }
+  p button {
+    text-decoration: underline;
+  }
+  &__close {
+    border: 1px solid #888;
+    border-radius: 2px;
+    padding: 4px 14px;
+  }
+}
+.archive-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #0006;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  section {
+    width: min(500px, 100%);
+    background: white;
+    padding: 36px;
+    border-radius: 16px;
+    box-shadow: 0 10px 50px #0003;
+  }
+  h2 {
+    font-size: 22px;
+    margin-bottom: 22px;
+  }
+  p {
+    line-height: 1.8;
+    color: #666;
+  }
+  button {
+    display: block;
+    background: $red;
+    color: white;
+    padding: 12px 32px;
+    margin: 26px 0 0 auto;
+    border-radius: 6px;
+  }
+}
+
+.archive-modal {
+  width: min(500px, calc(100% - 40px));
+  border: 0;
+  border-radius: 16px;
+  padding: 36px;
+  color: #222;
+  &::backdrop {
+    background: #0006;
+  }
+  h2 {
+    font-size: 22px;
+    margin-bottom: 22px;
+  }
+  p {
+    line-height: 1.8;
+    color: #666;
+  }
+  button {
+    display: block;
+    background: $red;
+    color: white;
+    padding: 12px 32px;
+    margin: 26px 0 0 auto;
+    border-radius: 6px;
+  }
+}
+
+.booking__dates {
+  display: flex;
+  gap: 12px;
+  flex: 2;
+  min-width: 0;
+}
+.booking__dates .booking__field {
+  padding: 0 2px 7px;
+}
+.booking__dates span {
+  color: #777;
+  font-size: 11px;
+}
+.booking__dates input {
+  padding-right: 0;
+}
+.form-error {
+  color: $booking-red;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+.booking__field:focus-within {
+  border-color: $booking-red;
+}
+@media (max-width: 1200px) {
+  .booking__fields {
+    flex-wrap: wrap;
+  }
+  .booking__dates {
+    flex-basis: 35%;
+  }
+}
+@media (max-width: 760px) {
+  .booking__dates {
+    grid-column: 1 / -1;
+  }
+}

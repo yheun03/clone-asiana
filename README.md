@@ -1,74 +1,52 @@
 # Asiana Homepage Archive
 
-아시아나항공 한국어 메인 페이지의 모습과 경험을 기록하기 위해 만든 비공식 정적 아카이브입니다.
+아시아나항공 한국어 홈페이지를 재현하는 비공식 퍼블리싱 데모입니다. 실제 항공권 예약, 결제와 회원 인증은 제공하지 않습니다.
 
-2026년 12월 16일 확인한 메인 화면을 기준으로 Vue 3와 SCSS를 사용해 재현했습니다.
+## 실행
 
-> 실제 항공권 예약이나 회원 서비스를 제공하지 않습니다.
-
-## 미리보기
-
-<!-- 배포 후 링크와 화면 캡처를 추가해 주세요. -->
-
-## 기술 스택
-
-- Vue 3
-- JavaScript
-- SCSS
-- Vite
-
-## 구현 범위
-
-- 헤더와 주요 메뉴
-- 항공권 예약, 예약 조회, 체크인, 출도착 조회 탭
-- 프로모션 배너 전환과 일시정지
-- 최저가 항공권 카드
-- 공지사항, 제휴 서비스와 푸터
-- 출발지와 도착지 입력 및 교환
-- 모바일 화면 대응
-
-원본 이미지와 로고는 로컬 파일로 보존해 사용했습니다.
-
-## 실행 방법
+Node.js 26.15.0과 npm을 사용합니다.
 
 ```sh
+nvm use
 npm ci
 npm run dev
 ```
 
-## 빌드
+## 명령
 
 ```sh
+npm run typecheck
+npm run lint
 npm run build
 npm run preview
+npm run generate
 ```
 
-빌드 결과는 `dist` 폴더에 생성됩니다.
+`build`는 `.output/server/index.mjs`를 생성하는 SSR 서버 빌드이며 `node .output/server/index.mjs`로 실행합니다. 정적 호스팅은 `generate`의 `.output/public/`을 사용합니다.
 
-## 프로젝트 구조
+## 기술과 구조
+
+Vue 3, Nuxt 4, Nuxt 내부 Vite 빌더, TypeScript strict, SCSS, Pinia를 사용합니다. 저장소 루트를 앱 루트로 유지합니다.
 
 ```text
-src/
-├── App.vue         # 메인 페이지 마크업과 화면 동작
-├── style.scss      # 페이지 스타일과 반응형 스타일
-├── assets.json     # 원본 파일명과 로컬 자산 경로
-└── main.js         # Vue 애플리케이션 진입점
-public/
-└── assets/         # 보존한 이미지, 로고와 폰트
-reference/          # 참고용 원본 CSS와 자산 출처
+app/
+  app.vue                 Nuxt 진입점
+  layouts/default.vue     공통 화면 틀
+  components/layout/      헤더와 푸터
+  components/project/     공통 예약 검색
+  components/modal/       미연동 기능 안내
+  pages/                  파일 기반 페이지
+  assets/styles/          기존 SCSS 변수, 기본, 레이아웃, 화면 스타일
+  constants/assets.ts     보존 자산 파일명 조회
+  data/temp/              퍼블리싱 예제 JSON
+  store/booking.ts        화면 사이의 데모 예약 상태
+  types/                  예약 데이터 타입
+public/assets/            기존 이미지, 로고와 글꼴
+reference/                참고 원본 CSS와 출처
 ```
 
-## 보존 범위와 한계
+`CLAUDE.md`의 개발 규칙을 적용하되 포트폴리오 디자인 시스템은 제외합니다. 기존 BEM 클래스와 아시아나 이미지를 유지합니다. 브라우저에서 직접 확인한 범위는 [확인 기록](docs/reference.md)에 구분했습니다.
 
-- 한국어 메인 페이지를 재현한 프로젝트입니다.
-- 실제 예약, 로그인, 검색과 하위 페이지는 연결하지 않았습니다.
-- 모바일 화면은 원본 모바일 사이트 복제가 아닌 반응형 구현입니다.
-- 한글은 시스템 글꼴을 사용하므로 운영체제에 따라 표시가 달라질 수 있습니다.
+## 원본과 권리
 
-## 원본과 권리 안내
-
-원본 사이트: https://flyasiana.com/C/KR/KO/index
-
-아시아나항공과 공식적인 관계가 없는 개인 아카이브 프로젝트입니다.
-
-아시아나항공의 상표, 로고, 이미지와 원본 콘텐츠에 대한 권리는 각 권리자에게 있습니다. 이 저장소는 해당 자산에 대한 별도의 이용 권한을 부여하지 않습니다.
+[원본 홈페이지](https://flyasiana.com/C/KR/KO/index)의 상표, 로고, 이미지와 콘텐츠 권리는 각 권리자에게 있습니다. 아시아나항공과 공식적인 관계가 없는 개인 프로젝트이며 자산의 별도 이용 권한을 부여하지 않습니다.

@@ -1,0 +1,38 @@
+{
+  "name": "asiana-homepage-archive",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev --host 127.0.0.1",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview --host 127.0.0.1",
+    "typecheck": "nuxt typecheck",
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run lint && npm run build",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.0",
+    "vue-router": "^5.5.3",
+    "pinia": "^3.0.0",
+    "@pinia/nuxt": "^0.11.0"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.0.0",
+    "eslint": "^10.17.0",
+    "typescript": "^5.9.0",
+    "vue-tsc": "^3.0.0",
+    "sass": "^1.89.0",
+    "prettier": "^3.0.0",
+    "@playwright/test": "^1.57.0"
+  },
+  "engines": {
+    "node": ">=26.0.0"
+  }
+}
