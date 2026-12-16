@@ -1,0 +1,13 @@
+{
+  "name": "데모 회원",
+  "englishName": "DEMO / GUEST",
+  "number": "DEMO 0000 0000",
+  "tier": "SILVER",
+  "mileage": 12500,
+  "nextTier": "GOLD",
+  "targetMileage": 20000,
+  "history": [
+    { "date": "2026-11-20", "description": "예제 탑승 마일리지", "amount": 2500 },
+    { "date": "2026-10-15", "description": "예제 제휴 마일리지", "amount": 10000 }
+  ]
+}
