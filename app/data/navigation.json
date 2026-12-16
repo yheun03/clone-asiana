@@ -30,5 +30,13 @@
     "group": "항공권 예약",
     "source": "https://flyasiana.com/C/KR/KO/booking/creditcard",
     "path": "/guide/credit-cards"
+  },
+  {
+    "slug": "ticket-information",
+    "title": "예약 안내",
+    "section": "예약",
+    "group": "항공권 예약",
+    "source": "https://flyasiana.com/C/KR/KO/contents/ticket-information",
+    "path": "/guide/ticket-information"
   }
 ]
