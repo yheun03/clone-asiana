@@ -1,0 +1,26 @@
+{
+  "slug": "reservations",
+  "title": "예약 내역",
+  "section": "예약",
+  "group": "예약 조회",
+  "source": "https://flyasiana.com/C/KR/KO/menu/id/CM201802220000728271",
+  "intro": "이 브라우저에서 만든 데모 예약번호로 예약을 조회하세요.",
+  "tabs": [
+    {
+      "label": "예약 내역",
+      "sections": [
+        {
+          "title": "비로그인 예약 조회",
+          "text": "공식 화면의 로그인과 비로그인 조회 구조를 참고했습니다. 데모에서는 개인정보 없이 예약번호만으로 조회합니다.",
+          "links": [
+            {
+              "label": "마이 아시아나 예약 내역",
+              "to": "/my-asiana?tab=reservations"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "widget": "reservation"
+}

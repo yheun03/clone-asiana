@@ -46,5 +46,13 @@
     "group": "항공권 예약",
     "source": "https://flyasiana.com/C/KR/KO/contents/fares-domestic-flights",
     "path": "/guide/fares"
+  },
+  {
+    "slug": "reservations",
+    "title": "예약 내역",
+    "section": "예약",
+    "group": "예약 조회",
+    "source": "https://flyasiana.com/C/KR/KO/menu/id/CM201802220000728271",
+    "path": "/guide/reservations"
   }
 ]
