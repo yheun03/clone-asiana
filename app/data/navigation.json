@@ -166,5 +166,13 @@
     "group": "수하물",
     "source": "https://flyasiana.com/C/KR/KO/contents/free-baggage",
     "path": "/guide/checked-baggage"
+  },
+  {
+    "slug": "cabin-baggage",
+    "title": "휴대 수하물",
+    "section": "여행 준비",
+    "group": "수하물",
+    "source": "https://flyasiana.com/C/KR/KO/contents/carry-on-baggage",
+    "path": "/guide/cabin-baggage"
   }
 ]
