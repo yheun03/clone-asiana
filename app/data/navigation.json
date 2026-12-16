@@ -334,5 +334,13 @@
     "group": "기내에서",
     "source": "https://flyasiana.com/C/KR/KO/contents/order-in-flight-service",
     "path": "/guide/service-order"
+  },
+  {
+    "slug": "lost-property",
+    "title": "기내유실물조회",
+    "section": "여행",
+    "group": "기내에서",
+    "source": "https://flyasiana.com/C/KR/KO/travel/cabin/lost-lookup/list",
+    "path": "/guide/lost-property"
   }
 ]
