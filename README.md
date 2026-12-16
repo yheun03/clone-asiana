@@ -44,7 +44,7 @@ app/
   store/booking.ts        화면 사이의 데모 예약 상태
   types/                  예약 데이터 타입
 public/assets/            기존 이미지, 로고와 글꼴
-reference/                참고 원본 CSS와 출처
+reference/                참고 스타일의 SCSS 사본과 출처
 ```
 
 `CLAUDE.md`의 개발 규칙을 적용하되 포트폴리오 디자인 시스템은 제외합니다. 기존 BEM 클래스와 아시아나 이미지를 유지합니다. 브라우저에서 직접 확인한 범위는 [확인 기록](docs/reference.md)에 구분했습니다.
