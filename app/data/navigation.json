@@ -190,5 +190,13 @@
     "group": "수하물",
     "source": "https://flyasiana.com/C/KR/KO/contents/restricted-transport-items",
     "path": "/guide/restricted-items"
+  },
+  {
+    "slug": "baggage-compensation",
+    "title": "수하물 보상",
+    "section": "여행 준비",
+    "group": "수하물",
+    "source": "https://flyasiana.com/C/KR/KO/contents/baggage-compensation-liability",
+    "path": "/guide/baggage-compensation"
   }
 ]
