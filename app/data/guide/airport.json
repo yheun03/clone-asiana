@@ -1,0 +1,66 @@
+{
+  "slug": "airport",
+  "title": "공항 안내",
+  "section": "여행",
+  "group": "공항에서",
+  "source": "https://flyasiana.com/C/KR/KO/travel/airport",
+  "intro": "이용 공항의 터미널과 체크인 정보를 미리 확인하세요.",
+  "tabs": [
+    {
+      "label": "공항정보",
+      "sections": [
+        {
+          "title": "공항 이용 준비",
+          "text": "출발 공항의 터미널과 교통편, 도착 시간을 확인하세요. 운항편에 따라 이용 터미널이 달라질 수 있습니다."
+        }
+      ]
+    },
+    {
+      "label": "체크인",
+      "sections": [
+        {
+          "title": "체크인 카운터",
+          "text": "예약한 항공편과 실제 운항사를 확인하고 공항 안내판에서 해당 카운터를 찾아 주세요.",
+          "links": [
+            {
+              "label": "공항 체크인 방법",
+              "to": "/guide/airport-check-in"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "라운지",
+      "sections": [
+        {
+          "title": "라운지 위치 확인",
+          "text": "이용 가능한 라운지와 탑승구 사이의 이동 시간을 확인해 주세요.",
+          "links": [
+            {
+              "label": "라운지 이용 안내",
+              "to": "/guide/lounge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "환승절차",
+      "sections": [
+        {
+          "title": "환승 준비",
+          "text": "연결편의 터미널, 보안 검색과 입국 수속 여부를 확인하세요.",
+          "links": [
+            {
+              "label": "인천공항 환승 프로그램",
+              "to": "/guide/incheon-transit"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hero": "tour_airport_01.png",
+  "widget": "airport"
+}

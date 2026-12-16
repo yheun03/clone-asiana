@@ -270,5 +270,13 @@
     "group": "출입국 규정 안내",
     "source": "https://flyasiana.com/C/KR/KO/ready/immgrtn",
     "path": "/guide/declarations"
+  },
+  {
+    "slug": "airport",
+    "title": "공항 안내",
+    "section": "여행",
+    "group": "공항에서",
+    "source": "https://flyasiana.com/C/KR/KO/travel/airport",
+    "path": "/guide/airport"
   }
 ]
