@@ -262,5 +262,13 @@
     "group": "출입국 규정 안내",
     "source": "https://flyasiana.com/C/KR/KO/contents/immigration-regulations",
     "path": "/guide/immigration"
+  },
+  {
+    "slug": "declarations",
+    "title": "출입국 신고서",
+    "section": "여행 준비",
+    "group": "출입국 규정 안내",
+    "source": "https://flyasiana.com/C/KR/KO/ready/immgrtn",
+    "path": "/guide/declarations"
   }
 ]

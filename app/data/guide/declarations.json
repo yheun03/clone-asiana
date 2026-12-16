@@ -1,0 +1,51 @@
+{
+  "slug": "declarations",
+  "title": "출입국 신고서",
+  "section": "여행 준비",
+  "group": "출입국 규정 안내",
+  "source": "https://flyasiana.com/C/KR/KO/ready/immgrtn",
+  "intro": "입국, 세관과 건강상태 신고서의 작성 항목을 살펴보세요.",
+  "tabs": [
+    {
+      "label": "출입국 신고서",
+      "sections": [
+        {
+          "title": "입국 신고서",
+          "text": "성명, 여권 정보와 국내 체류지 등 서식의 필수 항목을 확인해 주세요.",
+          "images": [
+            {
+              "file": "img_korea_disembarkation.jpg",
+              "alt": "대한민국 입국 신고서 원본 견본"
+            }
+          ]
+        },
+        {
+          "title": "세관 신고서",
+          "text": "신고 대상 물품과 면세 범위는 관세 당국의 최신 안내를 확인하세요.",
+          "images": [
+            {
+              "file": "img_korea_customs_form1.jpg",
+              "alt": "대한민국 세관 신고서 앞면 견본"
+            },
+            {
+              "file": "img_korea_customs_form2.jpg",
+              "alt": "대한민국 세관 신고서 뒷면 견본"
+            }
+          ]
+        },
+        {
+          "title": "건강상태 질문서",
+          "text": "검역 대상 지역과 제출 여부를 확인해 주세요.",
+          "images": [
+            {
+              "file": "img_korea_health_questionnaire.jpg",
+              "alt": "건강상태 질문서 견본"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hero": "declaration_visual.png",
+  "widget": "declarations"
+}
