@@ -1,0 +1,50 @@
+{
+  "slug": "restricted-items",
+  "title": "운송제한 물품",
+  "section": "여행 준비",
+  "group": "수하물",
+  "source": "https://flyasiana.com/C/KR/KO/contents/restricted-transport-items",
+  "intro": "가방을 꾸리기 전 항공 운송이 제한되는 물품을 확인하세요.",
+  "tabs": [
+    {
+      "label": "운송제한 물품",
+      "sections": [
+        {
+          "title": "위험물과 제한 물품",
+          "table": {
+            "headers": ["종류", "준비 사항"],
+            "rows": [
+              ["인화성, 폭발성 물질", "항공 운송 금지 여부 확인"],
+              ["보조배터리와 여분 배터리", "기내 휴대 기준과 단자 보호 확인"],
+              ["칼과 날카로운 물품", "기내 반입 제한 확인"],
+              ["스마트 가방", "배터리 분리 가능 여부 확인"]
+            ]
+          }
+        },
+        {
+          "title": "액체류 반입 기준",
+          "text": "국제선의 액체류는 용기 용량과 투명 봉투 기준을 확인하세요. 의료용품과 유아식 등 예외 대상도 보안 검색 절차가 필요할 수 있습니다.",
+          "images": [
+            {
+              "file": "img_liquid_01.gif",
+              "alt": "액체류 용기 예시"
+            },
+            {
+              "file": "img_liquid_02.gif",
+              "alt": "투명 봉투 예시"
+            },
+            {
+              "file": "img_liquid_03.gif",
+              "alt": "반입 준비 예시"
+            }
+          ]
+        },
+        {
+          "title": "배터리 확인",
+          "text": "배터리 용량, 수량과 보관 방법은 최신 항공사 안내를 확인하세요. 손상되거나 리콜된 배터리는 운송이 제한됩니다."
+        }
+      ]
+    }
+  ],
+  "hero": "baggage_visual_limit.png"
+}

@@ -182,5 +182,13 @@
     "group": "수하물",
     "source": "https://flyasiana.com/I/KR/KO/BaggageCalculator.do",
     "path": "/guide/baggage-calculator"
+  },
+  {
+    "slug": "restricted-items",
+    "title": "운송제한 물품",
+    "section": "여행 준비",
+    "group": "수하물",
+    "source": "https://flyasiana.com/C/KR/KO/contents/restricted-transport-items",
+    "path": "/guide/restricted-items"
   }
 ]
