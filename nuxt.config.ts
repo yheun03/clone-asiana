@@ -1,3 +1,5 @@
+import navigation from './app/data/navigation.json'
+
 const isGithubPages = process.env.NITRO_PRESET === 'github_pages'
 
 export default defineNuxtConfig({
@@ -23,6 +25,9 @@ export default defineNuxtConfig({
             '/booking/payment',
             '/booking/complete',
             '/my-asiana',
+            ...navigation
+              .filter((item) => item.path.startsWith('/guide/'))
+              .map((item) => item.path),
           ]
         : [],
     },

@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { image } from '~/constants/assets'
-import home from '~/data/temp/home.json'
+import navigation from '~/data/navigation.json'
 
-const menus: Record<string, string[]> = home.menus
+const menus = [...new Set(navigation.map((item) => item.section))]
+const groups = computed(() => [
+  ...new Set(navigation.filter((item) => item.section === menu.value).map((item) => item.group)),
+])
 const menu = ref('')
 const dialog = useState<string>('archive-dialog', () => '')
 const archive = (title: string) => {
@@ -62,11 +65,12 @@ function openMenu(title: string) {
       /></NuxtLink>
       <nav aria-label="주요 메뉴">
         <button
-          v-for="(_, name) in menus"
+          v-for="name in menus"
           :key="name"
           :aria-expanded="menu === name"
+          aria-controls="site-menu"
           @mouseenter="menu = name"
-          @click="menu = menu === name ? '' : name"
+          @click="menu = name"
         >
           {{ name }}
         </button>
@@ -89,15 +93,34 @@ function openMenu(title: string) {
       </div>
       <div
         v-if="menu"
+        id="site-menu"
         class="site-header__dropdown"
       >
-        <strong>{{ menu }}</strong><button
-          v-for="item in menus[menu]"
-          :key="item"
-          @click="openMenu(item)"
+        <button
+          class="site-header__menu-close"
+          aria-label="주요 메뉴 닫기"
+          @click="menu = ''"
         >
-          {{ item }} <span>›</span>
+          닫기 ×
         </button>
+        <div class="site-header__mega page-width">
+          <section
+            v-for="group in groups"
+            :key="group"
+            class="site-header__menu-group"
+          >
+            <h2>{{ group }}</h2>
+            <NuxtLink
+              v-for="item in navigation.filter(
+                (item) => item.section === menu && item.group === group,
+              )"
+              :key="item.slug"
+              :to="item.path"
+              @click="menu = ''"
+              >{{ item.title }}</NuxtLink
+            >
+          </section>
+        </div>
       </div>
     </div>
   </header>

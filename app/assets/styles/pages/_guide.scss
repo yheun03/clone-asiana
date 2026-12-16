@@ -1,0 +1,558 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.guide-page {
+  padding-bottom: 90px;
+  line-height: 1.7;
+  &__breadcrumbs {
+    background: #6d6e70;
+    color: white;
+    .page-width {
+      display: flex;
+      align-items: stretch;
+    }
+    a,
+    span,
+    select {
+      min-height: 48px;
+      padding: 10px 22px;
+      border: 0;
+      border-right: 1px solid #ffffff40;
+    }
+    a {
+      text-decoration: none;
+      font-size: 20px;
+      padding-block: 6px;
+    }
+    select {
+      color: inherit;
+      background: transparent;
+      min-width: 180px;
+      max-width: 320px;
+    }
+    option {
+      color: $text-color;
+      background: white;
+    }
+  }
+  &__content {
+    max-width: 1180px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 40px;
+    font-weight: 400;
+    margin: 52px 0 48px;
+    line-height: 1.3;
+  }
+  h2 {
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  &__tabs {
+    display: flex;
+    background: #6d6e70;
+    margin-bottom: 35px;
+    overflow: auto;
+  }
+  &__tabs button {
+    flex: 1 0 130px;
+    color: white;
+    padding: 18px 15px;
+    border: 1px solid #858585;
+    line-height: 1.5;
+  }
+  &__tabs .is-active {
+    background: white;
+    color: $text-color;
+    border-color: #666;
+    border-bottom-color: white;
+    box-shadow: inset 0 3px $club-color;
+  }
+  &__hero {
+    min-height: 190px;
+    padding: 40px;
+    background: #f3f3f3;
+    border-bottom: 1px solid $border;
+    p {
+      margin-top: 15px;
+      max-width: 610px;
+      font-size: 16px;
+      white-space: pre-line;
+    }
+    &--image {
+      min-height: 240px;
+      background-position: right center;
+      background-size: auto 100%;
+      background-repeat: no-repeat;
+      padding-right: 40%;
+    }
+  }
+  &__section {
+    margin-top: 48px;
+  }
+  &__section > h2 {
+    margin-bottom: 20px;
+  }
+  &__section > p {
+    color: #555;
+    margin-bottom: 20px;
+    font-size: 16px;
+  }
+  &__list {
+    padding-left: 22px;
+    color: #555;
+    margin: 14px 0;
+    li {
+      padding: 5px 0;
+    }
+  }
+  &__steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: $border;
+    border: 1px solid $border;
+    padding: 0;
+    list-style: none;
+    li {
+      padding: 28px;
+      background: $surface-subtle;
+    }
+    b {
+      color: $club-color;
+      font: 30px $font-number;
+      display: block;
+      margin-bottom: 16px;
+    }
+  }
+  &__table-scroll {
+    overflow-x: auto;
+    margin: 20px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 2px solid #666;
+    font-size: 15px;
+  }
+  th,
+  td {
+    padding: 18px 22px;
+    border: 1px solid $border;
+    text-align: left;
+    min-width: 130px;
+  }
+  thead th {
+    background: #f3f3f3;
+    font-weight: 500;
+    text-align: center;
+  }
+  tbody th {
+    background: #fafafa;
+    font-weight: 400;
+    width: 28%;
+  }
+  &__gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-start;
+    figure {
+      margin: 0;
+      flex: 1 1 240px;
+      min-width: 0;
+      text-align: center;
+    }
+    img {
+      max-height: 500px;
+      object-fit: contain;
+    }
+    figcaption {
+      color: $text-muted;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+  }
+  &__gallery--map {
+    display: block;
+    figure > div {
+      overflow: auto;
+      padding: 20px 0;
+    }
+    img {
+      max-height: none;
+      max-width: 100%;
+    }
+    .is-zoomed img {
+      max-width: none;
+      width: 1600px;
+    }
+  }
+  &__faq {
+    border-top: 1px solid $border;
+    &:last-child {
+      border-bottom: 1px solid $border;
+    }
+    summary {
+      cursor: pointer;
+      padding: 22px;
+      font-size: 17px;
+    }
+    summary b {
+      color: $club-color;
+      margin-right: 18px;
+    }
+    p {
+      padding: 24px 50px;
+      background: $surface-subtle;
+    }
+  }
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  &__button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    min-height: 46px;
+    padding: 10px 25px;
+    border: 1px solid #666;
+    background: white;
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+    cursor: pointer;
+    &:hover {
+      background: #f2f2f2;
+    }
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    &--primary {
+      background: $club-color;
+      border-color: $club-color;
+      color: white;
+      &:hover {
+        background: #85003b;
+      }
+    }
+  }
+  &__notice {
+    margin-top: 55px;
+    padding: 28px;
+    border: 1px solid $border;
+    background: $surface-subtle;
+    h2 {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+    p {
+      font-size: 14px;
+      color: $text-muted;
+    }
+    a {
+      display: inline-block;
+      margin-top: 14px;
+      text-underline-offset: 4px;
+    }
+  }
+  &__related {
+    margin-top: 35px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    a {
+      @include flex-align(space-between);
+      gap: 12px;
+      padding: 15px;
+      border-bottom: 1px solid $border;
+      text-decoration: none;
+    }
+    a:hover {
+      color: $club-color;
+    }
+  }
+}
+.guide-tools {
+  margin-top: 35px;
+  border: 1px solid $border;
+  &__demo {
+    padding: 10px 24px;
+    font-size: 12px;
+    color: $club-color;
+    background: #fbf6f8;
+    span {
+      color: $text-muted;
+      margin-left: 12px;
+    }
+  }
+  &__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-end;
+    padding: 30px;
+    background: $surface-subtle;
+  }
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 15px;
+    flex: 1 1 160px;
+  }
+  input,
+  select {
+    width: 100%;
+    border: 1px solid #aaa;
+    padding: 12px;
+    border-radius: 0;
+    min-height: 46px;
+    color: $text-color;
+    background: white;
+    min-width: 0;
+  }
+  &__swap {
+    border: 1px solid #aaa;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+    margin-bottom: 3px;
+  }
+  &__results {
+    padding: 30px;
+    border-top: 1px solid $border;
+    h2 {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+    small {
+      display: block;
+      color: $text-muted;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    p {
+      margin: 14px 0;
+    }
+    dt {
+      font-weight: bold;
+    }
+    dd {
+      margin: 5px 0 20px;
+    }
+  }
+  &__message {
+    padding: 20px 30px;
+    color: $club-color;
+  }
+  &__allowance {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+    background: $surface-subtle;
+    strong {
+      font: 36px $font-number;
+      color: $club-color;
+      margin-bottom: 12px;
+    }
+  }
+  &__calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border-top: 1px solid $border;
+    border-left: 1px solid $border;
+    > div {
+      display: flex;
+      flex-direction: column;
+      min-height: 85px;
+      padding: 12px;
+      border-right: 1px solid $border;
+      border-bottom: 1px solid $border;
+    }
+    b {
+      color: $club-color;
+      font-size: 13px;
+    }
+  }
+  &__reservation {
+    padding: 20px;
+    border: 1px solid $border;
+    .guide-page__button {
+      margin: 10px 10px 0 0;
+    }
+  }
+  &__cash,
+  &__seat-picker,
+  &__directory {
+    padding: 30px;
+    p {
+      margin: 14px 0;
+    }
+  }
+  &__cash input {
+    padding-inline: 0;
+    accent-color: $club-color;
+  }
+  &__seats {
+    display: grid;
+    grid-template-columns: repeat(6, 48px);
+    gap: 12px;
+    padding: 24px 0;
+    button {
+      border: 1px solid #777;
+      height: 45px;
+      background: #f0f0f0;
+      border-radius: 5px 5px 0 0;
+    }
+    button:nth-child(6n + 3) {
+      margin-right: 12px;
+    }
+    button:disabled {
+      background: #888;
+      color: #fff;
+      cursor: default;
+    }
+    .is-selected {
+      color: white;
+      background: $club-color;
+      border-color: $club-color;
+    }
+  }
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+    article {
+      border: 1px solid $border;
+    }
+    article > img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    article > div {
+      padding: 24px;
+    }
+    h3 {
+      font-size: 22px;
+      margin: 8px 0;
+    }
+    small {
+      color: $text-muted;
+    }
+  }
+}
+@media (max-width: 900px) {
+  .guide-page {
+    &__breadcrumbs .page-width {
+      width: 100%;
+    }
+    &__breadcrumbs select {
+      min-width: 0;
+      flex: 1;
+      max-width: 45%;
+      padding: 10px;
+    }
+    &__hero--image {
+      padding-right: 35%;
+    }
+    &__related {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+@media (max-width: 600px) {
+  .guide-page {
+    h1 {
+      font-size: 29px;
+      margin: 35px 0;
+    }
+    h2 {
+      font-size: 22px;
+    }
+    &__breadcrumbs span {
+      display: none;
+    }
+    &__breadcrumbs select {
+      font-size: 12px;
+    }
+    &__hero {
+      padding: 25px;
+      min-height: 150px;
+    }
+    &__hero--image {
+      background-image: none !important;
+    }
+    &__tabs button {
+      padding: 14px;
+    }
+    &__section {
+      margin-top: 35px;
+    }
+    &__steps {
+      grid-template-columns: 1fr 1fr;
+    }
+    &__steps li {
+      padding: 20px;
+    }
+    th,
+    td {
+      padding: 14px;
+    }
+    &__faq summary {
+      padding: 18px 10px;
+      font-size: 15px;
+    }
+    &__faq p {
+      padding: 20px;
+    }
+    &__notice {
+      padding: 22px;
+    }
+    &__related {
+      grid-template-columns: 1fr;
+    }
+  }
+  .guide-tools {
+    &__form,
+    &__results,
+    &__cash,
+    &__seat-picker,
+    &__directory {
+      padding: 20px;
+    }
+    &__form label {
+      flex-basis: 100%;
+    }
+    &__form > .guide-page__button {
+      width: 100%;
+    }
+    &__swap {
+      margin: -12px 0;
+    }
+    &__seats {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+      font-size: 12px;
+    }
+    &__cards {
+      grid-template-columns: 1fr;
+    }
+    &__calendar > div {
+      min-height: 65px;
+      padding: 6px;
+      font-size: 12px;
+    }
+  }
+}
