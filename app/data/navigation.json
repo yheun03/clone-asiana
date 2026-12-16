@@ -78,5 +78,13 @@
     "group": "운항정보",
     "source": "https://flyasiana.com/C/KR/KO/menu/id/CM201802220000728275",
     "path": "/guide/schedule"
+  },
+  {
+    "slug": "flight-status",
+    "title": "출도착 조회",
+    "section": "예약",
+    "group": "운항정보",
+    "source": "https://flyasiana.com/C/KR/KO/menu/id/CM201802220000728276",
+    "path": "/guide/flight-status"
   }
 ]

@@ -1,0 +1,20 @@
+{
+  "slug": "flight-status",
+  "title": "출도착 조회",
+  "section": "예약",
+  "group": "운항정보",
+  "source": "https://flyasiana.com/C/KR/KO/menu/id/CM201802220000728276",
+  "intro": "탑승 구간의 출도착 안내 화면을 확인하세요.",
+  "tabs": [
+    {
+      "label": "출도착 조회",
+      "sections": [
+        {
+          "title": "운항 현황 안내",
+          "text": "이 페이지는 실제 운항 데이터와 연결되지 않습니다. 공항 이동 전 공식 홈페이지와 공항 안내판에서 최신 출발, 도착 시각을 확인해 주세요."
+        }
+      ]
+    }
+  ],
+  "widget": "flight-status"
+}
