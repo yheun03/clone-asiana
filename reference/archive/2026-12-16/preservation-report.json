@@ -1,0 +1,21 @@
+{
+  "capturedAt": "2026-12-16 Asia/Seoul",
+  "pageScreenshotFiles": 103,
+  "additionalNativeScreenshotFiles": 2,
+  "domRecords": 102,
+  "initialPageSnapshots": 55,
+  "assetUrlRecords": 1515,
+  "uniqueAssetUrls": 1403,
+  "rawAssetFiles": 1403,
+  "failedAssetUrls": 18,
+  "missingBasicPageIndexes": [
+    34,
+    36
+  ],
+  "limitations": [
+    "모든 하위 탭, 모달 상태, 로그인 이후 화면을 확보한 것은 아닙니다.",
+    "메인 화면은 종료 안내가 표시된 시점의 상태입니다.",
+    "실제 발권과 로그인은 점검 또는 서비스 종료로 진행되지 않았습니다.",
+    "HTML은 원본 스크립트와 숨김 입력 요소를 제외한 참고 자료입니다."
+  ]
+}

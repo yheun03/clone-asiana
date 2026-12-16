@@ -10,3 +10,6 @@ test-results/
 .env
 .env.*
 !.env.example
+
+# Local preservation backups
+.preservation-backups/

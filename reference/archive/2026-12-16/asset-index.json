@@ -9525,5 +9525,1083 @@
     "contentType": "image/png",
     "sha256": "939dab547928e2f5cef70d06384b570b53692d21ac8f6bad96348c8fb73047d4",
     "bytes": 6589
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/A321_174seat_Economy_Image_05.jpg",
+    "file": "raw-assets/9d696fbada9df6803486.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "50da9da52e70f411e4b5e15489204b057596ab3c604e9acc6ad6e54ddd729bb5",
+    "bytes": 231154
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/A330_290seat_Business_Image_04.jpg",
+    "file": "raw-assets/70004e5769e54ef96105.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "b8353794a237a688cc9627a7ea01ddc5ccea834a09afb7e61f9cc380f20294a1",
+    "bytes": 145010
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/B777-300seat_Business_Image_04.jpg",
+    "file": "raw-assets/8beaceea42f96717413a.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "457a7b27fee31234fd3c398500a1096e8a1872f87f9d442251a2b282ebb4df01",
+    "bytes": 265879
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/B777-300seat_EconomyP_Image_01.jpg",
+    "file": "raw-assets/1e9b88eefe99b91fcc4e.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "7cc9e698c63da7607cbb0397eb9f538c3d47d89dc6df2a8e88b7c3bea701caf3",
+    "bytes": 263324
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/B777-300seat_Economy_Image_05.jpg",
+    "file": "raw-assets/5ba341395497f95e3be4.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "7f6219953039647832e704211edc3c21bfb470e00208a6002fe6eec28983801a",
+    "bytes": 175684
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/B777-301seat_Economy_Image_03.jpg",
+    "file": "raw-assets/0e60f216c72c25ffe633.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "8d5f61090d26b246b9696502523828e7b7698a229d7a9626d6afc9afcff6c3ae",
+    "bytes": 195251
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/B777-302seat_2_Business_Smartium_Image_05.jpg",
+    "file": "raw-assets/c6a72ee9916478a8a0ee.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "a9595b83a010183e9c8813adbe55d6f6e3dc9edfb8c02d6833c31eb713a54415",
+    "bytes": 170759
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/checkin_auto_step01_ko.png",
+    "file": "raw-assets/9c2690ad6cf3a7e22af5.png",
+    "contentType": "image/png",
+    "sha256": "10ddc089547b815f87302bca1aa9f7f82b8ee8582cfe54034006af633f9d90f0",
+    "bytes": 35696
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/checkin_auto_step02_ko.png",
+    "file": "raw-assets/f66c97eb2ab1fc34aa0e.png",
+    "contentType": "image/png",
+    "sha256": "bb6a9d12d24eb11d2a6bc82070565cf58b270e7c7ff6f1c820d2f29bc7a22010",
+    "bytes": 34261
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/checkin_auto_step03_ko.png",
+    "file": "raw-assets/b21686bebc72151e687d.png",
+    "contentType": "image/png",
+    "sha256": "a118e3b2f2684cc81feac68318301fd77e8a273a833d7fed04f521eb557be4af",
+    "bytes": 29571
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/checkin_auto_step04_ko.png",
+    "file": "raw-assets/135dcfd715e2e25d13fa.png",
+    "contentType": "image/png",
+    "sha256": "9772f854d0dfcb1373410e48a10192c2108b7087caca40e580b92814e7eeb450",
+    "bytes": 40629
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_chkin_self01.png",
+    "file": "raw-assets/f1177db0bcb0adb2389f.png",
+    "contentType": "image/png",
+    "sha256": "50d95c0f6039322fe6424c20fa8ea5ea13fdb1b4a713cb4d377c7deede9256b3",
+    "bytes": 7552
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_chkin_self02.png",
+    "file": "raw-assets/9eb04edd87872ccc524d.png",
+    "contentType": "image/png",
+    "sha256": "5771a75ce63920620ff7ebad46f7b7689efe267f598d3de40a282f64bcd569b5",
+    "bytes": 3085
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_chkin_self03.png",
+    "file": "raw-assets/13aae3674368a0b852c6.png",
+    "contentType": "image/png",
+    "sha256": "7103b7586a4ef5547074984f310c065ed95e935b9f7c0581611cc807ddc38d9c",
+    "bytes": 2992
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_chkin_self04.png",
+    "file": "raw-assets/4d5cc35f5af6459ead84.png",
+    "contentType": "image/png",
+    "sha256": "e459138e150325dcef43f4e9cb846232f4e8f4f11c82c7775d29fa48d0320f0b",
+    "bytes": 3992
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_common_monitor.jpg",
+    "file": "raw-assets/c1649cebdd26f4ae2fc5.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "2ccc43ad5f215b6384740705e0d197def7aef59ed3f61cccc89c50b28a3dd607",
+    "bytes": 61831
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_musictype01_step01.jpg",
+    "file": "raw-assets/6b4d0fa70c74fb0be8ea.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "9f0879b9df582d84267471c6d03c92bdd164142eb05bb577dce232d40260f2f3",
+    "bytes": 15290
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_musictype01_step02.jpg",
+    "file": "raw-assets/30947a0ed4622b9d7d11.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "ed987e8f4687fbab04be5ca7a6e7fe8893c0fe19dfaa7b677ebc1eae2466d181",
+    "bytes": 16364
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_musictype01_step03.jpg",
+    "file": "raw-assets/65b01e0923a606997f1e.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "a7d7dcb81ece88620da86c421aaed6a897436d5e2d2c44199e749e46e2bb1808",
+    "bytes": 19986
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_musictype01_step04.jpg",
+    "file": "raw-assets/d19c3ccbefa43d2172e5.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "571f42a66c133dc8f186df15d4bd954ac1a17f2ec3fb41895be8265b544c8a89",
+    "bytes": 17041
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_musictype02_step01.jpg",
+    "file": "raw-assets/65a727dac6113d8d303d.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "fa1e29222674b7d1c5f4a0e7642e0b1277b00eb49ae95ff88a710ea9c7761ab1",
+    "bytes": 11645
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_musictype02_step02.jpg",
+    "file": "raw-assets/e0e9c8f7959ca23ee261.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "3f4e2e67c847dcaa7960694bd7ebf5fb405d912b83da67ab1a37c3fd0e5d163c",
+    "bytes": 9715
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_musictype02_step03.jpg",
+    "file": "raw-assets/bac3c2602795dfb07527.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "ef6d67cd0d3af29a54fd762feb7ca626909f1b423276d2c7638e3a8f1809ba17",
+    "bytes": 15811
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_musictype02_step04.jpg",
+    "file": "raw-assets/0221cd94ad5be1696a26.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "122da576ee4b522e517509373d9c37d3e24e44281098f9804df1943a2848d8ae",
+    "bytes": 14649
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_musictype03_step01.jpg",
+    "file": "raw-assets/8b995030ec33eb61c6f9.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "7dbc272dc2c0ffb670806f6d5d2af2ce05513ee659ca174a306bf7f8eac30a73",
+    "bytes": 57701
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_musictype03_step02.jpg",
+    "file": "raw-assets/8bb51ce58b9f64f6f32a.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "0c194a10d12aa48b592d838918e581e0fffb1c0e871a105e9b33d42e462bef47",
+    "bytes": 27072
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_musictype03_step03.jpg",
+    "file": "raw-assets/7f2b1c88e2039c69c794.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "64ea1b97e7956a3c545dc34d825e670ae47e7e70a59f798683a7eaaaa21dc87e",
+    "bytes": 29697
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_musictype03_step04.jpg",
+    "file": "raw-assets/80ee868a879eb9f36a2f.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "2efd2ce092bbb2665c746fd0948517f8d36b69e0e45b8460c68abc1914d8dd71",
+    "bytes": 30856
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_musictype04_step01.jpg",
+    "file": "raw-assets/dae253845fc5256fc96f.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "c02aeeacd4799884cfa9e3201d882807aab2265843a9d772695f0b0c687b4222",
+    "bytes": 45137
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_musictype04_step02.jpg",
+    "file": "raw-assets/c83ec7c5b67dc910913c.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "29cb0dd4ee29c40a81be4dd6fce78bb0c8763553593ffb0048081754f7f60bd6",
+    "bytes": 39350
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_musictype04_step03.jpg",
+    "file": "raw-assets/c38ec366db6e2cbecf3d.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "807d48259a16e240b99e46b43b593b3ba1c0a0fd22b99b38ae716e7bbef0fe05",
+    "bytes": 41825
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_musictype04_step04.jpg",
+    "file": "raw-assets/39e4cef5781917cc94bb.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "672fad52d4160962b5e70f6379070bfbd09dc3f385fa5d75473c23d6fdffeee1",
+    "bytes": 48119
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_musictype04_step05.jpg",
+    "file": "raw-assets/d62afc05029d627989cc.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "d47aeeb11b8602fc93836a9483df19ec8b9769b5843135770fbd842659ac82cf",
+    "bytes": 50913
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_videotype01_step01.jpg",
+    "file": "raw-assets/02c2fd199e4475bb4a48.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "0f223505e03024ee325ba376e6a7c2c0a2d9a03eed25a7575860f5117008a195",
+    "bytes": 14492
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_videotype01_step02.jpg",
+    "file": "raw-assets/93657273a01de904e144.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "0e15caa9b0e6c5fc97c9a232b4204756e28942ab83420215dff727de39acf2b3",
+    "bytes": 14997
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_videotype01_step03.jpg",
+    "file": "raw-assets/cdb63dcd9c241d2e162d.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "e7b8e1abd215832fcb39dec90ec5a7f52b751b33407345027c943c0a5d1967fa",
+    "bytes": 16783
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_videotype01_step04.jpg",
+    "file": "raw-assets/fc0e79ea1f5b142068fd.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "f33afc7fa7b51665e1000ee561fe6ae666cc48de81af1e4d9dedbc5472c7dcfb",
+    "bytes": 14515
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_videotype02_step01.jpg",
+    "file": "raw-assets/ac1c504e7ecdc4e8f3cb.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "fa1e29222674b7d1c5f4a0e7642e0b1277b00eb49ae95ff88a710ea9c7761ab1",
+    "bytes": 11645
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_videotype02_step02.jpg",
+    "file": "raw-assets/65b464c0ab227ebb40de.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "95027f38039a097d6acf8110c58d3bf5eb20ea23aa42fb1eccbac3abb7ea24ec",
+    "bytes": 10667
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_videotype02_step03.jpg",
+    "file": "raw-assets/5b1cf3bcbd6dfc1c7321.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "8bd8279c62a744b8e6b7fb6e653cccca69d2635692e032eb46672084aa1e01c4",
+    "bytes": 11835
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_videotype02_step04.jpg",
+    "file": "raw-assets/c7ca03d70a6d7ea21727.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "91d78bbdec54d5aa5e5a1f6a88da357ee4fa1f11a366e07102b303dbb1d2333b",
+    "bytes": 10089
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_videotype03_step01.jpg",
+    "file": "raw-assets/9ea55b6258317df6582f.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "0784dc5b7e68bb16c1c818b296f65b5182bd6f3d6b0f756d5c97d8135daf141a",
+    "bytes": 18109
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_videotype03_step02.jpg",
+    "file": "raw-assets/94b3522d37cf7d152161.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "395c57a3a142b8238d822efa6dd196c068a5a004e2ba049df52b66061f8e7b37",
+    "bytes": 27005
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_videotype03_step03.jpg",
+    "file": "raw-assets/2f9a7865ca48ce9e392c.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "e969da3443d59d9cda0c6c6e8365b4656263bc7d2eb33d40a6599cf0ddca19c0",
+    "bytes": 30916
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_videotype03_step04.jpg",
+    "file": "raw-assets/bc836e294d40322243ad.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "aa0bf7e2f7ddfc3ea1ebc48660648d5c95ab048f430dcf9df7c02d0803e77132",
+    "bytes": 21858
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_videotype04_step01.jpg",
+    "file": "raw-assets/f6a15ec3955015f11d5d.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "d4e817f6d72d45e85e4428fcc8bf17ae2c174a713c7c0f5524e69875e6b5ee04",
+    "bytes": 45137
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_videotype04_step02.jpg",
+    "file": "raw-assets/67610894e47d362ee40c.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "034d34ec3b1f2fb332225c1ec0bdbf21678fcde35a8f300920d5b6ed62821e28",
+    "bytes": 37092
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_videotype04_step03.jpg",
+    "file": "raw-assets/3e78c7834189c63abbd2.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "b610c5438b1f82eadd248c9ac5f8f33266316be6056b53bff175d307586dc0ad",
+    "bytes": 67963
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_videotype04_step04.jpg",
+    "file": "raw-assets/141215e700c50d3ffa8e.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "81d43b67aded2faa33b5c2cf3b9bcc5f36f7df410f92e87be82a7d343569d43b",
+    "bytes": 41450
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_entertainment_videotype04_step05.jpg",
+    "file": "raw-assets/f7019753cd0411689f7a.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "9d67dbe020f638567c091d4adf814f0e6c4e1028e07763e94e0fd1c35c29404f",
+    "bytes": 29252
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_game_handset.png",
+    "file": "raw-assets/154b4ff7e8590b462e01.png",
+    "contentType": "image/png",
+    "sha256": "16c662dad0b29a5c7a12977110451a080980151b3fe8be6b686d18a84c792c03",
+    "bytes": 30663
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_inflight08.png",
+    "file": "raw-assets/94db9440da3a7027a653.png",
+    "contentType": "image/png",
+    "sha256": "4787bf36841c3724ef5801e493dae31b3649be1935aeef0ab2910d5a863f4d5f",
+    "bytes": 252565
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_inflight13.png",
+    "file": "raw-assets/dec73a14481fb38ee85e.png",
+    "contentType": "image/png",
+    "sha256": "463ae0042a939e5fcbe730d4f7cd1358fb72522e5e5de167971f8ef8bac85377",
+    "bytes": 263965
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_infoBrowser_set03.png",
+    "file": "raw-assets/478e3823499fa609eb6b.png",
+    "contentType": "image/png",
+    "sha256": "4e761bdd9fecc1dfb6e5ea0ef921818fcac13575e80769c30b0edb9806c71ace",
+    "bytes": 87568
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_infoBrowser_set04.png",
+    "file": "raw-assets/6f82344cd28afc63470d.png",
+    "contentType": "image/png",
+    "sha256": "e292428b1ca12b83d20dd0b26a5ec5e9bcc5803ca41e86a4c90ce2c28bd8e84a",
+    "bytes": 40812
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_infoBrowser_set05.png",
+    "file": "raw-assets/46d302d3065bc2c07dbc.png",
+    "contentType": "image/png",
+    "sha256": "d7605b017bf955b45d638d1088f583af21632f8bfc1b6e23662774e6c7f9e00f",
+    "bytes": 89128
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_infoBrowser_set06.png",
+    "file": "raw-assets/f143f1f7462a1fd4377f.png",
+    "contentType": "image/png",
+    "sha256": "135ff8326d65e3fc3f11cc606e9c5d35136f9fae6d63c28dbbbbd5c6902dc6c0",
+    "bytes": 42073
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_infoBrowser_set07.png",
+    "file": "raw-assets/bb1a7a6c2a3a7fcb422f.png",
+    "contentType": "image/png",
+    "sha256": "431646764dc1a6ea480bc34bee45e3a743e87b27080d82b17b2ee5ca754851b8",
+    "bytes": 69300
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_main_menu_type01.jpg",
+    "file": "raw-assets/1005cc30e43d8007dcb9.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "fd5fa9a726e84a1c3192b0edd5dd8a1d76838a734f62f0712d1303b9852991d7",
+    "bytes": 43430
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_main_menu_type02.jpg",
+    "file": "raw-assets/a7871dbb9c3bcbfb88ae.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "73966a7ddff5588ee2c59368ac240d00ba117e0236c0a2752853606e996515e6",
+    "bytes": 37053
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_main_menu_type03.jpg",
+    "file": "raw-assets/d40feb85b384e3f49ab5.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "16e3edebd4cf1bbf7419814f1174f221ca9e723d07a9fd90a0373e25b1bce4bc",
+    "bytes": 71953
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_main_screen_type01.jpg",
+    "file": "raw-assets/c81fa020ec26ca65e173.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "88ad43911e4ab4784630d024bb385271f1e0bb27790f6d351d8dea94f5aaa9c4",
+    "bytes": 49534
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_main_screen_type02.jpg",
+    "file": "raw-assets/272509f9802ade1a4fd9.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "363a0564ec2effd9efd9466759c9a63451bb05d14af3f2006ac744f5903431aa",
+    "bytes": 21730
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_main_screen_type03.jpg",
+    "file": "raw-assets/55068c684d968926398d.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "1ac144f45666cf580d489f79594474e2e07ffe2cead74bd793bfa41c444bfa77",
+    "bytes": 85457
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_personal_earphone.png",
+    "file": "raw-assets/0ab163a061c004e1a599.png",
+    "contentType": "image/png",
+    "sha256": "dbf5ddcf1a0e03dc90c63e1ad90d7c6631917becbd81199ea158116583e1217c",
+    "bytes": 8117
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_personal_monitor_type1.png",
+    "file": "raw-assets/8ab20ba34e28d9b72550.png",
+    "contentType": "image/png",
+    "sha256": "8ea1ea394aa450fc4501e46ffbdf8822f15f4f2bf287323066683b3b9dc99fb3",
+    "bytes": 53486
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_personal_monitor_type2.png",
+    "file": "raw-assets/1bcd06b3ed9de8bce29f.png",
+    "contentType": "image/png",
+    "sha256": "db69c647ecfc473bcee8f10f1abaac07e9943faee73ab65deb5deba13ef7b1c0",
+    "bytes": 65457
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_personal_monitor_type3.png",
+    "file": "raw-assets/c9c7409e0f235f4c8334.png",
+    "contentType": "image/png",
+    "sha256": "4df30927a36f5a0603c8796e4413c9378e021cd923f9272989c9aba7a3bb64f3",
+    "bytes": 63892
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_system_access01.jpg",
+    "file": "raw-assets/783d5e2d0dd517f1495a.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "e60f492f6d49086038fef715f8394a9a2705e15298bb8356d4ae865cd5ef4ffe",
+    "bytes": 41830
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_system_access02.jpg",
+    "file": "raw-assets/de7680cecb1a0780be8b.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "7c0dd735bc8aff3ad0e2ef108386cf46b24207bc17f46260a8fd703142196115",
+    "bytes": 60927
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_system_access03.jpg",
+    "file": "raw-assets/d299eba11a9c54830710.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "ea27dca4b178844fc0e3b77f332086cc31724aa312e40d9592a0579dbdb9c233",
+    "bytes": 44492
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/img_ticket.png",
+    "file": "raw-assets/e969f5a70072740b6ac6.png",
+    "contentType": "image/png",
+    "sha256": "caf7f00b64cc72059d50358b619dfe331287ad2bd8dd60111c848ec53e753c12",
+    "bytes": 72952
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/editor/image/20210305/0a7bbfc8-e29b-40d3-860b-47cb1cea1320.jpeg",
+    "file": "raw-assets/e0337c5414a4522c4b3b.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "4f58459991d29a4f0c744a85b9b693196018b521d4324788ab9a512f411da1a5",
+    "bytes": 54826
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/editor/image/20210305/bf645e51-65f5-4b2d-a45b-e24d83092f41.jpeg",
+    "file": "raw-assets/e5fd0460c4c7de9762f4.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "998fc8ba8b854527011ebe16affddf4dd4633627ea2c3a44c349382bab803cb0",
+    "bytes": 58299
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/editor/image/20210305/c1a0a49c-432e-4193-8b8a-13d13c8e7590.jpeg",
+    "file": "raw-assets/8010a3617ff4505d1b84.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "aa8a19fc5cd42560905857bf67acc069f55f366c66bad00ae7929715298805ad",
+    "bytes": 57615
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/editor/image/20210305/c5122b8e-d630-419a-91fb-0897ca374002.jpeg",
+    "file": "raw-assets/35f6f6c1a6a743e24873.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "af6e5057fc3c6033061f6c237cb91f092e343dadbe9ec7aed7dbbd25add41f9e",
+    "bytes": 86276
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/editor/image/20210305/fc9ff0e4-9553-43e6-820e-789485a788a1.jpeg",
+    "file": "raw-assets/153d07be735150b50a47.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "98d6e3fed33ed6eb7c6eabb6df7bc53acdbe675c1ffa1925faabc487900dd48f",
+    "bytes": 61205
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/editor/image/20240223/23ece29f-b160-4072-bae5-a19a791ce092.png",
+    "file": "raw-assets/ea629513372af31b2dfc.png",
+    "contentType": "image/png",
+    "sha256": "ef097a3fcb932a688fad4e57b8e17572efd92af1265592ba531d78e043cafd75",
+    "bytes": 120126
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/editor/image/20250408/00fbdd49-f143-40a1-9062-46673f078306.jpeg",
+    "file": "raw-assets/2d03b1da56ef48d7d2c7.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "33d36d8fa4b826595e60dc03949d244b35302f3867adcb7a2e4c7675154e0b48",
+    "bytes": 55769
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/editor/image/20251218/37678612-95e7-460c-839a-643a33f78c10.png",
+    "file": "raw-assets/1bd29a2973a57f6aba19.png",
+    "contentType": "image/png",
+    "sha256": "1a7cd9d56f0fcdf2006670ab21d12e7052ee4382568e8fc0a4c92de0d36bd7be",
+    "bytes": 75276
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/editor/image/20251218/a867d1ea-148c-4172-9146-1be08b3b7c35.png",
+    "file": "raw-assets/a69c26f4d29141b7536a.png",
+    "contentType": "image/png",
+    "sha256": "f3871bc69f0455335d1ea16808c6b6adcccfa359e531cde950e0d597c051e22a",
+    "bytes": 64836
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/editor/image/20251218/b846a860-95b3-4c15-8cd0-c90eee2bc41b.png",
+    "file": "raw-assets/98697883cc61d4c42cc9.png",
+    "contentType": "image/png",
+    "sha256": "132ca3c32bd467e2478408bb50fb79c34513a2f3a512554cd7936281bd6070e7",
+    "bytes": 86687
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/editor/image/20251218/d250f439-2d86-4b24-a9ec-f54d3ca8773d.png",
+    "file": "raw-assets/8c55d102294c4b77ba35.png",
+    "contentType": "image/png",
+    "sha256": "309143e95e03d00116aec2f538a803f015401736c6976a51a36791690e98e924",
+    "bytes": 88201
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/editor/image/20260220/4e38b6a4-8bfa-4002-b07e-e7033196c24a.png",
+    "file": "raw-assets/413a47f22dc642ba1ed7.png",
+    "contentType": "image/png",
+    "sha256": "6a1a5b33cfb2eab2a5e6ab3846ac6eb05854ee384199af8e83e5a9462afca4f5",
+    "bytes": 86356
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/editor/image/20260220/772b8268-a0c7-436f-878b-223eaf6a63ea.png",
+    "file": "raw-assets/13468172f04c18486570.png",
+    "contentType": "image/png",
+    "sha256": "2374c6c13b276344609600edf6c9c24ab59a45c24982c87180a58e900d89cf18",
+    "bytes": 64629
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/editor/image/20260223/a00e819e-c194-4191-bd1f-fdfdddf06a0e.png",
+    "file": "raw-assets/707ef1938890627a14ec.png",
+    "contentType": "image/png",
+    "sha256": "c37aa70a47e6a27362180e37d6551fddc24e04dbb4aa412edb00b0a682e1421e",
+    "bytes": 87958
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/editor/image/20260223/c1ab323a-0653-4840-b084-58b0bcb7a273.png",
+    "file": "raw-assets/7aff7902b914ea1786c6.png",
+    "contentType": "image/png",
+    "sha256": "75019b51e3327ce42836278121c170b9a10b55a002dec9630298f9d9610be5ae",
+    "bytes": 88965
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/editor/image/20260324/7c49dd70-ec16-4031-91ef-a1f7844239cd.jpeg",
+    "file": "raw-assets/05ec2336bc6a8f78b944.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "d18877e27078f11777d6fe32581fac9608561f67f01e845cfe46117653114c45",
+    "bytes": 108334
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/editor/image/20261123/fa5734b7-9ac0-4f6a-a0e6-87061d324ced.png",
+    "file": "raw-assets/2415c31a0b7270e81fb7.png",
+    "contentType": "image/png",
+    "sha256": "e29574ab241702fe798edd955335df0635b9c685c7992a814efb40eb7fc76a68",
+    "bytes": 545233
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/css/club_asis.css",
+    "file": "raw-assets/560c23e5d34fdf453e88.css",
+    "contentType": "text/css",
+    "sha256": "0edff5fa4fe6fa73140b2681eccfa9198ca8859a871ec444bb3998e81af84cdb",
+    "bytes": 12705
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/club/dutyfree_logo.png",
+    "file": "raw-assets/301d6f319257f6a85a61.png",
+    "contentType": "image/png",
+    "sha256": "27645589030224be7ef85942b74b70dc53c43742b53ce04c7beba768fc5229c0",
+    "bytes": 8789
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/club/kumhoresort_info_20200224.jpg",
+    "file": "raw-assets/f217dc869fa62078ecbd.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "bf5a390f6027565043fe6573df7da0be488c385185af1b7e65a19eb36b24484e",
+    "bytes": 253943
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/club/logoShop_logo.png",
+    "file": "raw-assets/3f319961944ebe88aa31.png",
+    "contentType": "image/png",
+    "sha256": "1041a28db57cb37efbcec8b72b9189c8e4f73c69ed113eac8a70d266080107f8",
+    "bytes": 6238
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/club/milepass_m_02.jpg",
+    "file": "raw-assets/aea367f3af561afbe2b4.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "3e1270059fe22cc24b2ccf4c2d203af715395f44c6de76f633371d1ba68859c3",
+    "bytes": 25463
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/club/milepass_m_03.jpg",
+    "file": "raw-assets/13f23e38d77740e3f67e.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "2407a811575850edf2b0899da11d5156a3ec51f584238458debffcef2fc4a648",
+    "bytes": 61941
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/club/milepass_m_04_01.jpg",
+    "file": "raw-assets/018bb14fd7982c6e54fb.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "cda566ed48f1839392ee70f0e3ef0115708eb1bfc5ecd3fd25fc0a92a28ee500",
+    "bytes": 118198
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/club/milepass_m_05.jpg",
+    "file": "raw-assets/a57c257f73ec6638848a.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "fa27167adf2ce2e9b53e9aac4090f403fab7075b7757601df9558ad54e324f3e",
+    "bytes": 32622
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/club/milepass_pc_02.jpg",
+    "file": "raw-assets/638aa23668b81d0572ae.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "c7e422ffe55e2ec2c483ab2fbce58dd6ab4b54e09976ccdec6b0be5333724b20",
+    "bytes": 35867
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/club/milepass_pc_03.jpg",
+    "file": "raw-assets/6db102bfdcd0cc3fc5d0.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "629768e28854aade184f922facaab12f608fb0a9e1168cae849ed308333617a6",
+    "bytes": 47080
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/club/milepass_pc_04.jpg",
+    "file": "raw-assets/d51b74bd51f094145a32.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "3bff8490842e6bfceb8ba912bef89f34e5b1655f3133b1782fab64a05b909998",
+    "bytes": 22619
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/club/milepass_pc_05.jpg",
+    "file": "raw-assets/c196fc143c31ad62f9c7.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "7a06eefaa15f056e6066259d7655a56df150c6f1ebd9564c7601792a0fd9c3bf",
+    "bytes": 17608
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/club/useinfo_m_01.jpg",
+    "file": "raw-assets/ff3977d371e460852602.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "01a57a5060041943fe7318081248673a9c5ca401192b78fe129d1cf4187299ed",
+    "bytes": 34972
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/club/useinfo_m_02.jpg",
+    "file": "raw-assets/dcaa81139e82cf6ca06b.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "6f2fad2f4b9be5d3577f499bfc3279724026c0deca43e44f4ba0404847ab63c7",
+    "bytes": 55597
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/club/useinfo_m_03.jpg",
+    "file": "raw-assets/68a9f4a86835206408f5.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "6532f7c9059dfff5d39aa08edd57c4d77de51c7947af8b9f045893eeaa3a2ec2",
+    "bytes": 31126
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/club/useinfo_m_04.jpg",
+    "file": "raw-assets/43b949e35391b610cd18.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "f9cd589765be17e29a930b1b2b655661dd35559a85501571d788e3cef4b060ab",
+    "bytes": 36723
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/club/useinfo_pc_01.jpg",
+    "file": "raw-assets/17bed62bc595f3eff445.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "89ec9aad6be8507622955c126627d40e98523c69ef402cd89d4ed7866e85bfd9",
+    "bytes": 41702
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/club/useinfo_pc_02.jpg",
+    "file": "raw-assets/ea7e5699ab241301e3ac.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "ac33b4c6984be24801ebb1ef683e1e5664aaa1333c18d69eb25007c9b65c3a77",
+    "bytes": 39584
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/club/useinfo_pc_03.jpg",
+    "file": "raw-assets/270c8f8e4faec3ec7ddf.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "8e6886a8ed2fec4c218b7e71cae34f6f715da4a2f1960e82545f4131cc0f0558",
+    "bytes": 40857
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/club/useinfo_pc_04.jpg",
+    "file": "raw-assets/da021fc84386011372a4.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "aead47f7c84114fd44ab488a944c71364cbaf1b8178def2de070a9541a6a766b",
+    "bytes": 37244
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/club/useinfo_pc_05.jpg",
+    "file": "raw-assets/ef5dca4194676b95de39.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "ddb7475b20d1198880bd1556ca5aaf71ff01d26146c95d656517d31e4896dbcd",
+    "bytes": 42212
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/mileageNow01.jpg",
+    "file": "raw-assets/4fa992d86047c3a35f9a.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "8a9b19e4f5bd0ccf2e30306e6f11e980551e1166e10c4c2cad959eb361d904c6",
+    "bytes": 136959
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/mileageNow02.jpg",
+    "file": "raw-assets/54722645ba050a62664b.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "a482921fcc40a4855dbba02bd1840043f702f11834ae5f96524db449ff58f76b",
+    "bytes": 116481
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/mileageNow03.jpg",
+    "file": "raw-assets/052c1bbbf2fdc8bc7bd0.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "7f23d38dbe13e2583744e8277c0b27fd9ad727a5882d30d5a33eff8a7571aa40",
+    "bytes": 153150
+  },
+  {
+    "source": "https://flyasiana.com/C/pc/image/sub/mileageNow05.jpg",
+    "file": "raw-assets/e2e15701f92928946b93.jpg",
+    "contentType": "image/jpeg",
+    "sha256": "e7a65d5db383c8420824080440b7392b35f3410d52ad8052c34e27e7d9d8f884",
+    "bytes": 131420
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/editor/image/20240220/82d31c85-6d25-4270-bad4-d1529cec29a9.png",
+    "file": "raw-assets/2ad0e519cd83d2f3aa10.png",
+    "contentType": "image/png",
+    "sha256": "4745e8750887b7de03faf69bf293007165d321b5cbf1b73c8a721d1f533f06d2",
+    "bytes": 56569
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/editor/image/20240220/a2cb3654-dccc-4034-a836-19c79dc4d0a1.png",
+    "file": "raw-assets/c8804c34b30704567356.png",
+    "contentType": "image/png",
+    "sha256": "e9dac32a124f3f51200f0fe1b0613b4ecdbe962da2e4b72c13084515a38b6e6e",
+    "bytes": 56444
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/editor/image/20260325/7b11282f-dc19-4a6b-8aed-e763a78d001c.jpeg",
+    "file": "raw-assets/cc9b9559e843a60fafb2.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "a851f17c742c31bb16e47d87deb38fbe65865165a323c8441c7ecac2e8c4830f",
+    "bytes": 147015
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20180330/056523fe-787e-4e17-8025-375b487b4c86.jpeg",
+    "file": "raw-assets/2fb204588d61f5eba0a0.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "4b40f79277ef870fa233cd2d291075ed148b25ca1eb27f5b89974710937b276f",
+    "bytes": 6437
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20180330/45b586d0-512f-456e-8ab9-3f8cc6cbca45.jpeg",
+    "file": "raw-assets/edd14f182b0efe47c92c.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "c7f0b8329f7e681ff8bfa62fca78adbcf32f70ed933f4cec72f4fd60ad307790",
+    "bytes": 7899
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20180330/4c4c71ec-1ce5-4e3a-a9a1-cce3022f1e64.jpeg",
+    "file": "raw-assets/ee25ae0915af86eda342.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "bb281bde544f77630fc7dbfd613553ea8511c5d911850f6fecf776a9199d74f9",
+    "bytes": 12294
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20180330/5cb50453-8066-4115-801b-54a9a8426e99.jpeg",
+    "file": "raw-assets/d70548b3368a1119ef3c.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "7fbc5d9b752ab29be249f1cf7de55c070e635dab3153010c74feca8df8d324af",
+    "bytes": 12581
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20180330/b11d26aa-342c-4669-9dbe-d656eeab9983.jpeg",
+    "file": "raw-assets/6c0070b97bb27d989f18.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "50c67907efcfc977c36e13d6cfc654d516b3bc3491edafe1f1d160116896b989",
+    "bytes": 19236
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20180330/c85db59b-501a-4039-a34a-885af328a8a1.jpeg",
+    "file": "raw-assets/adfe24e08c5b98758ed1.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "44542f788c628a1825acd93f29883ff882f7de24c603b30a77881b0ad485a26f",
+    "bytes": 18778
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20180409/3672f743-51b8-4995-b050-2a3185b2226d.jpeg",
+    "file": "raw-assets/3f6aca9721c1fe4f2f0a.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "30dfad18eff353c28ef52c11c102fe72b26866762d215a164ff1a5efa0fa48a0",
+    "bytes": 9748
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20180409/51adfeb7-1272-4dc1-a618-b959a61d1a11.jpeg",
+    "file": "raw-assets/399c4e259824cb1e4f59.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "0d7ea72c834aba6db24db890554e80b9629d6920c0048a9d1883b0944071716e",
+    "bytes": 9462
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20180409/5a3bbe24-83cc-40e2-bc1e-85e51c84d31e.jpeg",
+    "file": "raw-assets/56ee5a27b6f40c1fdade.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "4c347513da83b5ae4fa951544cc291606b56763540d59ff4a1e61016106b4fe4",
+    "bytes": 9096
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20180409/84f4e511-b092-442c-962a-8a577c6ad304.jpeg",
+    "file": "raw-assets/6d042a97114e37246b1d.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "ce02258c9cf4493ad20bc70619084ad52e8908837801f6c0f0d78df02c5970da",
+    "bytes": 11900
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20180409/bd1842a2-e4c2-43df-a0f3-edffd4118433.jpeg",
+    "file": "raw-assets/a70bb02cb18c82f2718f.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "40afad752e46c555b4330e3bd18a414db0e9d375e6370e66de6cf1245fee0643",
+    "bytes": 9702
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20180409/c3771101-c645-4baf-a2d9-552086ea5fc1.jpeg",
+    "file": "raw-assets/3b27453bbaf136e27239.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "8f408d4814be133f46449681ade6dc5b294c388a776056d6fc5cdecb2c196062",
+    "bytes": 9509
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20180409/c5873d09-7256-4661-8283-0ca6cb82da70.jpeg",
+    "file": "raw-assets/48be39ff7417cff3e788.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "87eafdbca72acb03b086b2ac41fcbc3d59662741f1065757534034d54a4efcd1",
+    "bytes": 6764
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20180409/cc5c308b-6faa-4a04-ac42-205fc30cbdea.jpeg",
+    "file": "raw-assets/e9a7ca8125e07891cbbc.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "8b34a0b2ddd105c9871eb69ae21bcc408c3597f36faab96571019160844f14ed",
+    "bytes": 9380
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20180410/a0ec4525-b4ce-4836-b49d-a324759d4cb0.jpeg",
+    "file": "raw-assets/2cb94bf07755c162ec22.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "ab03490e15c4cd956ef59c98bfcf2219dd4e2eaa3372c1aa8e1cf67a5ddbf7ff",
+    "bytes": 7590
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20180416/0f032e65-1c2c-4861-9089-41064eb291ae.jpeg",
+    "file": "raw-assets/9a9822f967f124cf2a70.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "719c23203b382fccfe18797d58dd3c4cd3b7ce590f497bec13c4b06b0bcacf0b",
+    "bytes": 17805
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20180416/a439174a-a5f0-42ec-86e3-808eeaf3510b.jpeg",
+    "file": "raw-assets/d9a851df4099a64b0fbe.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "6df0cb71dbeb3b4525ac9434b320a06176f0cf1ef8f5bd96ad929817fec26c94",
+    "bytes": 17136
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20190918/7f597ff1-13de-4a9e-9b25-743b0343bf59.jpeg",
+    "file": "raw-assets/bc1e7bc24a175e30efea.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "9d17a410dc19c53d0dc95ab52ac3c3c59b0ecb9a96b1f6ec03848a73e1953c12",
+    "bytes": 583622
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20190918/dc16f975-72f1-4935-81f2-d04fc6c7750b.jpeg",
+    "file": "raw-assets/f2b9443b26a8a11cf653.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "235f0f7f0b42fc7325d81eb5f962760e17c20c09800e443ce9a69d18ee4c9929",
+    "bytes": 600778
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20190930/536468ab-543f-49ff-b8ad-450b2c8125ab.png",
+    "file": "raw-assets/c0b3354e7010fe4377ad.png",
+    "contentType": "image/png",
+    "sha256": "fe058a3b140d53aa43dbfbea65f37495821e8d3c720b835ca5396e281f3b8f9c",
+    "bytes": 7108
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20220623/d06eabc1-1071-4300-95e4-db050bc52ad0.png",
+    "file": "raw-assets/9c8f11fabe7d2432f9e3.png",
+    "contentType": "image/png",
+    "sha256": "6e1ca42d3ee7c3206bbd91e094ce3821da9bd32438171356653170b65f2fb72c",
+    "bytes": 3597
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20220722/2ab7e82e-43a5-4b09-8d50-ec73b707e64f.jpeg",
+    "file": "raw-assets/dbe36142d2cdfd95bd11.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "7ea625211579fe22ef650172342e32de741b83b922d6b369cd86249e45ddf5a3",
+    "bytes": 4794
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20220722/41d73dfb-976d-4dac-b698-1564471a0127.jpeg",
+    "file": "raw-assets/5d1fa8c353d11ca9de2f.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "57c2694577cabd365f71708ee6d55aeaa70d76b9cfafc515b71a4cee3e199b4b",
+    "bytes": 8321
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20220927/0b3fdfd2-d82b-42fe-b76c-92e201663c48.jpeg",
+    "file": "raw-assets/26e84f63da663b3abec1.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "b386e7958973f27ea4db44fa116a6886f10eac4b8a5f2d60c4a37e6ebbae70ca",
+    "bytes": 9314
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20220927/1ac91c39-8606-40ee-9c4a-bbc513362643.jpeg",
+    "file": "raw-assets/b9feb6e1e1d973791a70.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "e34f2870fe2b5c392e957108c4733c6974ed68a6e5148092e987b9d845fafec4",
+    "bytes": 10696
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20220927/41954671-3ee7-4338-b4c6-1b73eee6a319.jpeg",
+    "file": "raw-assets/785ced043ce958378d23.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "9bf7cae617846f05177d5b314234e2d83d41506cf5224acf0af1ce9c5e1206d5",
+    "bytes": 8317
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20220927/5694dc75-9585-4c3d-8e8a-db8da645fa08.jpeg",
+    "file": "raw-assets/30b7febf61570b491685.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "d126b59a4e1c26ca9dff8e3b3407850f5b4bc830a99858c515e9d7bd892f5d2f",
+    "bytes": 10101
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20220927/9216acfe-cc75-4a12-a920-9299ef32b276.jpeg",
+    "file": "raw-assets/ee5caa26ff56e91319ae.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "1cf51d94885c54e08bda5dc25dc549871c582409b18960033db78b109ea400ef",
+    "bytes": 9766
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20220927/a6141a77-173e-4273-9947-6812b8431c13.jpeg",
+    "file": "raw-assets/51b60b82ee5c39a57dd3.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "35ad67792adab3c14cb24c2dc67cae89bc2b937cb182711f4b804e608f3f2a22",
+    "bytes": 8065
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20220927/de36a869-ac42-4251-a438-be0d24195f98.jpeg",
+    "file": "raw-assets/b1bc4b387a196e5da36c.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "34bf1325da901432e7573a791e96c9eddb3dcdadc97e830afac055d9d50fcdb0",
+    "bytes": 7620
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20220927/ee1409b2-768b-45e0-938e-b401dcdf267f.jpeg",
+    "file": "raw-assets/eae408fc2648a80a34bd.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "43d6a01153f7834d85844859160b513f10386148a6ebaa97b31c5a3f09329de4",
+    "bytes": 8466
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20221026/c84b5607-1e42-4ff8-aab9-7f0d7278cddc.jpeg",
+    "file": "raw-assets/5abf1dcc16ce37abc34c.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "14b8550733094a047b5c043e6e90c8e067aa93f7982bdef57c9c0619670980fd",
+    "bytes": 5564
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20231124/ab4de637-fa67-4d46-adad-d24965a75a45.jpeg",
+    "file": "raw-assets/21f095cc2da5ca8734f4.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "5a97d9419b975070ffe9d85256593f0715b184d8831a53a9faa4516573f91a08",
+    "bytes": 8190
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20240111/df1ac963-4e30-4217-8977-b4f64c635042.jpeg",
+    "file": "raw-assets/1cb249ef6e505c41d035.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "023b1b89a1bee97091528f848700334820f186fd73b8dea90b222ab008f49742",
+    "bytes": 5679
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20240726/60c5be61-bee3-45db-aa10-8cf643f14d6e.jpeg",
+    "file": "raw-assets/51f2245cdc1c8e139c3c.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "40d7155bbd3a8fea52c860b42a4d5cbd9c2e44bf477f709ee76595f51b954f25",
+    "bytes": 10457
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/temp/image/20240726/863633cf-b069-4377-93b8-b064b057eb65.jpeg",
+    "file": "raw-assets/1f2a4e9e9d2c82107f64.jpeg",
+    "contentType": "image/jpeg",
+    "sha256": "f359a2b794cd723ebb95f17255aaa783e3b43d8ea19786ebf93e1c197a13ee73",
+    "bytes": 10399
+  },
+  {
+    "source": "https://ozimg.flyasiana.com/editor/image/20211027/97314307-d603-4307-a0f9-0c8ebad24e42.png",
+    "file": "raw-assets/20d527f7c3f82c06c30f.png",
+    "contentType": "image/png",
+    "sha256": "0f31bffb3176c3af0614d580bde1c29030dc25d6e8bbf357cef5294282e4caa4",
+    "bytes": 133811
   }
 ]
