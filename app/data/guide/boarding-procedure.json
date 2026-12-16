@@ -1,0 +1,49 @@
+{
+  "slug": "boarding-procedure",
+  "title": "탑승수속 절차",
+  "section": "여행",
+  "group": "공항에서",
+  "source": "https://flyasiana.com/C/KR/KO/contents/check-in-procedure-domestic-flights",
+  "intro": "공항 도착부터 탑승까지 단계별 이용 방법을 확인하세요.",
+  "tabs": [
+    {
+      "label": "국내선",
+      "sections": [
+        {
+          "title": "국내선 탑승 절차",
+          "steps": [
+            "공항 도착과 신분증 준비",
+            "체크인과 수하물 위탁",
+            "보안 검색",
+            "탑승구 확인",
+            "탑승권 확인 후 탑승"
+          ]
+        },
+        {
+          "title": "유의사항",
+          "text": "탑승수속과 탑승구 마감은 다릅니다. 수속 후에도 탑승구까지 여유 있게 이동해 주세요."
+        }
+      ]
+    },
+    {
+      "label": "국제선",
+      "sections": [
+        {
+          "title": "국제선 탑승 절차",
+          "steps": [
+            "여권과 입국 서류 준비",
+            "체크인과 수하물 위탁",
+            "보안 검색",
+            "출국 심사",
+            "탑승구 이동과 탑승"
+          ]
+        },
+        {
+          "title": "여행서류 확인",
+          "text": "탑승 전 여권과 목적지 입국 서류를 직접 보관하고, 기내 휴대 제한 물품을 확인해 주세요."
+        }
+      ]
+    }
+  ],
+  "hero": "boarding_visual_int.png"
+}
