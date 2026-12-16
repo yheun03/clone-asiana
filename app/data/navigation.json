@@ -470,5 +470,13 @@
     "group": "유료 부가서비스",
     "source": "https://flyasiana.com/C/KR/KO/contents/cabin-wi-fi",
     "path": "/guide/cabin-wifi"
+  },
+  {
+    "slug": "paid-assistance",
+    "title": "도움이 필요한 고객",
+    "section": "여행",
+    "group": "유료 부가서비스",
+    "source": "https://flyasiana.com/C/KR/KO/contents/passengers-with-special-requirements",
+    "path": "/guide/paid-assistance"
   }
 ]

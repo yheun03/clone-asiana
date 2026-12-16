@@ -1,0 +1,41 @@
+{
+  "slug": "paid-assistance",
+  "title": "도움이 필요한 고객",
+  "section": "여행",
+  "group": "유료 부가서비스",
+  "source": "https://flyasiana.com/C/KR/KO/contents/passengers-with-special-requirements",
+  "intro": "스트레쳐와 산소 공급 등 사전 확인이 필요한 서비스를 안내합니다.",
+  "tabs": [
+    {
+      "label": "도움이 필요한 고객",
+      "sections": [
+        {
+          "title": "의료 지원 서비스",
+          "text": "항공편과 기종에 따라 제공 여부와 준비 조건이 달라집니다. 필요한 의료 장비와 지원 내용은 예약센터에 문의해 주세요.",
+          "images": [
+            {
+              "file": "img_help_customer.jpg",
+              "alt": "의료 지원 서비스 안내"
+            }
+          ]
+        },
+        {
+          "title": "서비스 준비",
+          "table": {
+            "headers": ["서비스", "준비 내용"],
+            "rows": [
+              ["스트레쳐", "탑승 가능 여부, 필요 좌석과 요금 확인"],
+              ["산소 공급", "사전 신청과 공급 수량, 이용 조건 확인"]
+            ]
+          },
+          "links": [
+            {
+              "label": "의료 도움 상세 안내",
+              "to": "/guide/medical-assistance"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
