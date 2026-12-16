@@ -326,5 +326,13 @@
     "group": "기내에서",
     "source": "https://flyasiana.com/C/KR/KO/contents/in-flight-meals-business-class",
     "path": "/guide/meals"
+  },
+  {
+    "slug": "service-order",
+    "title": "기내서비스순서",
+    "section": "여행",
+    "group": "기내에서",
+    "source": "https://flyasiana.com/C/KR/KO/contents/order-in-flight-service",
+    "path": "/guide/service-order"
   }
 ]

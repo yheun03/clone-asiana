@@ -1,0 +1,50 @@
+{
+  "slug": "service-order",
+  "title": "기내서비스순서",
+  "section": "여행",
+  "group": "기내에서",
+  "source": "https://flyasiana.com/C/KR/KO/contents/order-in-flight-service",
+  "intro": "비행 시간에 따른 기내 서비스 흐름을 확인하세요.",
+  "tabs": [
+    {
+      "label": "기내서비스순서",
+      "sections": [
+        {
+          "title": "기내 서비스 흐름",
+          "steps": [
+            "탑승과 안전 안내",
+            "이륙 후 음료와 식사",
+            "기내 휴식과 엔터테인먼트",
+            "도착 전 객실 준비"
+          ],
+          "images": [
+            {
+              "file": "img_service_meal.png",
+              "alt": "식사 서비스"
+            },
+            {
+              "file": "img_service_lightmeal.png",
+              "alt": "간단한 식사 서비스"
+            }
+          ]
+        },
+        {
+          "title": "노선별 서비스",
+          "table": {
+            "headers": ["구분", "안내"],
+            "rows": [
+              ["단거리", "비행 시간에 맞는 식사 또는 간단한 서비스"],
+              ["중거리", "식사와 음료, 노선별 추가 서비스"],
+              ["장거리", "식사, 휴식과 도착 전 서비스"]
+            ]
+          }
+        },
+        {
+          "title": "안전 안내",
+          "text": "기상 상황과 기내 안전을 위해 서비스 순서와 제공 시점이 변경될 수 있습니다."
+        }
+      ]
+    }
+  ],
+  "hero": "bg_cabin_service_order.png"
+}
