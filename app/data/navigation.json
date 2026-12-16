@@ -230,5 +230,13 @@
     "group": "도움이 필요한 고객",
     "source": "https://flyasiana.com/C/KR/KO/contents/traveling-with-minors",
     "path": "/guide/traveling-with-minors"
+  },
+  {
+    "slug": "unaccompanied-minor",
+    "title": "혼자 여행하는 어린이/청소년",
+    "section": "여행 준비",
+    "group": "도움이 필요한 고객",
+    "source": "https://flyasiana.com/C/KR/KO/contents/unaccompanied-minor",
+    "path": "/guide/unaccompanied-minor"
   }
 ]
