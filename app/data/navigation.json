@@ -342,5 +342,13 @@
     "group": "기내에서",
     "source": "https://flyasiana.com/C/KR/KO/travel/cabin/lost-lookup/list",
     "path": "/guide/lost-property"
+  },
+  {
+    "slug": "entertainment",
+    "title": "기내 엔터테인먼트",
+    "section": "여행",
+    "group": "기내에서",
+    "source": "https://flyasiana.com/C/KR/KO/contents/contents",
+    "path": "/guide/entertainment"
   }
 ]
