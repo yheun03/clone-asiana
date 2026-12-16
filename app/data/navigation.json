@@ -486,5 +486,13 @@
     "group": "매직보딩패스",
     "source": "https://flyasiana.com/C/KR/KO/travel/mbp/main",
     "path": "/guide/magic-pass"
+  },
+  {
+    "slug": "membership",
+    "title": "회원안내",
+    "section": "아시아나클럽",
+    "group": "회원제도",
+    "source": "https://flyasiana.com/C/KR/KO/contents/membership-system-registration",
+    "path": "/guide/membership"
   }
 ]
