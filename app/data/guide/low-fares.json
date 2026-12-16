@@ -1,0 +1,30 @@
+{
+  "slug": "low-fares",
+  "title": "최저가 간편조회",
+  "section": "예약",
+  "group": "항공권 예약",
+  "source": "https://flyasiana.com/I/KR/KO/LowerPriceSearchList.do",
+  "intro": "여행 구간과 체류 기간을 선택하여 예제 운임을 비교해 보세요.",
+  "tabs": [
+    {
+      "label": "최저가 간편조회",
+      "sections": [
+        {
+          "title": "운임 조회 안내",
+          "items": [
+            "성인 1명 기준의 예제 운임입니다.",
+            "실제 운임은 탑승일, 예약 클래스와 잔여 좌석에 따라 달라집니다.",
+            "결제 전 세금과 수수료가 포함된 최종 금액을 확인하세요."
+          ],
+          "links": [
+            {
+              "label": "운임 안내",
+              "to": "/guide/fares"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "widget": "low-fares"
+}

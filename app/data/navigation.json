@@ -14,5 +14,13 @@
     "group": "항공권 예약",
     "source": "https://flyasiana.com/I/KR/KO/MileageSeatSearch.do",
     "path": "/guide/mileage-seats"
+  },
+  {
+    "slug": "low-fares",
+    "title": "최저가 간편조회",
+    "section": "예약",
+    "group": "항공권 예약",
+    "source": "https://flyasiana.com/I/KR/KO/LowerPriceSearchList.do",
+    "path": "/guide/low-fares"
   }
 ]
