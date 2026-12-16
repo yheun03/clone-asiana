@@ -92,7 +92,8 @@ export const useBookingStore = defineStore('booking', () => {
       // 이름, 생년월일, 연락처와 결제정보는 저장하지 않습니다.
       sessionStorage.setItem('asiana-demo:reservations', JSON.stringify(reservations.value))
     } catch {
-      /* 저장소를 사용할 수 없어도 현재 탭의 데모는 유지합니다. */
+      storageMessage.value =
+        '브라우저 저장소를 사용할 수 없어 새로고침하면 예약 내역이 사라질 수 있습니다.'
     }
   }
 

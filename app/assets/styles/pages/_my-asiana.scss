@@ -407,3 +407,39 @@
     font-size: 13px;
   }
 }
+
+.reservation-detail__heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 48px 0 20px;
+  h1 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 500;
+  }
+}
+.cancel-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  .app-button {
+    margin: 0;
+    font-size: 16px;
+    padding: 12px 20px;
+  }
+  .app-button--outline {
+    background: white;
+    color: #222;
+    border: 1px solid #999;
+  }
+}
+@media (max-width: 760px) {
+  .reservation-detail__heading {
+    margin-top: 32px;
+    h1 {
+      font-size: 28px;
+    }
+  }
+}
