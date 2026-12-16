@@ -1,0 +1,52 @@
+{
+  "slug": "starlink-wifi",
+  "title": "스타링크 기내 Wi-Fi",
+  "section": "여행",
+  "group": "기내에서",
+  "source": "https://flyasiana.com/C/KR/KO/contents/inflight-wi-fi",
+  "intro": "지원 항공편에서 개인 기기로 기내 인터넷을 이용해 보세요.",
+  "tabs": [
+    {
+      "label": "스타링크 기내 Wi-Fi",
+      "sections": [
+        {
+          "title": "이용 안내",
+          "text": "스타링크 서비스가 제공되는 기종과 항공편은 실제 탑승 시 확인해 주세요."
+        },
+        {
+          "title": "연결 방법",
+          "steps": [
+            "비행기 모드 전환 후 Wi-Fi 켜기",
+            "객실 안내의 네트워크 선택",
+            "wifi.flyasiana.com 접속",
+            "안내에 따라 연결 완료"
+          ],
+          "images": [
+            {
+              "file": "beb5afb7-85f5-46d1-a048-ad832a3e21ae.png",
+              "alt": "Wi-Fi 연결 안내 예시"
+            },
+            {
+              "file": "afa6ea88-afa3-44a0-8d8f-765190fde676.png",
+              "alt": "접속 화면 예시"
+            }
+          ]
+        },
+        {
+          "title": "이용 에티켓과 FAQ",
+          "faq": [
+            {
+              "question": "모든 항공편에서 이용할 수 있나요?",
+              "answer": "설치 기종과 운항 상황에 따라 다릅니다. 객실의 안내를 확인하세요."
+            },
+            {
+              "question": "접속이 원활하지 않으면 어떻게 하나요?",
+              "answer": "위성 통신 환경과 비행 구간에 따라 연결이 제한될 수 있습니다. 기기 설정을 확인하고 승무원에게 문의하세요."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hero": "6b4bcfa4-f8ff-470d-8a21-07f9da3f7041.jpeg"
+}

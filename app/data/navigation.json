@@ -366,5 +366,13 @@
     "group": "기내에서",
     "source": "https://flyasiana.com/C/KR/KO/contents/in-flight-duty-free-shop",
     "path": "/guide/duty-free"
+  },
+  {
+    "slug": "starlink-wifi",
+    "title": "스타링크 기내 Wi-Fi",
+    "section": "여행",
+    "group": "기내에서",
+    "source": "https://flyasiana.com/C/KR/KO/contents/inflight-wi-fi",
+    "path": "/guide/starlink-wifi"
   }
 ]
