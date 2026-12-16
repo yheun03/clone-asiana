@@ -222,5 +222,13 @@
     "group": "도움이 필요한 고객",
     "source": "https://flyasiana.com/C/KR/KO/contents/pregnant-passenger",
     "path": "/guide/pregnant-passenger"
+  },
+  {
+    "slug": "traveling-with-minors",
+    "title": "유/소아 동반 고객",
+    "section": "여행 준비",
+    "group": "도움이 필요한 고객",
+    "source": "https://flyasiana.com/C/KR/KO/contents/traveling-with-minors",
+    "path": "/guide/traveling-with-minors"
   }
 ]
