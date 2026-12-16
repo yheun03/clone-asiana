@@ -382,5 +382,13 @@
     "group": "항공기 정보",
     "source": "https://flyasiana.com/C/KR/KO/contents/a380-800",
     "path": "/guide/a380-800"
+  },
+  {
+    "slug": "a350-900",
+    "title": "A350-900",
+    "section": "여행",
+    "group": "항공기 정보",
+    "source": "https://flyasiana.com/C/KR/KO/contents/a350-900",
+    "path": "/guide/a350-900"
   }
 ]
