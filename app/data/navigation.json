@@ -150,5 +150,13 @@
     "group": "좌석 배정",
     "source": "https://flyasiana.com/C/KR/KO/contents/advance-seat-assignment",
     "path": "/guide/advance-seats"
+  },
+  {
+    "slug": "baggage-guide",
+    "title": "이용 안내",
+    "section": "여행 준비",
+    "group": "수하물",
+    "source": "https://flyasiana.com/C/KR/KO/contents/user-guide",
+    "path": "/guide/baggage-guide"
   }
 ]

@@ -1,0 +1,49 @@
+{
+  "slug": "baggage-guide",
+  "title": "이용 안내",
+  "section": "여행 준비",
+  "group": "수하물",
+  "source": "https://flyasiana.com/C/KR/KO/contents/user-guide",
+  "intro": "여행 가방을 준비하기 전에 수하물 종류와 포장 방법을 확인하세요.",
+  "tabs": [
+    {
+      "label": "이용 안내",
+      "sections": [
+        {
+          "title": "수하물 종류",
+          "table": {
+            "headers": ["종류", "안내"],
+            "rows": [
+              ["위탁 수하물", "공항에서 항공사에 맡기고 도착 공항에서 찾는 짐"],
+              ["휴대 수하물", "탑승객이 직접 기내에 가지고 들어가는 짐"]
+            ]
+          },
+          "links": [
+            {
+              "label": "위탁 수하물 안내",
+              "to": "/guide/checked-baggage"
+            },
+            {
+              "label": "휴대 수하물 안내",
+              "to": "/guide/cabin-baggage"
+            }
+          ]
+        },
+        {
+          "title": "여행 가방 준비",
+          "items": [
+            "가방에 이름과 연락처를 표시하고 이전 수하물 표를 제거하세요.",
+            "귀중품과 여행 서류는 직접 보관하세요.",
+            "운송 제한 물품과 리튬배터리 규정을 확인하세요."
+          ],
+          "links": [
+            {
+              "label": "운송 제한 물품",
+              "to": "/guide/restricted-items"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
