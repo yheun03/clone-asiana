@@ -58,6 +58,7 @@ function changePage(event: Event) {
           <option
             v-for="group in groups"
             :key="group"
+            :selected="group === page.group"
             :value="
               navigation.find((item) => item.section === page.section && item.group === group)?.path
             "
@@ -73,6 +74,7 @@ function changePage(event: Event) {
           <option
             v-for="item in siblings"
             :key="item.slug"
+            :selected="item.slug === page.slug"
             :value="item.path"
           >
             {{ item.title }}

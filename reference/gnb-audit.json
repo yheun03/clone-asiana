@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-12-16",
+  "navigationEntries": 73,
+  "newDetailPages": 72,
+  "source": "https://flyasiana.com/C/KR/KO/index",
+  "unavailableSourceMenus": [
+    "항공권 예약",
+    "항공권 구매 내역",
+    "체크인 하기",
+    "스케줄 조회",
+    "출도착 조회",
+    "운항 노선",
+    "여행 정보",
+    "객실승무원 여행일기"
+  ],
+  "unavailableAssets": [
+    "3d8214ce-4fde-42a0-bd67-e51dd4bf9813.png",
+    "59cd9c10-05de-468c-8a49-70f946638272.jpeg",
+    "baggage_visual_guide.png",
+    "bg_international_cabin_sell.png",
+    "coatroom.jpg",
+    "d46e6ea6-2133-48a1-bfa0-994fefa6bf1e.png",
+    "fa5734b7-9ac0-4f6a-a0e6-87061d324ced.png",
+    "icn_airport.jpg"
+  ],
+  "notes": [
+    "예약 관련 일부 원본 화면은 점검 알림으로 브라우저 제어가 중단되었습니다.",
+    "추가 자산 저장은 자동 승인에서 차단되어 확보된 이미지로 구성했습니다.",
+    "안내는 공개 화면을 참고한 요약이며 실제 서비스 규정의 완전한 복제가 아닙니다."
+  ]
+}

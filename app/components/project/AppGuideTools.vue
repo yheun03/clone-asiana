@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import fixture from '~/data/temp/booking.json'
 import assets from '~/data/guide-assets.json'
+import { image } from '~/constants/assets'
 import { useBookingStore } from '~/store/booking'
 
 const props = defineProps<{ mode: string; slug: string }>()
@@ -144,7 +145,10 @@ const activeRecord = ref('')
         aria-label="출발지와 도착지 바꾸기"
         @click="[origin, destination] = [destination, origin]"
       >
-        ⇄
+        <img
+          :src="image('ico_change.svg')"
+          alt=""
+        />
       </button>
       <label
         >도착지<select v-model="destination">
