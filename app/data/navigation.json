@@ -406,5 +406,13 @@
     "group": "항공기 정보",
     "source": "https://flyasiana.com/C/KR/KO/contents/a330-300",
     "path": "/guide/a330-300"
+  },
+  {
+    "slug": "a321-neo",
+    "title": "A321-neo",
+    "section": "여행",
+    "group": "항공기 정보",
+    "source": "https://flyasiana.com/C/KR/KO/contents/a321-neo",
+    "path": "/guide/a321-neo"
   }
 ]
