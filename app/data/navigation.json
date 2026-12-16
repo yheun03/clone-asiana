@@ -374,5 +374,13 @@
     "group": "기내에서",
     "source": "https://flyasiana.com/C/KR/KO/contents/inflight-wi-fi",
     "path": "/guide/starlink-wifi"
+  },
+  {
+    "slug": "a380-800",
+    "title": "A380-800",
+    "section": "여행",
+    "group": "항공기 정보",
+    "source": "https://flyasiana.com/C/KR/KO/contents/a380-800",
+    "path": "/guide/a380-800"
   }
 ]
