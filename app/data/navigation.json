@@ -438,5 +438,13 @@
     "group": "유료 부가서비스",
     "source": "https://flyasiana.com/C/KR/KO/contents/advanced-reservation-for-preferred-seating",
     "path": "/guide/extra-legroom"
+  },
+  {
+    "slug": "duo-seat",
+    "title": "듀오 좌석",
+    "section": "여행",
+    "group": "유료 부가서비스",
+    "source": "https://flyasiana.com/C/KR/KO/contents/duo-seat",
+    "path": "/guide/duo-seat"
   }
 ]

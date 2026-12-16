@@ -1,0 +1,43 @@
+{
+  "slug": "duo-seat",
+  "title": "듀오 좌석",
+  "section": "여행",
+  "group": "유료 부가서비스",
+  "source": "https://flyasiana.com/C/KR/KO/contents/duo-seat",
+  "intro": "둘이 함께하는 여행을 위한 창가 쪽 2인 좌석을 확인하세요.",
+  "tabs": [
+    {
+      "label": "듀오 좌석",
+      "sections": [
+        {
+          "title": "듀오 좌석 안내",
+          "text": "A380 상층의 2인 좌석 상품입니다. 탑승편의 실제 기종과 좌석 배치를 확인하세요.",
+          "images": [
+            {
+              "file": "img_favor_seat.png",
+              "alt": "듀오 좌석 안내 원본 이미지"
+            }
+          ]
+        },
+        {
+          "title": "구매와 이용",
+          "steps": ["예약 조회", "듀오 좌석 운영 여부 확인", "구매 조건 확인", "좌석 선택"],
+          "links": [
+            {
+              "label": "A380 배치도",
+              "to": "/guide/a380-800"
+            },
+            {
+              "label": "예약 내역",
+              "to": "/guide/reservations"
+            }
+          ]
+        },
+        {
+          "title": "환불 규정",
+          "text": "항공편 변경과 취소 시 부가서비스의 환불 조건을 함께 확인해 주세요."
+        }
+      ]
+    }
+  ]
+}
