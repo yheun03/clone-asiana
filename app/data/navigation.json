@@ -398,5 +398,13 @@
     "group": "항공기 정보",
     "source": "https://flyasiana.com/C/KR/KO/contents/b777-200er",
     "path": "/guide/b777-200er"
+  },
+  {
+    "slug": "a330-300",
+    "title": "A330-300",
+    "section": "여행",
+    "group": "항공기 정보",
+    "source": "https://flyasiana.com/C/KR/KO/contents/a330-300",
+    "path": "/guide/a330-300"
   }
 ]
