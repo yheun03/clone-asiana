@@ -1,0 +1,59 @@
+{
+  "slug": "mileage-tickets",
+  "title": "아시아나항공",
+  "section": "아시아나클럽",
+  "group": "마일리지사용",
+  "source": "https://flyasiana.com/C/KR/KO/contents/mileage-tickets",
+  "intro": "보유 마일리지로 항공권과 좌석승급 서비스를 이용하세요.",
+  "tabs": [
+    {
+      "label": "마일리지 항공권",
+      "sections": [
+        {
+          "title": "마일리지 항공권 이용 안내",
+          "text": "마일리지 좌석은 일반 항공권과 별도로 배정됩니다. 공제 마일리지 외 세금과 수수료가 발생할 수 있습니다.",
+          "steps": [
+            "마일리지 잔액 확인",
+            "여정과 좌석 조회",
+            "공제 기준과 세금 확인",
+            "예약과 발권"
+          ],
+          "links": [
+            {
+              "label": "마일리지 좌석 조회",
+              "to": "/guide/mileage-seats"
+            },
+            {
+              "label": "마일리지 나우",
+              "to": "/guide/mileage-now"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "마일리지 좌석승급",
+      "sections": [
+        {
+          "title": "좌석승급 이용",
+          "text": "구매한 항공권의 예약 클래스와 대상 노선, 승급 좌석을 확인하세요."
+        }
+      ]
+    },
+    {
+      "label": "부가서비스",
+      "sections": [
+        {
+          "title": "부가서비스 사용",
+          "text": "서비스별 마일리지 사용 가능 여부와 신청 방법, 환급 조건을 확인해 주세요.",
+          "links": [
+            {
+              "label": "마일리지 사용몰",
+              "to": "/guide/mileage-mall"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
