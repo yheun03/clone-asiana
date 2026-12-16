@@ -358,5 +358,13 @@
     "group": "기내에서",
     "source": "https://flyasiana.com/C/KR/KO/contents/in-flight-health",
     "path": "/guide/cabin-etiquette"
+  },
+  {
+    "slug": "duty-free",
+    "title": "국제선 기내면세품",
+    "section": "여행",
+    "group": "기내에서",
+    "source": "https://flyasiana.com/C/KR/KO/contents/in-flight-duty-free-shop",
+    "path": "/guide/duty-free"
   }
 ]
