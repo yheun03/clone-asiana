@@ -1,0 +1,72 @@
+{
+  "slug": "advance-seats",
+  "title": "사전 좌석 배정",
+  "section": "여행 준비",
+  "group": "좌석 배정",
+  "source": "https://flyasiana.com/C/KR/KO/contents/advance-seat-assignment",
+  "intro": "출발 전에 원하는 좌석을 확인하고 여행을 준비하세요.",
+  "tabs": [
+    {
+      "label": "신청 안내",
+      "sections": [
+        {
+          "title": "사전 좌석 배정 가능 시간",
+          "table": {
+            "headers": ["구분", "신청 시간"],
+            "rows": [
+              ["국내선", "출발 30일 전부터 24시간 전까지"],
+              ["국제선", "출발 360일 전부터 48시간 전까지"]
+            ]
+          }
+        },
+        {
+          "title": "신청 방법",
+          "steps": [
+            "예약 내역 조회",
+            "좌석 배정 메뉴 선택",
+            "이용 가능한 좌석 선택",
+            "배정 결과 확인"
+          ],
+          "links": [
+            {
+              "label": "예약 내역 조회",
+              "to": "/guide/reservations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "예약 완료 이후",
+      "sections": [
+        {
+          "title": "예약에서 좌석 선택",
+          "text": "예약 내역의 좌석 배정 메뉴에서 잔여 좌석을 확인하세요.",
+          "images": [
+            {
+              "file": "8272ca57-9763-46bb-9f12-59ec0a41cca6.jpeg",
+              "alt": "예약 후 좌석 배정 화면 예시"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "온라인 체크인",
+      "sections": [
+        {
+          "title": "체크인 단계 좌석 확인",
+          "text": "온라인 체크인 중 좌석을 확인하고 변경 가능한 좌석을 선택할 수 있습니다.",
+          "links": [
+            {
+              "label": "사전 체크인 안내",
+              "to": "/guide/online-check-in"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hero": "advanceSeating.jpg",
+  "widget": "seat-selection"
+}

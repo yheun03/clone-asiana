@@ -142,5 +142,13 @@
     "group": "좌석 배정",
     "source": "https://flyasiana.com/C/KR/KO/contents/early-seat-assignment",
     "path": "/guide/paid-seats"
+  },
+  {
+    "slug": "advance-seats",
+    "title": "사전 좌석 배정",
+    "section": "여행 준비",
+    "group": "좌석 배정",
+    "source": "https://flyasiana.com/C/KR/KO/contents/advance-seat-assignment",
+    "path": "/guide/advance-seats"
   }
 ]
