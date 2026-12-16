@@ -110,5 +110,13 @@
     "group": "취항지정보",
     "source": "https://flyasiana.com/C/KR/KO/menu/id/CM201901160001126270",
     "path": "/guide/cabin-diary"
+  },
+  {
+    "slug": "online-check-in",
+    "title": "사전 체크인",
+    "section": "여행 준비",
+    "group": "체크인 안내",
+    "source": "https://flyasiana.com/C/KR/KO/contents/online-check-in",
+    "path": "/guide/online-check-in"
   }
 ]
