@@ -2,6 +2,7 @@
 import { image } from '~/constants/assets'
 
 const cookie = ref(true)
+const route = useRoute()
 const dialog = useState<string>('archive-dialog', () => '')
 </script>
 
@@ -26,7 +27,7 @@ const dialog = useState<string>('archive-dialog', () => '')
       />
     </button>
     <aside
-      v-if="cookie"
+      v-if="cookie && route.path === '/'"
       class="cookie-banner"
       aria-label="쿠키 안내"
     >
