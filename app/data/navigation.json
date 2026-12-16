@@ -134,5 +134,13 @@
     "group": "체크인 안내",
     "source": "https://flyasiana.com/C/KR/KO/contents/exit-check-in",
     "path": "/guide/exit-seat"
+  },
+  {
+    "slug": "paid-seats",
+    "title": "유료 좌석",
+    "section": "여행 준비",
+    "group": "좌석 배정",
+    "source": "https://flyasiana.com/C/KR/KO/contents/early-seat-assignment",
+    "path": "/guide/paid-seats"
   }
 ]

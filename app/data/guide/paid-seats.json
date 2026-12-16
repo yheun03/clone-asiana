@@ -1,0 +1,58 @@
+{
+  "slug": "paid-seats",
+  "title": "유료 좌석",
+  "section": "여행 준비",
+  "group": "좌석 배정",
+  "source": "https://flyasiana.com/C/KR/KO/contents/early-seat-assignment",
+  "intro": "여행 스타일에 맞는 좌석으로 편안한 여행을 준비하세요.",
+  "tabs": [
+    {
+      "label": "유료 좌석",
+      "sections": [
+        {
+          "title": "나에게 맞는 좌석",
+          "images": [
+            {
+              "file": "49141260-2ef8-4388-819e-51d708e7634d.png",
+              "alt": "프런트 존"
+            },
+            {
+              "file": "3e3b2b10-7531-4b07-9c48-cb1ceb4b9d45.png",
+              "alt": "듀오 좌석"
+            },
+            {
+              "file": "70179c7c-6611-4081-b54e-b35516b77c14.png",
+              "alt": "엑스트라 레그룸"
+            }
+          ],
+          "links": [
+            {
+              "label": "프런트 존",
+              "to": "/guide/front-zone"
+            },
+            {
+              "label": "듀오 좌석",
+              "to": "/guide/duo-seat"
+            },
+            {
+              "label": "엑스트라 레그룸",
+              "to": "/guide/extra-legroom"
+            }
+          ],
+          "text": "프런트 존, 듀오 좌석과 엑스트라 레그룸의 위치와 특징을 비교해 보세요."
+        },
+        {
+          "title": "사전 구매 안내",
+          "text": "구매 가능 시점과 가격은 노선, 좌석 종류와 출발일에 따라 다릅니다. 예약 후 부가서비스에서 대상 여부를 확인하세요.",
+          "links": [
+            {
+              "label": "내 예약 조회",
+              "to": "/guide/reservations"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hero": "5f695b54-94f3-4380-91e4-134cddc3d090.jpeg"
+}
