@@ -4,10 +4,9 @@
 
 ## 실행
 
-Node.js 26.15.0과 npm을 사용합니다.
+Node.js 24.19.0과 npm을 기준으로 실행합니다. 이미 이 버전이 설치되어 있다면 별도 Node 업그레이드 없이 실행할 수 있습니다.
 
 ```sh
-nvm use
 npm ci
 npm run dev
 ```
