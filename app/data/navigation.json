@@ -54,5 +54,13 @@
     "group": "예약 조회",
     "source": "https://flyasiana.com/C/KR/KO/menu/id/CM201802220000728271",
     "path": "/guide/reservations"
+  },
+  {
+    "slug": "purchases",
+    "title": "항공권 구매 내역",
+    "section": "예약",
+    "group": "예약 조회",
+    "source": "https://flyasiana.com/C/KR/KO/menu/id/CM201802220000728272",
+    "path": "/guide/purchases"
   }
 ]
