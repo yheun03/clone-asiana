@@ -534,5 +534,13 @@
     "group": "마일리지적립",
     "source": "https://flyasiana.com/C/KR/KO/club/earn-mileage-mall?menuId=CM201802220000728447",
     "path": "/guide/earn-partners"
+  },
+  {
+    "slug": "missing-mileage",
+    "title": "누락 마일리지 적립",
+    "section": "아시아나클럽",
+    "group": "마일리지적립",
+    "source": "https://flyasiana.com/C/KR/KO/contents/asiana-airlines",
+    "path": "/guide/missing-mileage"
   }
 ]
