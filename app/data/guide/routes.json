@@ -1,0 +1,32 @@
+{
+  "slug": "routes",
+  "title": "운항 노선",
+  "section": "예약",
+  "group": "취항지정보",
+  "source": "https://flyasiana.com/C/KR/KO/menu/id/CM201802220000728278",
+  "intro": "출발지에서 이어지는 여행 구간을 찾아보세요.",
+  "tabs": [
+    {
+      "label": "운항 노선",
+      "sections": [
+        {
+          "title": "예제 노선",
+          "table": {
+            "headers": ["출발", "도착"],
+            "rows": [
+              ["인천", "도쿄, 방콕, 런던, 광저우"],
+              ["김포", "제주"]
+            ]
+          },
+          "links": [
+            {
+              "label": "취항지 여행 정보",
+              "to": "/guide/destinations"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "widget": "routes"
+}

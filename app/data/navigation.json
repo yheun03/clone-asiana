@@ -86,5 +86,13 @@
     "group": "운항정보",
     "source": "https://flyasiana.com/C/KR/KO/menu/id/CM201802220000728276",
     "path": "/guide/flight-status"
+  },
+  {
+    "slug": "routes",
+    "title": "운항 노선",
+    "section": "예약",
+    "group": "취항지정보",
+    "source": "https://flyasiana.com/C/KR/KO/menu/id/CM201802220000728278",
+    "path": "/guide/routes"
   }
 ]
