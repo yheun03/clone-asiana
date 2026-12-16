@@ -22,5 +22,13 @@
     "group": "항공권 예약",
     "source": "https://flyasiana.com/I/KR/KO/LowerPriceSearchList.do",
     "path": "/guide/low-fares"
+  },
+  {
+    "slug": "credit-cards",
+    "title": "신용카드 혜택",
+    "section": "예약",
+    "group": "항공권 예약",
+    "source": "https://flyasiana.com/C/KR/KO/booking/creditcard",
+    "path": "/guide/credit-cards"
   }
 ]
