@@ -1,0 +1,30 @@
+{
+  "slug": "destinations",
+  "title": "여행 정보",
+  "section": "예약",
+  "group": "취항지정보",
+  "source": "https://flyasiana.com/C/KR/KO/menu/id/CM201802220000728279",
+  "intro": "도시별 공항과 여행 준비 정보를 살펴보세요.",
+  "tabs": [
+    {
+      "label": "여행 정보",
+      "sections": [
+        {
+          "title": "출발 전 여행 준비",
+          "items": [
+            "여권의 유효기간과 입국에 필요한 서류를 확인하세요.",
+            "현지 시간, 기후와 공항 이동 방법을 미리 확인하세요.",
+            "취항 여부와 운항 일정은 항공권 조회에서 확인해 주세요."
+          ],
+          "links": [
+            {
+              "label": "출입국 규정 정보",
+              "to": "/guide/immigration"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "widget": "destinations"
+}

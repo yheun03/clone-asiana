@@ -94,5 +94,13 @@
     "group": "취항지정보",
     "source": "https://flyasiana.com/C/KR/KO/menu/id/CM201802220000728278",
     "path": "/guide/routes"
+  },
+  {
+    "slug": "destinations",
+    "title": "여행 정보",
+    "section": "예약",
+    "group": "취항지정보",
+    "source": "https://flyasiana.com/C/KR/KO/menu/id/CM201802220000728279",
+    "path": "/guide/destinations"
   }
 ]
