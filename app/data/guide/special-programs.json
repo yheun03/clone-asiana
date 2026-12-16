@@ -1,0 +1,46 @@
+{
+  "slug": "special-programs",
+  "title": "특별 프로그램",
+  "section": "아시아나클럽",
+  "group": "회원제도",
+  "source": "https://flyasiana.com/C/KR/KO/contents/newsletter",
+  "intro": "아시아나클럽의 소식과 특별 프로그램을 안내합니다.",
+  "tabs": [
+    {
+      "label": "뉴스레터",
+      "sections": [
+        {
+          "title": "e-Newsletter 혜택",
+          "items": [
+            "마일리지 현황과 주요 소식을 확인할 수 있습니다.",
+            "이벤트와 제휴사 소식을 이메일로 받아볼 수 있습니다."
+          ]
+        },
+        {
+          "title": "신청 방법",
+          "steps": [
+            "공식 홈페이지 로그인",
+            "마이 아시아나 회원정보 이동",
+            "이메일 수신 설정 확인",
+            "변경 내용 저장"
+          ],
+          "links": [
+            {
+              "label": "데모 회원 정보",
+              "to": "/my-asiana?tab=profile"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "한사랑회원",
+      "sections": [
+        {
+          "title": "한사랑회원 안내",
+          "text": "등록 대상과 제출 서류, 이용 가능한 서비스를 공식 홈페이지에서 확인해 주세요. 회원 정보 변경은 본인 확인 후 진행됩니다."
+        }
+      ]
+    }
+  ]
+}
