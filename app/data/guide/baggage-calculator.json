@@ -1,0 +1,26 @@
+{
+  "slug": "baggage-calculator",
+  "title": "수하물 계산기",
+  "section": "여행 준비",
+  "group": "수하물",
+  "source": "https://flyasiana.com/I/KR/KO/BaggageCalculator.do",
+  "intro": "여행 구간과 좌석 등급에 맞춰 수하물 허용량의 예제를 확인하세요.",
+  "tabs": [
+    {
+      "label": "수하물 계산기",
+      "sections": [
+        {
+          "title": "계산기 이용 안내",
+          "text": "계산 결과는 퍼블리싱용 기본 예제입니다. 실제 무료 허용량과 초과 요금은 발권한 항공권, 구간과 회원 등급을 기준으로 확인하세요.",
+          "links": [
+            {
+              "label": "위탁 수하물 상세",
+              "to": "/guide/checked-baggage"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "widget": "baggage"
+}
