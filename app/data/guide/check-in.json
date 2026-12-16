@@ -1,0 +1,30 @@
+{
+  "slug": "check-in",
+  "title": "체크인 하기",
+  "section": "예약",
+  "group": "체크인 하기",
+  "source": "https://flyasiana.com/C/KR/KO/menu/id/CM201802220000728273",
+  "intro": "예약을 조회한 뒤 체크인 화면을 체험해 보세요.",
+  "tabs": [
+    {
+      "label": "체크인 하기",
+      "sections": [
+        {
+          "title": "온라인 체크인 준비",
+          "steps": ["예약 조회", "여정과 탑승객 확인", "좌석과 여행서류 확인", "탑승권 발급"],
+          "links": [
+            {
+              "label": "사전 체크인 안내",
+              "to": "/guide/online-check-in"
+            }
+          ]
+        },
+        {
+          "title": "체험 안내",
+          "text": "이 화면은 데모 예약의 체크인 완료 상태만 표시합니다. 실제 항공편에 체크인하거나 탑승권을 발급하지 않습니다."
+        }
+      ]
+    }
+  ],
+  "widget": "check-in"
+}

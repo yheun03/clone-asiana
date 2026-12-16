@@ -62,5 +62,13 @@
     "group": "예약 조회",
     "source": "https://flyasiana.com/C/KR/KO/menu/id/CM201802220000728272",
     "path": "/guide/purchases"
+  },
+  {
+    "slug": "check-in",
+    "title": "체크인 하기",
+    "section": "예약",
+    "group": "체크인 하기",
+    "source": "https://flyasiana.com/C/KR/KO/menu/id/CM201802220000728273",
+    "path": "/guide/check-in"
   }
 ]
