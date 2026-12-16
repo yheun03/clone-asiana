@@ -1,0 +1,37 @@
+{
+  "slug": "mileage-now",
+  "title": "마일리지 나우",
+  "section": "아시아나클럽",
+  "group": "마일리지사용",
+  "source": "https://flyasiana.com/C/KR/KO/contents/mileage-tickets?tabId=mileagenow",
+  "intro": "마일리지 항공권의 좌석과 여행 계획을 함께 확인하세요.",
+  "tabs": [
+    {
+      "label": "마일리지 나우",
+      "sections": [
+        {
+          "title": "마일리지 나우 이용 안내",
+          "text": "프로모션 대상 노선과 탑승 기간, 공제 조건은 공식 홈페이지의 최신 안내를 확인하세요.",
+          "links": [
+            {
+              "label": "마일리지 좌석 조회",
+              "to": "/guide/mileage-seats"
+            },
+            {
+              "label": "마일리지 항공권 안내",
+              "to": "/guide/mileage-tickets"
+            }
+          ]
+        },
+        {
+          "title": "예약 전 확인",
+          "items": [
+            "일반 좌석과 마일리지 좌석의 재고는 다릅니다.",
+            "예약 시 공제 마일리지와 세금, 환급 조건을 확인하세요."
+          ]
+        }
+      ]
+    }
+  ],
+  "widget": "mileage-seats"
+}
