@@ -238,5 +238,13 @@
     "group": "도움이 필요한 고객",
     "source": "https://flyasiana.com/C/KR/KO/contents/unaccompanied-minor",
     "path": "/guide/unaccompanied-minor"
+  },
+  {
+    "slug": "pets",
+    "title": "반려동물 동반",
+    "section": "여행 준비",
+    "group": "도움이 필요한 고객",
+    "source": "https://flyasiana.com/C/KR/KO/contents/traveling-with-pets",
+    "path": "/guide/pets"
   }
 ]
