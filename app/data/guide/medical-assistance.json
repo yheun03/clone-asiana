@@ -1,0 +1,48 @@
+{
+  "slug": "medical-assistance",
+  "title": "의료도움이 필요한 고객",
+  "section": "여행 준비",
+  "group": "도움이 필요한 고객",
+  "source": "https://flyasiana.com/C/KR/KO/contents/medical-assistance-guide",
+  "intro": "안전한 여행을 위해 의료 지원과 장비 사용을 사전 확인하세요.",
+  "tabs": [
+    {
+      "label": "의료 도움 안내",
+      "sections": [
+        {
+          "title": "의사 소견서 제출",
+          "text": "건강 상태에 따라 의사 소견서 등 사전 확인 서류가 필요할 수 있습니다. 탑승 가능 여부는 공식 절차에 따라 확인해 주세요."
+        },
+        {
+          "title": "이용 준비",
+          "steps": [
+            "담당 의료진과 여행 가능 여부 상담",
+            "예약센터에 필요한 지원 전달",
+            "필요 서류 제출",
+            "승인된 장비와 서비스 확인"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "서비스 및 의료 장비",
+      "sections": [
+        {
+          "title": "기내 의료 장비",
+          "text": "산소 공급과 스트레쳐 서비스, 개인 의료 장비 사용은 항공편별 제한과 사전 승인이 적용될 수 있습니다.",
+          "items": [
+            "장비 모델, 배터리와 전원 조건을 확인하세요.",
+            "요금과 신청 마감 시간은 공식 안내를 확인하세요."
+          ],
+          "links": [
+            {
+              "label": "의료 유료 서비스 안내",
+              "to": "/guide/paid-assistance"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hero": "help_visual_guidemedic.png"
+}
