@@ -1,0 +1,52 @@
+{
+  "slug": "cabin-classes",
+  "title": "클래스별안내",
+  "section": "여행",
+  "group": "기내에서",
+  "source": "https://flyasiana.com/C/KR/KO/contents/class-information",
+  "intro": "좌석과 서비스에 따라 나에게 맞는 여행을 선택하세요.",
+  "tabs": [
+    {
+      "label": "비즈니스",
+      "sections": [
+        {
+          "title": "비즈니스 클래스",
+          "text": "편안한 좌석과 식사, 공항 서비스를 확인하세요. 좌석 사양과 제공 서비스는 기종과 노선에 따라 다릅니다.",
+          "links": [
+            {
+              "label": "항공기별 좌석 보기",
+              "to": "/guide/a350-900"
+            }
+          ],
+          "images": [
+            {
+              "file": "A350-900_Business_Smartium_Image_01.jpg",
+              "alt": "A350 비즈니스 스마티움 좌석"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "이코노미",
+      "sections": [
+        {
+          "title": "이코노미 클래스",
+          "text": "기내식과 엔터테인먼트, 좌석 정보를 확인하며 여행을 준비하세요.",
+          "links": [
+            {
+              "label": "유료 좌석 안내",
+              "to": "/guide/paid-seats"
+            }
+          ],
+          "images": [
+            {
+              "file": "B777-300seat_Economy_Image_01.jpg",
+              "alt": "B777 이코노미 좌석"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

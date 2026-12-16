@@ -310,5 +310,13 @@
     "group": "공항에서",
     "source": "https://flyasiana.com/C/KR/KO/contents/coatroom-service",
     "path": "/guide/coatroom"
+  },
+  {
+    "slug": "cabin-classes",
+    "title": "클래스별안내",
+    "section": "여행",
+    "group": "기내에서",
+    "source": "https://flyasiana.com/C/KR/KO/contents/class-information",
+    "path": "/guide/cabin-classes"
   }
 ]
