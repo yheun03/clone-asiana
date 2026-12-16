@@ -1,0 +1,48 @@
+{
+  "slug": "business-suite",
+  "title": "A380 비즈니스 스위트 좌석",
+  "section": "여행",
+  "group": "유료 부가서비스",
+  "source": "https://flyasiana.com/C/KR/KO/contents/business-suite-a380-800",
+  "intro": "A380의 독립된 공간에서 편안한 비행을 준비하세요.",
+  "tabs": [
+    {
+      "label": "A380 비즈니스 스위트 좌석",
+      "sections": [
+        {
+          "title": "비즈니스 스위트 좌석 안내",
+          "text": "구매 대상과 운영 노선을 먼저 확인하세요. 이용 클래스와 제공 서비스는 항공권과 좌석 상품의 조건을 따릅니다.",
+          "images": [
+            {
+              "file": "img_business_suite_seat.jpg",
+              "alt": "A380 비즈니스 스위트 좌석"
+            }
+          ]
+        },
+        {
+          "title": "구매 절차",
+          "steps": [
+            "예약 내역 조회",
+            "대상 항공편과 잔여 좌석 확인",
+            "좌석 가격과 조건 확인",
+            "선택 결과 확인"
+          ],
+          "links": [
+            {
+              "label": "예약 조회",
+              "to": "/guide/reservations"
+            },
+            {
+              "label": "A380 좌석 배치도",
+              "to": "/guide/a380-800"
+            }
+          ]
+        },
+        {
+          "title": "구매와 환불 조건",
+          "text": "출발일에 따라 상품 운영이 달라질 수 있습니다. 구매 전 공식 안내의 가격, 서비스 범위와 환불 조건을 확인하세요."
+        }
+      ]
+    }
+  ]
+}

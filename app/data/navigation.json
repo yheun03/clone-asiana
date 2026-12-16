@@ -422,5 +422,13 @@
     "group": "항공기 정보",
     "source": "https://flyasiana.com/C/KR/KO/contents/a321-100-200",
     "path": "/guide/a321-200"
+  },
+  {
+    "slug": "business-suite",
+    "title": "A380 비즈니스 스위트 좌석",
+    "section": "여행",
+    "group": "유료 부가서비스",
+    "source": "https://flyasiana.com/C/KR/KO/contents/business-suite-a380-800",
+    "path": "/guide/business-suite"
   }
 ]
