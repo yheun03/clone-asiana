@@ -1,168 +1,158 @@
 @use '../abstracts/variables' as *;
-
-.my-asiana {
-  padding-bottom: 70px;
-}
+@use '../abstracts/mixins' as *;
 .breadcrumbs {
   display: flex;
   gap: 16px;
   padding: 22px 0;
-  color: #777;
+  color: $gray;
   font-size: 12px;
   border-bottom: 1px solid #eee;
   a {
     text-decoration: none;
   }
 }
-.my-asiana__layout {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 48px;
-  margin-top: 44px;
-}
-.my-asiana__sidebar {
-  h2 {
-    font-size: 24px;
-    padding-bottom: 28px;
-    border-bottom: 2px solid #555;
+
+.my-asiana {
+  padding-bottom: 70px;
+  &__layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 48px;
+    margin-top: 44px;
   }
-  nav a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px 0;
-    border-bottom: 1px solid #ddd;
-    text-decoration: none;
-    font-size: 16px;
+  &__sidebar {
+    h2 {
+      font-size: 24px;
+      padding-bottom: 28px;
+      border-bottom: 2px solid #555;
+    }
+    nav a {
+      @include flex-align(space-between);
+      padding: 20px 0;
+      border-bottom: 1px solid $border;
+      text-decoration: none;
+      font-size: 16px;
+    }
+    .is-active {
+      color: $booking-red;
+      font-weight: bold;
+    }
   }
-  .is-active {
-    color: $booking-red;
-    font-weight: bold;
+  &__support {
+    padding: 24px 16px;
+    background: $surface-subtle;
+    margin-top: 32px;
+    p {
+      margin-top: 12px;
+      color: $gray;
+      font-size: 12px;
+      line-height: 1.8;
+    }
   }
-}
-.my-asiana__support {
-  padding: 24px 16px;
-  background: #f7f7f7;
-  margin-top: 32px;
-  p {
-    margin-top: 12px;
-    color: #777;
-    font-size: 12px;
+  &__content {
+    min-width: 0;
+    > h1 {
+      font-size: 36px;
+      font-weight: 500;
+      margin: 0 0 20px;
+    }
+  }
+  &__intro {
+    color: $gray;
     line-height: 1.8;
+    margin-bottom: 32px;
   }
-}
-.my-asiana__content {
-  min-width: 0;
-  > h1 {
-    font-size: 36px;
-    font-weight: 500;
-    margin: 0 0 20px;
-  }
-}
-.my-asiana__intro {
-  color: #777;
-  line-height: 1.8;
-  margin-bottom: 32px;
 }
 .demo-badge {
   display: inline-block;
   padding: 1px 8px;
-  border: 1px solid #ab004b;
-  font:
-    11px Lato,
-    sans-serif;
-  color: #ab004b;
+  border: 1px solid $club-color;
+  font: 11px $font-number;
+  color: $club-color;
   margin-left: 8px;
   vertical-align: middle;
 }
 .member-panel {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
-  border: 1px solid #ddd;
+  border: 1px solid $border;
   background: #faf8f5;
   a {
     display: inline-block;
-    color: #777;
+    color: $gray;
     margin-top: 20px;
     font-size: 12px;
     text-underline-offset: 4px;
   }
-}
-.member-panel__profile {
-  padding: 32px;
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  border-right: 1px solid #ddd;
-  h2 {
-    font-size: 17px;
-    font-weight: 400;
-    line-height: 1.7;
+  &__profile {
+    padding: 32px;
+    @include flex-align;
+    gap: 22px;
+    border-right: 1px solid $border;
+    h2 {
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.7;
+    }
+    strong {
+      font-size: 22px;
+    }
+    p {
+      font-size: 12px;
+      color: $gray;
+      margin-top: 10px;
+    }
   }
-  strong {
-    font-size: 22px;
+  &__tier {
+    background: #77787b;
+    color: white;
+    border: 4px solid #e2e2e4;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font: 13px $font-number;
+    letter-spacing: 1px;
   }
-  p {
-    font-size: 12px;
-    color: #777;
-    margin-top: 10px;
-  }
-}
-.member-panel__tier {
-  background: #77787b;
-  color: white;
-  border: 4px solid #e2e2e4;
-  border-radius: 50%;
-  width: 80px;
-  height: 80px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  font:
-    13px Lato,
-    sans-serif;
-  letter-spacing: 1px;
-}
-.member-panel__mileage {
-  padding: 32px 24px;
-  strong {
-    display: block;
-    color: #ab004b;
-    font:
-      36px Lato,
-      sans-serif;
-    margin: 18px 0 0;
-  }
-  small {
-    font-size: 18px;
-  }
-  > span {
-    color: #666;
+  &__mileage {
+    padding: 32px 24px;
+    strong {
+      display: block;
+      color: $club-color;
+      font: 36px $font-number;
+      margin: 18px 0 0;
+    }
+    small {
+      font-size: 18px;
+    }
+    > span {
+      color: $text-muted;
+    }
   }
 }
 .member-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   margin: 24px 0 48px;
-  border-block: 1px solid #ddd;
+  border-block: 1px solid $border;
   a {
     text-align: center;
     padding: 24px 16px;
     text-decoration: none;
-    border-right: 1px solid #ddd;
+    border-right: 1px solid $border;
   }
   a:last-child {
     border-right: 0;
   }
   span {
     display: block;
-    color: #777;
+    color: $gray;
   }
   strong {
     display: block;
-    font:
-      32px Lato,
-      sans-serif;
+    font: 32px $font-number;
     margin-top: 16px;
   }
   small {
@@ -172,16 +162,16 @@
 }
 .my-section {
   margin: 32px 0 48px;
-}
-.my-section__count {
-  padding: 20px 0;
-  color: #666;
-  strong {
-    color: $booking-red;
+  &__count {
+    padding: 20px 0;
+    color: $text-muted;
+    strong {
+      color: $booking-red;
+    }
   }
 }
 .reservation-card {
-  border: 1px solid #ddd;
+  border: 1px solid $border;
   margin: 20px 0;
   header,
   footer {
@@ -194,12 +184,12 @@
   }
   header {
     background: #fafafa;
-    color: #777;
+    color: $gray;
     font-size: 12px;
   }
   footer {
     border-top: 1px solid #eee;
-    color: #777;
+    color: $gray;
     line-height: 1.9;
     font-size: 13px;
   }
@@ -210,26 +200,22 @@
   padding: 4px 10px;
   font-size: 12px;
   &.is-cancelled {
-    color: #777;
+    color: $gray;
     border-color: #999;
   }
 }
 .reservation-card__route {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  @include flex-align(center);
   gap: 40px;
   padding: 32px 24px;
   p {
-    color: #666;
+    color: $text-muted;
     text-align: center;
   }
   strong {
     display: block;
-    font:
-      32px Lato,
-      sans-serif;
-    color: #222;
+    font: 32px $font-number;
+    color: $text-color;
     margin-bottom: 12px;
   }
   > span {
@@ -239,24 +225,24 @@
 }
 .member-benefits {
   padding: 28px;
-  border: 1px solid #ddd;
+  border: 1px solid $border;
   h2 {
     font-size: 20px;
     font-weight: 500;
   }
   p {
-    color: #666;
+    color: $text-muted;
     margin: 20px 0;
   }
   progress {
     display: block;
     width: 100%;
     height: 12px;
-    accent-color: #ab004b;
+    accent-color: $club-color;
     margin: 20px 0;
   }
   small {
-    color: #777;
+    color: $gray;
     font-size: 12px;
     line-height: 1.7;
   }
@@ -266,10 +252,10 @@
   border-bottom: 1px solid #999;
   button {
     padding: 18px 24px;
-    border: 1px solid #ddd;
+    border: 1px solid $border;
     border-bottom: 0;
     flex: 1;
-    color: #777;
+    color: $gray;
   }
   .is-active {
     color: $booking-red;
@@ -282,14 +268,12 @@
   padding: 36px;
   text-align: center;
   background: #faf8f5;
-  border: 1px solid #ddd;
+  border: 1px solid $border;
   margin-bottom: 40px;
   strong {
     display: block;
-    font:
-      44px Lato,
-      sans-serif;
-    color: #ab004b;
+    font: 44px $font-number;
+    color: $club-color;
     margin: 24px 0;
   }
   small {
@@ -297,7 +281,7 @@
     margin-left: 8px;
   }
   p {
-    color: #777;
+    color: $gray;
     line-height: 1.8;
   }
 }
@@ -306,19 +290,19 @@
   border-collapse: collapse;
   min-width: 420px;
   th {
-    background: #f7f7f7;
+    background: $surface-subtle;
     font-weight: 400;
   }
   th,
   td {
     padding: 22px 16px;
     text-align: center;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid $border;
   }
 }
 .profile-message {
   color: #555;
-  background: #f7f7f7;
+  background: $surface-subtle;
   padding: 20px;
   margin-top: 20px;
   line-height: 1.8;
@@ -330,53 +314,56 @@
   }
   .member-panel {
     grid-template-columns: 1fr;
-  }
-  .member-panel__profile {
-    border-right: 0;
-    border-bottom: 1px solid #ddd;
+    &__profile {
+      border-right: 0;
+      border-bottom: 1px solid $border;
+    }
   }
 }
 @media (max-width: 760px) {
-  .my-asiana__layout {
-    grid-template-columns: 1fr;
-    gap: 28px;
-    margin-top: 24px;
-  }
-  .my-asiana__sidebar {
-    h2,
-    .my-asiana__support {
-      display: none;
+  .my-asiana {
+    &__layout {
+      grid-template-columns: 1fr;
+      margin-top: 24px;
     }
-    nav {
-      display: flex;
-      border-bottom: 1px solid #ddd;
-      overflow-x: auto;
-    }
-    nav a {
-      flex: 1;
-      justify-content: center;
-      padding: 16px 10px;
-      white-space: nowrap;
-      font-size: 13px;
-      span {
+    &__sidebar {
+      h2,
+      .my-asiana__support {
         display: none;
       }
+      nav {
+        display: flex;
+        border-bottom: 1px solid $border;
+        overflow-x: auto;
+      }
+      nav a {
+        flex: 1;
+        justify-content: center;
+        padding: 16px 10px;
+        white-space: nowrap;
+        font-size: 13px;
+        span {
+          display: none;
+        }
+      }
+      .is-active {
+        border-bottom: 2px solid $booking-red;
+      }
     }
-    .is-active {
-      border-bottom: 2px solid $booking-red;
+    &__content > h1 {
+      font-size: 28px;
     }
   }
-  .my-asiana__content > h1 {
-    font-size: 28px;
-  }
-  .member-panel__profile {
-    padding: 24px 20px;
-    gap: 16px;
-  }
-  .member-panel__tier {
-    width: 64px;
-    height: 64px;
-    font-size: 11px;
+  .member-panel {
+    &__profile {
+      padding: 24px 20px;
+      gap: 16px;
+    }
+    &__tier {
+      width: 64px;
+      height: 64px;
+      font-size: 11px;
+    }
   }
   .member-stats {
     a {
@@ -386,20 +373,22 @@
       font-size: 12px;
     }
   }
-  .reservation-card__route {
-    gap: 24px;
-    padding: 24px 16px;
-    strong {
-      font-size: 28px;
-    }
-    p {
-      font-size: 12px;
-    }
-  }
   .reservation-card {
-    header,
-    footer {
-      padding: 16px;
+    &__route {
+      gap: 24px;
+      padding: 24px 16px;
+      strong {
+        font-size: 28px;
+      }
+      p {
+        font-size: 12px;
+      }
+    }
+    & {
+      header,
+      footer {
+        padding: 16px;
+      }
     }
   }
   .my-filters button {
@@ -409,8 +398,7 @@
 }
 
 .reservation-detail__heading {
-  display: flex;
-  align-items: center;
+  @include flex-align;
   gap: 12px;
   margin: 48px 0 20px;
   h1 {
@@ -431,7 +419,7 @@
   }
   .app-button--outline {
     background: white;
-    color: #222;
+    color: $text-color;
     border: 1px solid #999;
   }
 }
