@@ -197,10 +197,10 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
               :class="{ on: selected['tab-0'] === 0 }"
             >
               <a
-                title="선택됨"
                 style="height: 63px"
                 href="#"
                 :aria-selected="selected['tab-0'] === 0"
+                :title="selected['tab-0'] === 0 ? '선택됨' : undefined"
                 @click.prevent="selected['tab-0'] = 0"
                 >그룹1</a
               >
@@ -214,6 +214,7 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
                 style="height: 63px"
                 href="#"
                 :aria-selected="selected['tab-0'] === 1"
+                :title="selected['tab-0'] === 1 ? '선택됨' : undefined"
                 @click.prevent="selected['tab-0'] = 1"
                 >그룹2</a
               >
@@ -227,6 +228,7 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
                 style="height: 63px"
                 href="#"
                 :aria-selected="selected['tab-0'] === 2"
+                :title="selected['tab-0'] === 2 ? '선택됨' : undefined"
                 @click.prevent="selected['tab-0'] = 2"
                 >그룹3</a
               >
@@ -240,6 +242,7 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
                 style="height: 63px"
                 href="#"
                 :aria-selected="selected['tab-0'] === 3"
+                :title="selected['tab-0'] === 3 ? '선택됨' : undefined"
                 @click.prevent="selected['tab-0'] = 3"
                 >그룹4</a
               >
@@ -253,6 +256,7 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
                 style="height: 63px"
                 href="#"
                 :aria-selected="selected['tab-0'] === 4"
+                :title="selected['tab-0'] === 4 ? '선택됨' : undefined"
                 @click.prevent="selected['tab-0'] = 4"
                 >그룹5</a
               >
@@ -266,6 +270,7 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
                 style="height: 63px"
                 href="#"
                 :aria-selected="selected['tab-0'] === 5"
+                :title="selected['tab-0'] === 5 ? '선택됨' : undefined"
                 @click.prevent="selected['tab-0'] = 5"
                 >그룹6</a
               >
@@ -1172,10 +1177,10 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
                   :class="{ on: selected['tab-1'] === 0 }"
                 >
                   <a
-                    title="선택됨"
                     style="height: 63px"
                     href="#"
                     :aria-selected="selected['tab-1'] === 0"
+                    :title="selected['tab-1'] === 0 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-1'] = 0"
                     >일본/중국/동북아</a
                   >
@@ -1189,6 +1194,7 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
                     style="height: 63px"
                     href="#"
                     :aria-selected="selected['tab-1'] === 1"
+                    :title="selected['tab-1'] === 1 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-1'] = 1"
                     >동남아</a
                   >
@@ -1202,6 +1208,7 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
                     style="height: 63px"
                     href="#"
                     :aria-selected="selected['tab-1'] === 2"
+                    :title="selected['tab-1'] === 2 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-1'] = 2"
                     >서남아</a
                   >
@@ -1215,6 +1222,7 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
                     style="height: 63px"
                     href="#"
                     :aria-selected="selected['tab-1'] === 3"
+                    :title="selected['tab-1'] === 3 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-1'] = 3"
                     >장거리1</a
                   >
@@ -1228,6 +1236,7 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
                     style="height: 63px"
                     href="#"
                     :aria-selected="selected['tab-1'] === 4"
+                    :title="selected['tab-1'] === 4 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-1'] = 4"
                     >장거리2</a
                   >
@@ -1925,6 +1934,7 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
         >
           <span class="hidden">닫기</span>
