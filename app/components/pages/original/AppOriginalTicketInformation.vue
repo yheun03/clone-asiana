@@ -6,9 +6,6 @@ defineProps<{ page: GuidePage }>()
 const popup = ref('')
 const route = useRoute()
 const activeTab = computed(() => Math.max(0, Math.min(2, Number(route.query.tab) || 0)))
-function selectTab(index: number) {
-  navigateTo({ path: route.path, query: index ? { tab: index } : {} })
-}
 const selected = ref<Record<string, number>>({
   'tab-0': 0,
   'tab-1': 0,
@@ -55,10 +52,9 @@ function go(target: string) {
           >
             <NuxtLink
               class="loading-open"
-              title="선택됨"
               :aria-selected="activeTab === 0"
               to="/guide/ticket-information"
-              @click.prevent="selectTab(0)"
+              :title="activeTab === 0 ? '선택됨' : undefined"
               ><span>항공권 변경 및 환불</span></NuxtLink
             >
           </li>
@@ -71,7 +67,7 @@ function go(target: string) {
               class="loading-open"
               :aria-selected="activeTab === 1"
               to="/guide/ticket-information?tab=1"
-              @click.prevent="selectTab(1)"
+              :title="activeTab === 1 ? '선택됨' : undefined"
               ><span>온라인 예약</span></NuxtLink
             >
           </li>
@@ -84,7 +80,7 @@ function go(target: string) {
               class="loading-open"
               :aria-selected="activeTab === 2"
               to="/guide/ticket-information?tab=2"
-              @click.prevent="selectTab(2)"
+              :title="activeTab === 2 ? '선택됨' : undefined"
               ><span>전화 예약</span></NuxtLink
             >
           </li>
@@ -135,9 +131,9 @@ function go(target: string) {
                   :class="{ on: selected['tab-0'] === 0 }"
                 >
                   <a
-                    title="선택됨"
                     href="#"
                     :aria-selected="selected['tab-0'] === 0"
+                    :title="selected['tab-0'] === 0 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 0"
                     >항공권 변경</a
                   >
@@ -149,6 +145,7 @@ function go(target: string) {
                   <a
                     href="#"
                     :aria-selected="selected['tab-0'] === 1"
+                    :title="selected['tab-0'] === 1 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 1"
                     >항공권 환불/취소</a
                   >
@@ -160,6 +157,7 @@ function go(target: string) {
                   <a
                     href="#"
                     :aria-selected="selected['tab-0'] === 2"
+                    :title="selected['tab-0'] === 2 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 2"
                     >환불금 수령 규정 안내</a
                   >
@@ -171,6 +169,7 @@ function go(target: string) {
                   <a
                     href="#"
                     :aria-selected="selected['tab-0'] === 3"
+                    :title="selected['tab-0'] === 3 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 3"
                     >예약부도 위약금</a
                   >
@@ -182,6 +181,7 @@ function go(target: string) {
                   <a
                     href="#"
                     :aria-selected="selected['tab-0'] === 4"
+                    :title="selected['tab-0'] === 4 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 4"
                     >항공권 발권수수료</a
                   >
@@ -783,10 +783,10 @@ function go(target: string) {
                   :class="{ on: selected['tab-1'] === 0 }"
                 >
                   <a
-                    title="선택됨"
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-1'] === 0"
+                    :title="selected['tab-1'] === 0 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-1'] = 0"
                     >항공권 예약</a
                   >
@@ -799,6 +799,7 @@ function go(target: string) {
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-1'] === 1"
+                    :title="selected['tab-1'] === 1 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-1'] = 1"
                     >항공권 변경</a
                   >
@@ -811,6 +812,7 @@ function go(target: string) {
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-1'] === 2"
+                    :title="selected['tab-1'] === 2 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-1'] = 2"
                     >항공권 취소/환불</a
                   >
@@ -823,6 +825,7 @@ function go(target: string) {
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-1'] === 3"
+                    :title="selected['tab-1'] === 3 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-1'] = 3"
                     >마일리지 사용</a
                   >
@@ -835,6 +838,7 @@ function go(target: string) {
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-1'] === 4"
+                    :title="selected['tab-1'] === 4 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-1'] = 4"
                     >할인 쿠폰 사용</a
                   >
@@ -1591,7 +1595,10 @@ function go(target: string) {
                                     href="#"
                                     :aria-expanded="Boolean(selected['faq-12'])"
                                     @click.prevent="selected['faq-12'] = selected['faq-12'] ? 0 : 1"
-                                    >Npay <span class="btn_faq_toggle">내용 펼치기</span></a
+                                    >Npay
+                                    <span class="btn_faq_toggle">{{
+                                      selected['faq-12'] ? '내용 접기' : '내용 펼치기'
+                                    }}</span></a
                                   >
                                 </p>
                                 <div
@@ -1620,7 +1627,10 @@ function go(target: string) {
                                     href="#"
                                     :aria-expanded="Boolean(selected['faq-13'])"
                                     @click.prevent="selected['faq-13'] = selected['faq-13'] ? 0 : 1"
-                                    >카카오페이 <span class="btn_faq_toggle">내용 펼치기</span></a
+                                    >카카오페이
+                                    <span class="btn_faq_toggle">{{
+                                      selected['faq-13'] ? '내용 접기' : '내용 펼치기'
+                                    }}</span></a
                                   >
                                 </p>
                                 <div
@@ -1652,7 +1662,10 @@ function go(target: string) {
                                     href="#"
                                     :aria-expanded="Boolean(selected['faq-14'])"
                                     @click.prevent="selected['faq-14'] = selected['faq-14'] ? 0 : 1"
-                                    >토스페이 <span class="btn_faq_toggle">내용 펼치기</span></a
+                                    >토스페이
+                                    <span class="btn_faq_toggle">{{
+                                      selected['faq-14'] ? '내용 접기' : '내용 펼치기'
+                                    }}</span></a
                                   >
                                 </p>
                                 <div
@@ -1685,7 +1698,10 @@ function go(target: string) {
                                     href="#"
                                     :aria-expanded="Boolean(selected['faq-15'])"
                                     @click.prevent="selected['faq-15'] = selected['faq-15'] ? 0 : 1"
-                                    >PAYCO <span class="btn_faq_toggle">내용 펼치기</span></a
+                                    >PAYCO
+                                    <span class="btn_faq_toggle">{{
+                                      selected['faq-15'] ? '내용 접기' : '내용 펼치기'
+                                    }}</span></a
                                   >
                                 </p>
                                 <div
@@ -1718,7 +1734,10 @@ function go(target: string) {
                                     href="#"
                                     :aria-expanded="Boolean(selected['faq-16'])"
                                     @click.prevent="selected['faq-16'] = selected['faq-16'] ? 0 : 1"
-                                    >삼성페이 <span class="btn_faq_toggle">내용 펼치기</span></a
+                                    >삼성페이
+                                    <span class="btn_faq_toggle">{{
+                                      selected['faq-16'] ? '내용 접기' : '내용 펼치기'
+                                    }}</span></a
                                   >
                                 </p>
                                 <div
@@ -1752,7 +1771,10 @@ function go(target: string) {
                                     href="#"
                                     :aria-expanded="Boolean(selected['faq-17'])"
                                     @click.prevent="selected['faq-17'] = selected['faq-17'] ? 0 : 1"
-                                    >Apple Pay <span class="btn_faq_toggle">내용 펼치기</span></a
+                                    >Apple Pay
+                                    <span class="btn_faq_toggle">{{
+                                      selected['faq-17'] ? '내용 접기' : '내용 펼치기'
+                                    }}</span></a
                                   >
                                 </p>
                                 <div
@@ -2758,9 +2780,9 @@ function go(target: string) {
                         :class="{ on: selected['tab-2'] === 0 }"
                       >
                         <a
-                          title="선택됨"
                           href="#"
                           :aria-selected="selected['tab-2'] === 0"
+                          :title="selected['tab-2'] === 0 ? '선택됨' : undefined"
                           @click.prevent="selected['tab-2'] = 0"
                           >국제선</a
                         >
@@ -2772,6 +2794,7 @@ function go(target: string) {
                         <a
                           href="#"
                           :aria-selected="selected['tab-2'] === 1"
+                          :title="selected['tab-2'] === 1 ? '선택됨' : undefined"
                           @click.prevent="selected['tab-2'] = 1"
                           >한국 국내선</a
                         >
@@ -3139,9 +3162,9 @@ function go(target: string) {
                         :class="{ on: selected['tab-3'] === 0 }"
                       >
                         <a
-                          title="선택됨"
                           href="#"
                           :aria-selected="selected['tab-3'] === 0"
+                          :title="selected['tab-3'] === 0 ? '선택됨' : undefined"
                           @click.prevent="selected['tab-3'] = 0"
                           >국제선</a
                         >
@@ -3153,6 +3176,7 @@ function go(target: string) {
                         <a
                           href="#"
                           :aria-selected="selected['tab-3'] === 1"
+                          :title="selected['tab-3'] === 1 ? '선택됨' : undefined"
                           @click.prevent="selected['tab-3'] = 1"
                           >한국 국내선</a
                         >
@@ -3164,6 +3188,7 @@ function go(target: string) {
                         <a
                           href="#"
                           :aria-selected="selected['tab-3'] === 2"
+                          :title="selected['tab-3'] === 2 ? '선택됨' : undefined"
                           @click.prevent="selected['tab-3'] = 2"
                           >환불 신청(접수)</a
                         >
@@ -3787,9 +3812,9 @@ function go(target: string) {
                         :class="{ on: selected['tab-4'] === 0 }"
                       >
                         <a
-                          title="선택됨"
                           href="#"
                           :aria-selected="selected['tab-4'] === 0"
+                          :title="selected['tab-4'] === 0 ? '선택됨' : undefined"
                           @click.prevent="selected['tab-4'] = 0"
                           >아시아나항공</a
                         >
@@ -3801,6 +3826,7 @@ function go(target: string) {
                         <a
                           href="#"
                           :aria-selected="selected['tab-4'] === 1"
+                          :title="selected['tab-4'] === 1 ? '선택됨' : undefined"
                           @click.prevent="selected['tab-4'] = 1"
                           >스타얼라이언스</a
                         >
@@ -4547,9 +4573,9 @@ function go(target: string) {
                         :class="{ on: selected['tab-5'] === 0 }"
                       >
                         <a
-                          title="선택됨"
                           href="#"
                           :aria-selected="selected['tab-5'] === 0"
+                          :title="selected['tab-5'] === 0 ? '선택됨' : undefined"
                           @click.prevent="selected['tab-5'] = 0"
                           >항공권 할인쿠폰</a
                         >
@@ -4562,6 +4588,7 @@ function go(target: string) {
                         <a
                           href="#"
                           :aria-selected="selected['tab-5'] === 1"
+                          :title="selected['tab-5'] === 1 ? '선택됨' : undefined"
                           @click.prevent="selected['tab-5'] = 1"
                           >e-Voucher</a
                         >
@@ -5141,10 +5168,10 @@ function go(target: string) {
                   :class="{ on: selected['tab-6'] === 0 }"
                 >
                   <a
-                    title="선택됨"
                     style="height: 21px"
                     href="#"
                     :aria-selected="selected['tab-6'] === 0"
+                    :title="selected['tab-6'] === 0 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-6'] = 0"
                     >서비스 이용안내</a
                   >
@@ -5158,6 +5185,7 @@ function go(target: string) {
                     style="height: 21px"
                     href="#"
                     :aria-selected="selected['tab-6'] === 1"
+                    :title="selected['tab-6'] === 1 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-6'] = 1"
                     >ARS 서비스</a
                   >
@@ -5171,6 +5199,7 @@ function go(target: string) {
                     style="height: 21px"
                     href="#"
                     :aria-selected="selected['tab-6'] === 2"
+                    :title="selected['tab-6'] === 2 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-6'] = 2"
                     >자동예약 이용방법</a
                   >
@@ -5327,9 +5356,9 @@ function go(target: string) {
                                       :class="{ on: selected['tab-7'] === 0 }"
                                     >
                                       <a
-                                        title="선택됨"
                                         href="#"
                                         :aria-selected="selected['tab-7'] === 0"
+                                        :title="selected['tab-7'] === 0 ? '선택됨' : undefined"
                                         @click.prevent="selected['tab-7'] = 0"
                                         >1번 국내선</a
                                       >
@@ -5341,6 +5370,7 @@ function go(target: string) {
                                       <a
                                         href="#"
                                         :aria-selected="selected['tab-7'] === 1"
+                                        :title="selected['tab-7'] === 1 ? '선택됨' : undefined"
                                         @click.prevent="selected['tab-7'] = 1"
                                         >2번 국제선</a
                                       >
@@ -5352,6 +5382,7 @@ function go(target: string) {
                                       <a
                                         href="#"
                                         :aria-selected="selected['tab-7'] === 2"
+                                        :title="selected['tab-7'] === 2 ? '선택됨' : undefined"
                                         @click.prevent="selected['tab-7'] = 2"
                                         >3번 영어</a
                                       >
@@ -5363,6 +5394,7 @@ function go(target: string) {
                                       <a
                                         href="#"
                                         :aria-selected="selected['tab-7'] === 3"
+                                        :title="selected['tab-7'] === 3 ? '선택됨' : undefined"
                                         @click.prevent="selected['tab-7'] = 3"
                                         >4번 일본어</a
                                       >
@@ -5374,6 +5406,7 @@ function go(target: string) {
                                       <a
                                         href="#"
                                         :aria-selected="selected['tab-7'] === 4"
+                                        :title="selected['tab-7'] === 4 ? '선택됨' : undefined"
                                         @click.prevent="selected['tab-7'] = 4"
                                         >5번 중국어</a
                                       >
@@ -5914,6 +5947,7 @@ function go(target: string) {
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
           ><span class="hidden">닫기</span></a
         >
@@ -5951,10 +5985,10 @@ function go(target: string) {
                     :class="{ on: selected['tab-8'] === 0 }"
                   >
                     <a
-                      title="선택됨"
                       style="height: 63px"
                       href="#"
                       :aria-selected="selected['tab-8'] === 0"
+                      :title="selected['tab-8'] === 0 ? '선택됨' : undefined"
                       @click.prevent="selected['tab-8'] = 0"
                       >2026년1월20일 이전</a
                     >
@@ -5966,9 +6000,9 @@ function go(target: string) {
                   >
                     <a
                       style="height: 63px"
-                      title="선택됨"
                       href="#"
                       :aria-selected="selected['tab-8'] === 1"
+                      :title="selected['tab-8'] === 1 ? '선택됨' : undefined"
                       @click.prevent="selected['tab-8'] = 1"
                       >2026년1월21일 이후</a
                     >
@@ -6227,10 +6261,10 @@ function go(target: string) {
                     :class="{ on: selected['tab-9'] === 0 }"
                   >
                     <a
-                      title="선택됨"
                       style="height: 63px"
                       href="#"
                       :aria-selected="selected['tab-9'] === 0"
+                      :title="selected['tab-9'] === 0 ? '선택됨' : undefined"
                       @click.prevent="selected['tab-9'] = 0"
                       >2026년1월20일 이전</a
                     >
@@ -6242,9 +6276,9 @@ function go(target: string) {
                   >
                     <a
                       style="height: 63px"
-                      title="선택됨"
                       href="#"
                       :aria-selected="selected['tab-9'] === 1"
+                      :title="selected['tab-9'] === 1 ? '선택됨' : undefined"
                       @click.prevent="selected['tab-9'] = 1"
                       >2026년1월21일 이후</a
                     >
@@ -6543,6 +6577,7 @@ function go(target: string) {
           ><a
             class="dim_close"
             href="#"
+            aria-label="닫기"
             @click.prevent="popup = ''"
             ><span class="hidden">닫기</span></a
           ></b
@@ -6584,6 +6619,7 @@ function go(target: string) {
                       style="height: 63px"
                       href="#"
                       :aria-selected="selected['tab-10'] === 0"
+                      :title="selected['tab-10'] === 0 ? '선택됨' : undefined"
                       @click.prevent="selected['tab-10'] = 0"
                       >발권일 2024년 12월 1일 ~ <br />
                       2025년 12월 16일 이전</a
@@ -6595,10 +6631,10 @@ function go(target: string) {
                     :class="{ on: selected['tab-10'] === 1 }"
                   >
                     <a
-                      title="선택됨"
                       style="height: 63px"
                       href="#"
                       :aria-selected="selected['tab-10'] === 1"
+                      :title="selected['tab-10'] === 1 ? '선택됨' : undefined"
                       @click.prevent="selected['tab-10'] = 1"
                       >발권일 2025년 12월 17일 이후</a
                     >
@@ -7412,6 +7448,7 @@ function go(target: string) {
           <a
             class="dim_close"
             href="#"
+            aria-label="닫기"
             @click.prevent="popup = ''"
             ><span class="hidden">닫기</span></a
           >
@@ -7517,6 +7554,7 @@ function go(target: string) {
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
           ><span class="hidden">닫기</span></a
         >
@@ -7600,6 +7638,7 @@ function go(target: string) {
           <a
             class="dim_close"
             href="#"
+            aria-label="닫기"
             @click.prevent="popup = ''"
             ><span class="hidden">닫기</span></a
           >
@@ -7637,10 +7676,10 @@ function go(target: string) {
                     :class="{ on: selected['tab-11'] === 0 }"
                   >
                     <a
-                      title="선택됨"
                       style="height: 63px"
                       href="#"
                       :aria-selected="selected['tab-11'] === 0"
+                      :title="selected['tab-11'] === 0 ? '선택됨' : undefined"
                       @click.prevent="selected['tab-11'] = 0"
                       ><span>Chrome</span></a
                     >
@@ -7650,10 +7689,10 @@ function go(target: string) {
                     :class="{ on: selected['tab-11'] === 1 }"
                   >
                     <a
-                      title=""
                       style="height: 63px"
                       href="#"
                       :aria-selected="selected['tab-11'] === 1"
+                      :title="selected['tab-11'] === 1 ? '선택됨' : undefined"
                       @click.prevent="selected['tab-11'] = 1"
                       ><span>Firefox</span></a
                     >
@@ -7663,10 +7702,10 @@ function go(target: string) {
                     :class="{ on: selected['tab-11'] === 2 }"
                   >
                     <a
-                      title="선택됨"
                       style="height: 63px"
                       href="#"
                       :aria-selected="selected['tab-11'] === 2"
+                      :title="selected['tab-11'] === 2 ? '선택됨' : undefined"
                       @click.prevent="selected['tab-11'] = 2"
                       ><span>Safari</span></a
                     >
@@ -7773,6 +7812,7 @@ function go(target: string) {
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
         >
           <span class="hidden">닫기</span>
@@ -7937,6 +7977,7 @@ function go(target: string) {
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
           ><span class="hidden">닫기</span></a
         >
