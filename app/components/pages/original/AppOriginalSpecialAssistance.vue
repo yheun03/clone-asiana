@@ -339,7 +339,9 @@ function go(target: string) {
                 :aria-expanded="Boolean(selected['faq-0'])"
                 @click.prevent="selected['faq-0'] = selected['faq-0'] ? 0 : 1"
                 ><span class="txt_ques">Q</span> <span>온라인 접수</span>
-                <span class="btn_faq_toggle">더보기</span></a
+                <span class="btn_faq_toggle">{{
+                  selected['faq-0'] ? '내용 접기' : '내용 펼치기'
+                }}</span></a
               >
             </p>
             <div
@@ -372,7 +374,9 @@ function go(target: string) {
                 :aria-expanded="Boolean(selected['faq-1'])"
                 @click.prevent="selected['faq-1'] = selected['faq-1'] ? 0 : 1"
                 ><span class="txt_ques">Q</span> <span>문의처</span>
-                <span class="btn_faq_toggle">더보기</span></a
+                <span class="btn_faq_toggle">{{
+                  selected['faq-1'] ? '내용 접기' : '내용 펼치기'
+                }}</span></a
               >
             </p>
             <div
@@ -401,7 +405,9 @@ function go(target: string) {
                 @click.prevent="selected['faq-2'] = selected['faq-2'] ? 0 : 1"
                 ><span class="txt_ques">Q</span>
                 <span>항공 운송 접근법(Air Carrier Access Act, ACAA)</span>
-                <span class="btn_faq_toggle">더보기</span></a
+                <span class="btn_faq_toggle">{{
+                  selected['faq-2'] ? '내용 접기' : '내용 펼치기'
+                }}</span></a
               >
             </p>
             <div
