@@ -220,7 +220,9 @@ const selected = ref<Record<string, number>>({
               >
                 <span class="txt_ques">Q</span>
                 <span> 스타링크 기내 와이파이는 기존 유료 기내 와이파이와 무엇이 다른가요? </span>
-                <span class="btn_faq_toggle">내용 더보기</span>
+                <span class="btn_faq_toggle">{{
+                  selected['faq-0'] ? '내용 접기' : '내용 펼치기'
+                }}</span>
               </a>
             </p>
             <div
@@ -252,7 +254,9 @@ const selected = ref<Record<string, number>>({
               >
                 <span class="txt_ques">Q</span>
                 <span> 스타링크 기내 와이파이 서비스 이용 요금은 얼마인가요? </span>
-                <span class="btn_faq_toggle">내용 더보기</span>
+                <span class="btn_faq_toggle">{{
+                  selected['faq-1'] ? '내용 접기' : '내용 펼치기'
+                }}</span>
               </a>
             </p>
             <div
@@ -280,7 +284,9 @@ const selected = ref<Record<string, number>>({
               >
                 <span class="txt_ques">Q</span>
                 <span> 스타링크 기내 와이파이는 언제부터 연결하여 이용할 수 있나요? </span>
-                <span class="btn_faq_toggle">내용 더보기</span>
+                <span class="btn_faq_toggle">{{
+                  selected['faq-2'] ? '내용 접기' : '내용 펼치기'
+                }}</span>
               </a>
             </p>
             <div
@@ -309,7 +315,9 @@ const selected = ref<Record<string, number>>({
               >
                 <span class="txt_ques">Q</span>
                 <span> 스타링크 기내 와이파이는 모든 항공기에서 이용 가능한가요? </span>
-                <span class="btn_faq_toggle">내용 더보기</span>
+                <span class="btn_faq_toggle">{{
+                  selected['faq-3'] ? '내용 접기' : '내용 펼치기'
+                }}</span>
               </a>
             </p>
             <div
@@ -338,7 +346,9 @@ const selected = ref<Record<string, number>>({
               >
                 <span class="txt_ques">Q</span>
                 <span> 국내선에서도 서비스를 이용할 수 있나요? </span>
-                <span class="btn_faq_toggle">내용 더보기</span>
+                <span class="btn_faq_toggle">{{
+                  selected['faq-4'] ? '내용 접기' : '내용 펼치기'
+                }}</span>
               </a>
             </p>
             <div
@@ -374,7 +384,9 @@ const selected = ref<Record<string, number>>({
               >
                 <span class="txt_ques">Q</span>
                 <span> 어떻게 연결하나요? 별도의 앱 설치가 필요한가요? </span>
-                <span class="btn_faq_toggle">내용 더보기</span>
+                <span class="btn_faq_toggle">{{
+                  selected['faq-5'] ? '내용 접기' : '내용 펼치기'
+                }}</span>
               </a>
             </p>
             <div
@@ -402,7 +414,9 @@ const selected = ref<Record<string, number>>({
                 @click.prevent="selected['faq-6'] = selected['faq-6'] ? 0 : 1"
               >
                 <span class="txt_ques">Q</span> <span> 여러 기기를 동시에 이용 수 있나요? </span>
-                <span class="btn_faq_toggle">내용 더보기</span>
+                <span class="btn_faq_toggle">{{
+                  selected['faq-6'] ? '내용 접기' : '내용 펼치기'
+                }}</span>
               </a>
             </p>
             <div
@@ -430,7 +444,9 @@ const selected = ref<Record<string, number>>({
               >
                 <span class="txt_ques">Q</span>
                 <span> 기내에서 보이스톡이나 페이스타임 같은 음성/영상 통화를 해도 되나요? </span>
-                <span class="btn_faq_toggle">내용 더보기</span>
+                <span class="btn_faq_toggle">{{
+                  selected['faq-7'] ? '내용 접기' : '내용 펼치기'
+                }}</span>
               </a>
             </p>
             <div
@@ -458,7 +474,9 @@ const selected = ref<Record<string, number>>({
               >
                 <span class="txt_ques">Q</span>
                 <span> 비행 중 인터넷이 잠시 끊기거나 안 되는 구간이 있나요? </span>
-                <span class="btn_faq_toggle">내용 더보기</span>
+                <span class="btn_faq_toggle">{{
+                  selected['faq-8'] ? '내용 접기' : '내용 펼치기'
+                }}</span>
               </a>
             </p>
             <div
@@ -486,7 +504,9 @@ const selected = ref<Record<string, number>>({
               >
                 <span class="txt_ques">Q</span>
                 <span> 기내에서 와이파이가 연결이 안될때는 어떻게 해야하나요? </span>
-                <span class="btn_faq_toggle">내용 더보기</span>
+                <span class="btn_faq_toggle">{{
+                  selected['faq-9'] ? '내용 접기' : '내용 펼치기'
+                }}</span>
               </a>
             </p>
             <div
@@ -526,7 +546,9 @@ const selected = ref<Record<string, number>>({
                   제가 탑승하는 비행기에 스타링크 기내 와이파이 이용이 가능한지 홈페이지에서 미리
                   확인할 수 있나요?
                 </span>
-                <span class="btn_faq_toggle">내용 더보기</span>
+                <span class="btn_faq_toggle">{{
+                  selected['faq-10'] ? '내용 접기' : '내용 펼치기'
+                }}</span>
               </a>
             </p>
             <div
@@ -558,7 +580,9 @@ const selected = ref<Record<string, number>>({
                 <span>
                   기내에서 스타링크 와이파이를 이용하지 못했습니다. 보상을 받을 수 있나요?
                 </span>
-                <span class="btn_faq_toggle">내용 더보기</span>
+                <span class="btn_faq_toggle">{{
+                  selected['faq-11'] ? '내용 접기' : '내용 펼치기'
+                }}</span>
               </a>
             </p>
             <div
@@ -590,7 +614,9 @@ const selected = ref<Record<string, number>>({
                 <span>
                   스타링크가 탑재되지 않은 A350 항공기에서는 기내 와이파이를 이용할 수 없나요?
                 </span>
-                <span class="btn_faq_toggle">내용 더보기</span>
+                <span class="btn_faq_toggle">{{
+                  selected['faq-12'] ? '내용 접기' : '내용 펼치기'
+                }}</span>
               </a>
             </p>
             <div
@@ -622,6 +648,7 @@ const selected = ref<Record<string, number>>({
           href="#"
           class=""
           :class="{ on: selected['page-13'] === 0 }"
+          :title="selected['page-13'] === 0 ? '선택됨' : undefined"
           @click.prevent="selected['page-13'] = 0"
           >1<span class="hidden">선택됨</span></a
         >
@@ -629,6 +656,7 @@ const selected = ref<Record<string, number>>({
           href="#"
           class=""
           :class="{ on: selected['page-13'] === 1 }"
+          :title="selected['page-13'] === 1 ? '선택됨' : undefined"
           @click.prevent="selected['page-13'] = 1"
           >2</a
         >
@@ -636,6 +664,7 @@ const selected = ref<Record<string, number>>({
           href="#"
           class=""
           :class="{ on: selected['page-13'] === 2 }"
+          :title="selected['page-13'] === 2 ? '선택됨' : undefined"
           @click.prevent="selected['page-13'] = 2"
           >3</a
         >
