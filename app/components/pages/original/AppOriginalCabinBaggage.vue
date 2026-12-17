@@ -31,9 +31,9 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0 })
             :class="{ on: selected['tab-0'] === 0 }"
           >
             <a
-              title="선택됨"
               href="#"
               :aria-selected="selected['tab-0'] === 0"
+              :title="selected['tab-0'] === 0 ? '선택됨' : undefined"
               @click.prevent="selected['tab-0'] = 0"
             >
               이코노미 클래스
@@ -47,6 +47,7 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0 })
             <a
               href="#"
               :aria-selected="selected['tab-0'] === 1"
+              :title="selected['tab-0'] === 1 ? '선택됨' : undefined"
               @click.prevent="selected['tab-0'] = 1"
             >
               비즈니스 클래스
