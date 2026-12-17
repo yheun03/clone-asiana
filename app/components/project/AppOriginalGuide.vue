@@ -4,6 +4,8 @@ import type { GuidePage } from '~/types/guide'
 const props = defineProps<{ page: GuidePage; containerClass: string; popup: string }>()
 const emit = defineEmits<{ close: [] }>()
 const content = ref<HTMLElement>()
+const ready = ref(false)
+onMounted(() => (ready.value = true))
 let returnFocus: HTMLElement | null = null
 let previousOverflow = ''
 
@@ -11,9 +13,11 @@ watch(
   () => props.popup,
   async (value, previous) => {
     if (value) {
-      if (!previous) previousOverflow = document.body.style.overflow
+      if (!previous) {
+        previousOverflow = document.body.style.overflow
+        returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+      }
       document.body.style.overflow = 'hidden'
-      returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
       await nextTick()
       content.value
         ?.querySelector<HTMLElement>('[role="dialog"] a, [role="dialog"] button')
@@ -51,6 +55,7 @@ function trapFocus(event: KeyboardEvent) {
   <main
     id="main-content"
     class="original-page"
+    :aria-busy="!ready"
     :class="`original-page--${page.slug}`"
     @keydown.esc="emit('close')"
     @keydown.tab="trapFocus"

@@ -190,7 +190,6 @@ for (const record of collection) {
       set(node, ':class', `{ on: activeTab === ${i} }`)
       const anchor = walk(node).find((child) => child.tagName === 'a')
       if (anchor) {
-        set(anchor, '@click.prevent', `selectTab(${i})`)
         set(anchor, ':aria-selected', `activeTab === ${i}`)
       }
     })
@@ -316,10 +315,17 @@ for (const record of collection) {
     const content = walk(faq).find((node) => has(node, 'acco_cont'))
     if (!button || !content) continue
     const id = key('faq')
+    state[id] = has(faq, 'on') ? 1 : 0
+    removeClass(faq, 'on')
     click(button, `selected[${quote(id)}] = selected[${quote(id)}] ? 0 : 1`)
     set(button, ':aria-expanded', `Boolean(selected[${quote(id)}])`)
     set(faq, ':class', `{ on: Boolean(selected[${quote(id)}]) }`)
     set(content, ':style', `{ display: selected[${quote(id)}] ? 'block' : 'none' }`)
+    const label = walk(button).find((node) => has(node, 'btn_faq_toggle'))
+    if (label)
+      label.childNodes = parseFragment(
+        `{{ selected[${quote(id)}] ? '내용 접기' : '내용 펼치기' }}`,
+      ).childNodes
   }
   for (const wrap of nodes.filter((node) => has(node, 'tab_page_wrap'))) {
     const panels = direct(wrap, 'page_cont')
@@ -425,7 +431,7 @@ for (const record of collection) {
     setup += "import { sourceRoute } from '~/utils/source-route'\n"
   setup += "defineProps<{ page: GuidePage }>()\nconst popup = ref('')\n"
   if (topTabs.length > 1)
-    setup += `const route = useRoute()\nconst activeTab = computed(() => Math.max(0, Math.min(${topTabs.length - 1}, Number(route.query.tab) || 0)))\nfunction selectTab(index: number) { navigateTo({ path: route.path, query: index ? { tab: index } : {} }) }\n`
+    setup += `const route = useRoute()\nconst activeTab = computed(() => Math.max(0, Math.min(${topTabs.length - 1}, Number(route.query.tab) || 0)))\n`
   if (html.includes('selected['))
     setup += `const selected = ref<Record<string, number>>(${JSON.stringify(state)})\n`
   if (html.includes('go(') || html.includes('changeAircraft'))

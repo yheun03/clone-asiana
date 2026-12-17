@@ -45,6 +45,16 @@
     width: 100% !important;
   }
 
+  .mz_common_slick_frame {
+    .slick-track,
+    .slick-slide {
+      width: 100%;
+    }
+    &.bullettype .slick-dots li::before {
+      pointer-events: none;
+    }
+  }
+
   &__unavailable {
     padding: 70px 0;
     text-align: center;
