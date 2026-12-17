@@ -5,9 +5,6 @@ defineProps<{ page: GuidePage }>()
 const popup = ref('')
 const route = useRoute()
 const activeTab = computed(() => Math.max(0, Math.min(1, Number(route.query.tab) || 0)))
-function selectTab(index: number) {
-  navigateTo({ path: route.path, query: index ? { tab: index } : {} })
-}
 const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
 </script>
 
@@ -30,10 +27,9 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
           >
             <NuxtLink
               class="loading-open"
-              title="선택됨"
               :aria-selected="activeTab === 0"
               to="/guide/entertainment"
-              @click.prevent="selectTab(0)"
+              :title="activeTab === 0 ? '선택됨' : undefined"
               ><span>콘텐츠 안내</span></NuxtLink
             >
           </li>
@@ -46,7 +42,7 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
               class="loading-open"
               :aria-selected="activeTab === 1"
               to="/guide/entertainment?tab=1"
-              @click.prevent="selectTab(1)"
+              :title="activeTab === 1 ? '선택됨' : undefined"
               ><span>이용방법 안내</span></NuxtLink
             >
           </li>
@@ -108,9 +104,9 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
                   :class="{ on: selected['tab-0'] === 0 }"
                 >
                   <a
-                    title="선택됨"
                     href="#"
                     :aria-selected="selected['tab-0'] === 0"
+                    :title="selected['tab-0'] === 0 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 0"
                     >무선 엔터테인먼트</a
                   >
@@ -123,6 +119,7 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
                   <a
                     href="#"
                     :aria-selected="selected['tab-0'] === 1"
+                    :title="selected['tab-0'] === 1 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 1"
                     >개인용 모니터</a
                   >
@@ -135,6 +132,7 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
                   <a
                     href="#"
                     :aria-selected="selected['tab-0'] === 2"
+                    :title="selected['tab-0'] === 2 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 2"
                     >공용 모니터</a
                   >
@@ -147,6 +145,7 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
                   <a
                     href="#"
                     :aria-selected="selected['tab-0'] === 3"
+                    :title="selected['tab-0'] === 3 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 3"
                     >게임 (핸드셋 사용)</a
                   >
@@ -443,9 +442,9 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
                         :class="{ on: selected['tab-1'] === 0 }"
                       >
                         <a
-                          title="선택됨"
                           href="#"
                           :aria-selected="selected['tab-1'] === 0"
+                          :title="selected['tab-1'] === 0 ? '선택됨' : undefined"
                           @click.prevent="selected['tab-1'] = 0"
                           >타입1</a
                         >
@@ -457,6 +456,7 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
                         <a
                           href="#"
                           :aria-selected="selected['tab-1'] === 1"
+                          :title="selected['tab-1'] === 1 ? '선택됨' : undefined"
                           @click.prevent="selected['tab-1'] = 1"
                           >타입2</a
                         >
@@ -468,6 +468,7 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
                         <a
                           href="#"
                           :aria-selected="selected['tab-1'] === 2"
+                          :title="selected['tab-1'] === 2 ? '선택됨' : undefined"
                           @click.prevent="selected['tab-1'] = 2"
                           >타입3</a
                         >
