@@ -11,6 +11,9 @@
 .booking-area {
   position: relative;
   padding-top: 20px;
+  &__inner {
+    position: relative;
+  }
   &::before {
     content: '';
     position: absolute;
@@ -29,37 +32,104 @@
   border-radius: 12px;
   background: white;
   font-size: 14px;
-  > strong:first-child {
-    display: grid;
-    place-items: center;
+  > img {
     width: 16px;
     height: 16px;
-    border-radius: 50%;
-    color: white;
-    background: #ffba00;
+  }
+  > b {
+    font-weight: 500;
   }
   > button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     text-decoration: underline;
     padding: 0;
+    font-size: 15px;
+    img {
+      width: 8px;
+      height: 15px;
+    }
   }
   label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
     margin-left: auto;
+    letter-spacing: -0.5px;
+    input {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      background: var(--checkbox-off) no-repeat center;
+      &:hover {
+        background-image: var(--checkbox-hover);
+      }
+      &:checked {
+        background-image: var(--checkbox-on);
+      }
+    }
   }
   > span {
     margin: 0 50px 0 25px;
   }
   > button:last-child {
     text-decoration: none;
+    img {
+      width: 16px;
+      height: 16px;
+    }
   }
   &__detail {
-    padding: 30px 40px;
-    margin: -5px 0 20px;
+    position: absolute;
+    top: 52px;
+    left: 0;
+    z-index: 350;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 1280px;
+    min-height: 250px;
+    max-height: 407px;
+    overflow-y: auto;
+    padding: 24px 40px 0;
     border-radius: 12px;
     background: white;
-    line-height: 1.8;
+    color: #040404;
+    font-size: 14px;
+    line-height: 1.5;
     h2 {
-      margin-bottom: 15px;
-      font-size: 23px;
+      margin-bottom: 6px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    a {
+      color: #1a5ebe;
+      text-decoration: underline;
+    }
+  }
+  &__content {
+    flex: 1;
+    max-height: 324px;
+    overflow-y: auto;
+  }
+  &__actions {
+    display: flex;
+    justify-content: center;
+    padding: 12px 0;
+    margin-top: 14px;
+    border-top: 1px solid #dad8d2;
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 14px;
+    }
+    img {
+      width: 12px;
+      height: 10px;
+      transform: rotate(180deg);
     }
   }
 }
@@ -405,12 +475,34 @@
     font-size: 34px;
     color: #999;
   }
+  &__lookup-airport {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+    height: 48px;
+    padding: 0 4px;
+    border-bottom: 1.5px solid #78716e;
+    color: #2c2a27;
+    font-size: 14px;
+    text-align: left;
+    white-space: nowrap;
+    img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+  }
   &__lookup-description {
     margin-top: 16px;
+    padding: 0 4px;
+    font-size: 14px;
+    color: #2c2a27;
     line-height: 1.6;
   }
   &__lookup {
-    display: flex;
+    display: grid;
+    grid-template-columns: 151px repeat(5, minmax(0, 1fr)) 138px;
     gap: 16px;
     align-items: center;
     margin-top: 12px;
@@ -424,19 +516,88 @@
       border: 0;
       border-bottom: 1.5px solid #78716e;
       background: transparent;
+      font-size: 14px;
+      &::placeholder {
+        color: #2c2a27;
+      }
+    }
+    select {
+      border: 1px solid #ccc;
+      background-color: #e9e8e3;
+      padding: 0 15px;
+      &:hover {
+        background-color: white;
+      }
+    }
+    .booking__submit {
+      width: 138px;
+      height: 55px;
+      min-height: 0;
+      padding: 18px 16px;
+      background: #454b52;
+      border-color: #454b52;
+      &::before {
+        display: none;
+      }
+    }
+    &--checkin {
+      grid-template-columns: 210px 190px 200px repeat(2, minmax(0, 1fr)) 138px;
+    }
+    &--departure {
+      grid-template-columns: 215px repeat(3, minmax(0, 1fr)) 138px;
+    }
+    &--flight {
+      grid-template-columns: 215px repeat(2, minmax(0, 1fr)) 138px;
     }
   }
   &__lookup-example {
-    margin-top: 15px;
-    color: #737373;
-    font-size: 13px;
-    line-height: 1.5;
+    display: flex;
+    justify-content: space-between;
+    width: calc(100% - 175px);
+    margin-top: 12px;
+    color: #000;
+    font-size: 14px;
+    letter-spacing: -0.42px;
+    line-height: 1.3;
+    span {
+      position: relative;
+      padding-left: 12px;
+      &::before {
+        position: absolute;
+        top: 7px;
+        left: 0;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: currentColor;
+        content: '';
+      }
+    }
+    &--checkin {
+      justify-content: flex-end;
+      width: calc(100% - 275px);
+      span {
+        width: 258px;
+      }
+    }
+    &--departure {
+      justify-content: flex-end;
+      width: calc(100% - 154px);
+      span {
+        width: 248px;
+      }
+    }
   }
-  &__member-link {
-    display: inline-block;
-    margin-top: 15px;
-    color: #555;
-    font-size: 13px;
+  &__lookup-notice {
+    margin-top: 4px;
+    padding: 0 4px;
+    color: #737373;
+    font-size: 14px;
+  }
+  &__flight-number {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
 }
 .booking-calendar {
@@ -714,14 +875,6 @@
       text-decoration: underline;
     }
   }
-}
-.booking__lookup-airport {
-  flex: 1;
-  min-width: 0;
-  height: 48px;
-  border-bottom: 1.5px solid #78716e;
-  text-align: left;
-  white-space: nowrap;
 }
 .home-rail {
   display: none;

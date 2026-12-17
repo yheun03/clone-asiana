@@ -81,17 +81,29 @@ onUnmounted(() => clearInterval(timer))
       class="booking-area"
       :style="{ '--main-background': `url(${image('img_main_bg.jpg')})` }"
     >
-      <div class="page-width">
+      <div class="page-width booking-area__inner">
         <div
           v-if="noticeVisible"
           class="main-notice"
+          :style="{
+            '--checkbox-off': `url(${image('https://flyasiana.com/C/pc/image/main/renew2025/img_checkbox_off.png')})`,
+            '--checkbox-hover': `url(${image('https://flyasiana.com/C/pc/image/main/renew2025/img_checkbox_hover.png')})`,
+            '--checkbox-on': `url(${image('https://flyasiana.com/C/pc/image/main/renew2025/img_checkbox_on.png')})`,
+          }"
         >
-          <strong aria-hidden="true">!</strong><b>홈페이지 서비스 종료 안내</b>
+          <img
+            :src="image('https://flyasiana.com/C/pc/image/main/renew2025/ico_important.svg')"
+            alt=""
+          /><b>홈페이지 서비스 종료 안내</b>
           <button
             :aria-expanded="noticeExpanded"
+            aria-controls="main-notice-detail"
             @click="noticeExpanded = !noticeExpanded"
           >
-            자세히보기⌄
+            자세히보기<img
+              :src="image('https://flyasiana.com/C/pc/image/main/renew2025/ico_arrB_black.svg')"
+              alt=""
+            />
           </button>
           <label
             ><input
@@ -104,22 +116,44 @@ onUnmounted(() => clearInterval(timer))
             aria-label="공지영역 닫기"
             @click="closeNotice"
           >
-            ⊗
+            <img
+              :src="image('https://flyasiana.com/C/pc/image/main/renew2025/ico_close.svg')"
+              alt=""
+            />
           </button>
         </div>
         <section
           v-if="noticeVisible && noticeExpanded"
+          id="main-notice-detail"
           class="main-notice__detail"
         >
-          <h2>홈페이지 서비스 종료 안내</h2>
-          <p>
-            아시아나항공과 대한항공의 통합에 따라 아시아나항공 홈페이지 예매서비스 및 예약센터
-            서비스가 종료되었습니다.
-          </p>
-          <p>
-            문의 및 상담이 필요하신 고객께서는 대한항공 서비스센터 1588-2001로 연락주시기 바랍니다.
-          </p>
-          <button @click="noticeExpanded = false">닫기</button>
+          <div class="main-notice__content">
+            <h2>홈페이지 서비스 종료 안내</h2>
+            <p>
+              아시아나항공과 대한항공의 통합에 따라 아시아나항공 홈페이지 예매서비스 및 예약센터
+              서비스가 종료되었습니다.<br />문의 및 상담이 필요하신 고객께서는 대한항공 서비스센터로
+              연락주시기 바랍니다.<br /><br />
+            </p>
+            <p>[ 통합 문의처 : 대한항공 서비스센터 ]</p>
+            <p>- 한국(82) : 1588-2001 / 02-2656-2001</p>
+            <p>- 미국(1) : 800-438-5000 / 213-484-1900</p>
+            <p>- 일본(81) : 03-6868-0777</p>
+            <p>- 중국(86) : 400-652-8888 / 021-5700-2088</p>
+            <p>
+              - 그외 국가 :
+              <a href="https://www.koreanair.com/contents/footer/customer-support/service-center"
+                >대한항공 서비스센터</a
+              >
+            </p>
+          </div>
+          <div class="main-notice__actions">
+            <button @click="noticeExpanded = false">
+              접기<img
+                :src="image('https://flyasiana.com/C/pc/image/main/renew2025/ico_arrB_black.svg')"
+                alt=""
+              />
+            </button>
+          </div>
         </section>
         <AppBookingSearch />
         <div class="integration-banner">

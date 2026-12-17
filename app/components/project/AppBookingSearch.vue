@@ -19,6 +19,14 @@ const passengersSelected = ref(Boolean(booking.departDate))
 const cabinSelected = ref(Boolean(booking.departDate))
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' })
 const month = ref(today.slice(0, 7))
+const checkInDates = Array.from({ length: 4 }, (_, index) => {
+  const date = new Date(`${today}T12:00:00Z`)
+  date.setUTCDate(date.getUTCDate() + index)
+  return {
+    value: date.toISOString().slice(0, 10),
+    label: `${date.toISOString().slice(0, 10).replaceAll('-', '.')} (${['일', '월', '화', '수', '목', '금', '토'][date.getUTCDay()]})`,
+  }
+})
 const choosingReturn = ref(false)
 const oneWayDialog = ref<HTMLDialogElement>()
 const lookupDialog = ref<HTMLDialogElement>()
@@ -30,8 +38,13 @@ const lookup = reactive({
   lastName: '',
   firstName: '',
   type: 'resNo',
-  flight: '',
+  origin: '',
+  destination: '',
 })
+const checkIn = reactive({ number: '', date: '', lastName: '', firstName: '', type: 'resNo' })
+const departure = reactive({ origin: '', destination: '', date: '', flight: '' })
+const activeLookup = computed(() => (activeTab.value === 2 ? checkIn : lookup))
+const queryDate = computed(() => (activeTab.value === 3 ? departure.date : lookup.date))
 const departureQuery = ref('line')
 const filteredAirports = computed(() =>
   fixture.airports.filter(
@@ -72,6 +85,7 @@ const dateLabel = computed(() =>
 function selectService(index: number) {
   activeTab.value = index
   open.value = ''
+  error.value = ''
 }
 function chooseCabin(value: 'economy' | 'business') {
   cabinSelected.value = true
@@ -85,14 +99,25 @@ function toggle(name: string) {
   region.value = '전체'
 }
 function chooseAirport(code: string) {
-  if (open.value === 'origin') {
-    booking.origin = code
-    originSelected.value = true
-    open.value = 'destination'
+  if (activeTab.value === 0) {
+    if (open.value === 'origin') {
+      booking.origin = code
+      originSelected.value = true
+      open.value = 'destination'
+    } else {
+      booking.destination = code
+      destinationSelected.value = true
+      open.value = 'dates'
+    }
   } else {
-    booking.destination = code
-    destinationSelected.value = true
-    open.value = activeTab.value === 0 ? 'dates' : ''
+    const journey = activeTab.value === 3 ? departure : lookup
+    if (open.value === 'origin') {
+      journey.origin = code
+      open.value = 'destination'
+    } else {
+      journey.destination = code
+      open.value = ''
+    }
   }
   airportSearch.value = ''
 }
@@ -102,6 +127,12 @@ function changeMonth(amount: number) {
   month.value = date.toISOString().slice(0, 7)
 }
 function chooseDate(value: string) {
+  if (activeTab.value !== 0) {
+    if (activeTab.value === 3) departure.date = value
+    else lookup.date = value
+    open.value = ''
+    return
+  }
   if (booking.trip === 'oneway' || !choosingReturn.value || value < booking.departDate) {
     booking.departDate = value
     booking.returnDate = ''
@@ -176,27 +207,27 @@ function coupon() {
   else toggle('coupon')
 }
 function findReservation() {
-  if (!lookup.number.trim()) {
+  if (!activeLookup.value.number.trim()) {
     window.alert(
-      activeTab.value === 2 && lookup.type === 'fltNo'
+      activeTab.value === 2 && activeLookup.value.type === 'fltNo'
         ? '항공권번호를 입력해 주세요.'
         : '예약번호를 입력해 주세요.',
     )
     return
   }
-  if (activeTab.value === 1 && !originSelected.value) {
+  if (activeTab.value === 1 && !lookup.origin) {
     open.value = 'origin'
     return
   }
-  if (activeTab.value === 1 && !destinationSelected.value) {
+  if (activeTab.value === 1 && !lookup.destination) {
     open.value = 'destination'
     return
   }
-  if (!lookup.date) {
+  if (!activeLookup.value.date) {
     window.alert('탑승일을 선택해 주세요.')
     return
   }
-  if (!lookup.lastName.trim() || !lookup.firstName.trim()) {
+  if (!activeLookup.value.lastName.trim() || !activeLookup.value.firstName.trim()) {
     window.alert('탑승객 성명을 입력해 주세요.')
     return
   }
@@ -218,7 +249,7 @@ function confirmLookup() {
       item.id.toUpperCase() === lookup.number.trim().toUpperCase() &&
       item.departDate === lookup.date &&
       (activeTab.value !== 1 ||
-        (item.origin === booking.origin && item.destination === booking.destination)),
+        (item.origin === lookup.origin && item.destination === lookup.destination)),
   )
   if (reservation && activeTab.value === 1) navigateTo(`/my-asiana/reservations/${reservation.id}`)
   else window.alert('입력하신 예약 정보를 확인해 주세요.')
@@ -426,20 +457,27 @@ onBeforeUnmount(() => {
         </p>
         <form
           class="booking__lookup"
+          :class="activeTab === 1 ? 'booking__lookup--reservation' : 'booking__lookup--checkin'"
           @submit.prevent="findReservation"
         >
           <select
             v-if="activeTab === 2"
-            v-model="lookup.type"
+            v-model="activeLookup.type"
             aria-label="조회구분"
           >
             <option value="resNo">예약번호</option>
             <option value="fltNo">항공권번호</option>
           </select>
           <input
-            v-model="lookup.number"
+            v-model="activeLookup.number"
             aria-label="예약번호 또는 항공권번호"
-            :placeholder="activeTab === 2 ? '6자리 영문/숫자' : '예약번호'"
+            :placeholder="
+              activeTab === 2
+                ? activeLookup.type === 'fltNo'
+                  ? '항공권번호'
+                  : '6자리 영문/숫자'
+                : '예약번호'
+            "
             autocomplete="off"
           />
           <button
@@ -449,7 +487,11 @@ onBeforeUnmount(() => {
             aria-label="예약 조회 출발지"
             @click="toggle('origin')"
           >
-            {{ originSelected ? airportName(booking.origin) : '출발지' }}
+            {{ lookup.origin ? airportName(lookup.origin) : '출발지'
+            }}<img
+              :src="image('ico_loc.svg')"
+              alt=""
+            />
           </button>
           <button
             v-if="activeTab === 1"
@@ -458,21 +500,47 @@ onBeforeUnmount(() => {
             aria-label="예약 조회 도착지"
             @click="toggle('destination')"
           >
-            {{ destinationSelected ? airportName(booking.destination) : '도착지' }}
+            {{ lookup.destination ? airportName(lookup.destination) : '도착지'
+            }}<img
+              :src="image('ico_loc.svg')"
+              alt=""
+            />
+          </button>
+          <select
+            v-if="activeTab === 2"
+            v-model="activeLookup.date"
+            aria-label="체크인 탑승일 선택"
+          >
+            <option value="">탑승일 선택</option>
+            <option
+              v-for="date in checkInDates"
+              :key="date.value"
+              :value="date.value"
+            >
+              {{ date.label }}
+            </option>
+          </select>
+          <button
+            v-else
+            type="button"
+            class="booking__lookup-airport"
+            aria-label="예약 조회 탑승일"
+            @click="toggle('dates')"
+          >
+            {{ activeLookup.date.replaceAll('-', '.') || '탑승일'
+            }}<img
+              :src="image('ico_cal.svg')"
+              alt=""
+            />
           </button>
           <input
-            v-model="lookup.date"
-            aria-label="예약 조회 탑승일"
-            type="date"
-          />
-          <input
-            v-model="lookup.lastName"
+            v-model="activeLookup.lastName"
             placeholder="탑승객 성"
             aria-label="탑승객 성"
             autocomplete="off"
           />
           <input
-            v-model="lookup.firstName"
+            v-model="activeLookup.firstName"
             placeholder="탑승객 이름"
             aria-label="탑승객 이름"
             autocomplete="off"
@@ -484,21 +552,27 @@ onBeforeUnmount(() => {
             예약 조회
           </button>
         </form>
-        <p class="booking__lookup-example">
-          한글 예약(국내선) 예시 : 김 아시아나<br />영문 예약 예시 : KIM ASIANA
-        </p>
-        <NuxtLink
-          to="/login?return=/my-asiana"
-          class="booking__member-link"
-          >로그인 후 예약 내역 조회 ›</NuxtLink
+        <p
+          v-if="activeTab === 1"
+          class="booking__lookup-example booking__lookup-example--reservation"
         >
+          <span>예약번호는 6자리 영문/숫자를 입력하세요.</span>
+          <span>국내선 한글 예약인 경우, 한글 성과 이름을 입력하세요.</span>
+        </p>
+        <template v-else>
+          <p class="booking__lookup-example booking__lookup-example--checkin">
+            <span>한글 예약(국내선) 예시 : 김 아시아나<br />영문 예약 예시 : KIM ASIANA</span>
+          </p>
+          <p class="booking__lookup-notice">팝업 차단 해제 후 이용해주시기 바랍니다.</p>
+        </template>
       </template>
       <template v-else>
         <p class="booking__lookup-description">
           취항지 출도착 스케줄을 상세하게 확인하실 수 있습니다.
         </p>
         <form
-          class="booking__lookup"
+          class="booking__lookup booking__lookup--departure"
+          :class="{ 'booking__lookup--flight': departureQuery === 'num' }"
           @submit.prevent="dialog = '실시간 운항 정보는 제공되지 않습니다.'"
         >
           <select
@@ -508,50 +582,65 @@ onBeforeUnmount(() => {
             <option value="line">노선조회</option>
             <option value="num">편명조회</option>
           </select>
-          <template v-if="departureQuery === 'line'"
-            ><select
-              v-model="booking.origin"
+          <template v-if="departureQuery === 'line'">
+            <button
+              type="button"
+              class="booking__lookup-airport"
               aria-label="출도착 출발지"
+              @click="toggle('origin')"
             >
-              <option
-                v-for="airport in fixture.airports"
-                :key="airport.code"
-                :value="airport.code"
-              >
-                {{ airport.city }}
-              </option></select
-            ><select
-              v-model="booking.destination"
+              {{ departure.origin ? airportName(departure.origin) : '출발지'
+              }}<img
+                :src="image('ico_loc.svg')"
+                alt=""
+              />
+            </button>
+            <button
+              type="button"
+              class="booking__lookup-airport"
               aria-label="출도착 도착지"
+              @click="toggle('destination')"
             >
-              <option
-                v-for="airport in fixture.airports"
-                :key="airport.code"
-                :value="airport.code"
-              >
-                {{ airport.city }}
-              </option>
-            </select></template
-          >
-          <input
+              {{ departure.destination ? airportName(departure.destination) : '도착지'
+              }}<img
+                :src="image('ico_loc.svg')"
+                alt=""
+              />
+            </button>
+          </template>
+          <label
             v-else
-            v-model="lookup.flight"
-            placeholder="OZ 숫자만 입력"
-            aria-label="편명"
-            inputmode="numeric"
-          />
-          <input
-            v-model="lookup.date"
+            class="booking__flight-number"
+            >OZ<input
+              v-model="departure.flight"
+              placeholder="숫자만 입력"
+              aria-label="편명"
+              inputmode="numeric"
+              maxlength="4"
+              @input="departure.flight = departure.flight.replace(/\D/g, '')"
+          /></label>
+          <button
+            type="button"
+            class="booking__lookup-airport"
             aria-label="출도착 조회일"
-            type="date"
-          />
+            @click="toggle('dates')"
+          >
+            {{ departure.date.replaceAll('-', '.') || '탑승일'
+            }}<img
+              :src="image('ico_cal.svg')"
+              alt=""
+            />
+          </button>
           <button
             class="booking__submit"
             type="submit"
           >
-            조회
+            출도착 조회
           </button>
         </form>
+        <p class="booking__lookup-example booking__lookup-example--departure">
+          <span>출발지 기준일</span>
+        </p>
       </template>
     </section>
     <section
@@ -606,7 +695,13 @@ onBeforeUnmount(() => {
       <header>
         <h2>
           탑승일 선택
-          <small>{{ booking.trip === 'round' && choosingReturn ? '오는 날' : '가는 날' }}</small>
+          <small>{{
+            activeTab !== 0
+              ? '탑승일'
+              : booking.trip === 'round' && choosingReturn
+                ? '오는 날'
+                : '가는 날'
+          }}</small>
         </h2>
         <button
           class="booking__close"
@@ -649,15 +744,22 @@ onBeforeUnmount(() => {
               :key="index"
               ><button
                 v-if="date"
-                :disabled="date.value < today"
+                :disabled="activeTab === 0 && date.value < today"
                 :aria-label="date.value"
                 :aria-pressed="
-                  date.value === booking.departDate || date.value === booking.returnDate
+                  activeTab === 0
+                    ? date.value === booking.departDate || date.value === booking.returnDate
+                    : date.value === queryDate
                 "
                 :class="{
                   'is-selected':
-                    date.value === booking.departDate || date.value === booking.returnDate,
-                  'is-between': date.value > booking.departDate && date.value < booking.returnDate,
+                    activeTab === 0
+                      ? date.value === booking.departDate || date.value === booking.returnDate
+                      : date.value === queryDate,
+                  'is-between':
+                    activeTab === 0 &&
+                    date.value > booking.departDate &&
+                    date.value < booking.returnDate,
                 }"
                 @click="chooseDate(date.value)"
               >
@@ -668,7 +770,10 @@ onBeforeUnmount(() => {
         </section>
       </div>
       <footer>
-        <span>{{ dateLabel }}</span><button
+        <span>{{
+          activeTab === 0 ? dateLabel : queryDate.replaceAll('-', '.') || '탑승일'
+        }}</span><button
+          v-if="activeTab === 0"
           class="app-button app-button--small"
           :disabled="!booking.departDate || (booking.trip === 'round' && !booking.returnDate)"
           @click="open = 'passengers'"
