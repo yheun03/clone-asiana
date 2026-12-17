@@ -4,9 +4,6 @@ defineProps<{ page: GuidePage }>()
 const popup = ref('')
 const route = useRoute()
 const activeTab = computed(() => Math.max(0, Math.min(1, Number(route.query.tab) || 0)))
-function selectTab(index: number) {
-  navigateTo({ path: route.path, query: index ? { tab: index } : {} })
-}
 </script>
 
 <template>
@@ -28,11 +25,10 @@ function selectTab(index: number) {
           >
             <NuxtLink
               class="loading-open"
-              title="선택됨"
               style="height: 63px"
               :aria-selected="activeTab === 0"
               to="/guide/baggage-compensation"
-              @click.prevent="selectTab(0)"
+              :title="activeTab === 0 ? '선택됨' : undefined"
               ><span>수하물 보상 책임</span></NuxtLink
             >
           </li>
@@ -46,7 +42,7 @@ function selectTab(index: number) {
               style="height: 63px"
               :aria-selected="activeTab === 1"
               to="/guide/baggage-compensation?tab=1"
-              @click.prevent="selectTab(1)"
+              :title="activeTab === 1 ? '선택됨' : undefined"
               ><span>수하물 보상 기준</span></NuxtLink
             >
           </li>
@@ -335,6 +331,7 @@ function selectTab(index: number) {
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
         >
           <span class="hidden">닫기</span>
