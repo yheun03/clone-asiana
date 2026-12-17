@@ -129,10 +129,10 @@ function go(target: string) {
             :class="{ on: selected['tab-0'] === 0 }"
           >
             <a
-              title="선택됨"
               style="height: 47px"
               href="#"
               :aria-selected="selected['tab-0'] === 0"
+              :title="selected['tab-0'] === 0 ? '선택됨' : undefined"
               @click.prevent="selected['tab-0'] = 0"
               >예매 단계</a
             >
@@ -145,6 +145,7 @@ function go(target: string) {
               style="height: 47px"
               href="#"
               :aria-selected="selected['tab-0'] === 1"
+              :title="selected['tab-0'] === 1 ? '선택됨' : undefined"
               @click.prevent="selected['tab-0'] = 1"
               >예약 완료 이후</a
             >
@@ -157,6 +158,7 @@ function go(target: string) {
               style="height: 47px"
               href="#"
               :aria-selected="selected['tab-0'] === 2"
+              :title="selected['tab-0'] === 2 ? '선택됨' : undefined"
               @click.prevent="selected['tab-0'] = 2"
               >온라인 체크인 단계</a
             >
@@ -506,6 +508,7 @@ function go(target: string) {
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
         >
           <span class="hidden">닫기</span>
