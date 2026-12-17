@@ -4,12 +4,13 @@ import { image } from '~/constants/assets'
 import { sourceRoute } from '~/utils/source-route'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
+const activeCategory = ref('HOME')
 const selected = ref<Record<string, number>>({
   'faq-0': 0,
   'faq-1': 0,
   'faq-2': 0,
   'faq-3': 0,
-  'faq-4': 0,
+  'faq-4': 1,
   'faq-5': 0,
   'faq-6': 0,
   'faq-7': 0,
@@ -38,22 +39,29 @@ function showNotice() {
           <div class="saving_inner">
             <ul class="tab_head t6_icon2">
               <li
-                class="on"
+                :class="{ on: activeCategory === 'HOME' }"
                 data-tab="HOME"
               >
                 <a
                   href="#home"
-                  title="선택됨"
+                  :aria-selected="activeCategory === 'HOME'"
+                  :title="activeCategory === 'HOME' ? '선택됨' : undefined"
                   style="height: 63px"
+                  @click.prevent="activeCategory = 'HOME'"
                   ><span>공지사항</span></a
                 >
               </li>
 
-              <li data-tab="CREDITCARD">
+              <li
+                :class="{ on: activeCategory === 'CREDITCARD' }"
+                data-tab="CREDITCARD"
+              >
                 <a
                   href="#creditcard"
-                  title=""
+                  :aria-selected="activeCategory === 'CREDITCARD'"
+                  :title="activeCategory === 'CREDITCARD' ? '선택됨' : undefined"
                   style="height: 63px"
+                  @click.prevent="activeCategory = 'CREDITCARD'"
                   ><span>신용카드</span></a
                 >
               </li>
@@ -62,7 +70,9 @@ function showNotice() {
         </div>
         <div class="tab_content">
           <div
-            class="tab_cont on"
+            v-show="activeCategory === 'HOME'"
+            class="tab_cont"
+            :class="{ on: activeCategory === 'HOME' }"
             data-tab="HOME"
           >
             <div class="inner">
@@ -305,7 +315,9 @@ function showNotice() {
           </div>
 
           <div
+            v-show="activeCategory === 'CREDITCARD'"
             class="tab_cont"
+            :class="{ on: activeCategory === 'CREDITCARD' }"
             data-tab="CREDITCARD"
           >
             <div class="inner">
@@ -893,6 +905,7 @@ function showNotice() {
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
         >
           <span class="hidden">닫기</span>
@@ -935,6 +948,7 @@ function showNotice() {
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
         >
           <span class="hidden">닫기</span>
@@ -1451,6 +1465,7 @@ function showNotice() {
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
           ><span class="hidden">닫기</span></a
         >
@@ -1520,7 +1535,9 @@ function showNotice() {
                             href="#"
                             :aria-expanded="Boolean(selected['faq-0'])"
                             @click.prevent="selected['faq-0'] = selected['faq-0'] ? 0 : 1"
-                            >오픈마켓<span class="btn_faq_toggle">내용 펼치기</span></a
+                            >오픈마켓<span class="btn_faq_toggle">{{
+                              selected['faq-0'] ? '내용 접기' : '내용 펼치기'
+                            }}</span></a
                           >
                         </p>
                         <div
@@ -1673,7 +1690,9 @@ function showNotice() {
                             href="#"
                             :aria-expanded="Boolean(selected['faq-1'])"
                             @click.prevent="selected['faq-1'] = selected['faq-1'] ? 0 : 1"
-                            >종합쇼핑몰<span class="btn_faq_toggle">내용 펼치기</span></a
+                            >종합쇼핑몰<span class="btn_faq_toggle">{{
+                              selected['faq-1'] ? '내용 접기' : '내용 펼치기'
+                            }}</span></a
                           >
                         </p>
                         <div
@@ -1871,7 +1890,9 @@ function showNotice() {
                             href="#"
                             :aria-expanded="Boolean(selected['faq-2'])"
                             @click.prevent="selected['faq-2'] = selected['faq-2'] ? 0 : 1"
-                            >도서몰<span class="btn_faq_toggle">내용 펼치기</span></a
+                            >도서몰<span class="btn_faq_toggle">{{
+                              selected['faq-2'] ? '내용 접기' : '내용 펼치기'
+                            }}</span></a
                           >
                         </p>
                         <div
@@ -1999,7 +2020,9 @@ function showNotice() {
                             href="#"
                             :aria-expanded="Boolean(selected['faq-3'])"
                             @click.prevent="selected['faq-3'] = selected['faq-3'] ? 0 : 1"
-                            >생활/가전/마트/E-쿠폰<span class="btn_faq_toggle">내용 펼치기</span></a
+                            >생활/가전/마트/E-쿠폰<span class="btn_faq_toggle">{{
+                              selected['faq-3'] ? '내용 접기' : '내용 펼치기'
+                            }}</span></a
                           >
                         </p>
                         <div
@@ -2324,6 +2347,7 @@ function showNotice() {
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
           ><span class="hidden">닫기</span></a
         >
@@ -2374,7 +2398,7 @@ function showNotice() {
 
                     <div class="faq_acco_wrap">
                       <div
-                        class="faq_wrap on"
+                        class="faq_wrap"
                         :class="{ on: Boolean(selected['faq-4']) }"
                       >
                         <p class="acco_tit">
@@ -2382,7 +2406,9 @@ function showNotice() {
                             href="#"
                             :aria-expanded="Boolean(selected['faq-4'])"
                             @click.prevent="selected['faq-4'] = selected['faq-4'] ? 0 : 1"
-                            >오픈마켓<span class="btn_faq_toggle">내용 펼치기</span></a
+                            >오픈마켓<span class="btn_faq_toggle">{{
+                              selected['faq-4'] ? '내용 접기' : '내용 펼치기'
+                            }}</span></a
                           >
                         </p>
                         <div
@@ -2457,7 +2483,9 @@ function showNotice() {
                             href="#"
                             :aria-expanded="Boolean(selected['faq-5'])"
                             @click.prevent="selected['faq-5'] = selected['faq-5'] ? 0 : 1"
-                            >종합쇼핑몰<span class="btn_faq_toggle">내용 펼치기</span></a
+                            >종합쇼핑몰<span class="btn_faq_toggle">{{
+                              selected['faq-5'] ? '내용 접기' : '내용 펼치기'
+                            }}</span></a
                           >
                         </p>
                         <div
@@ -2655,7 +2683,9 @@ function showNotice() {
                             href="#"
                             :aria-expanded="Boolean(selected['faq-6'])"
                             @click.prevent="selected['faq-6'] = selected['faq-6'] ? 0 : 1"
-                            >도서몰<span class="btn_faq_toggle">내용 펼치기</span></a
+                            >도서몰<span class="btn_faq_toggle">{{
+                              selected['faq-6'] ? '내용 접기' : '내용 펼치기'
+                            }}</span></a
                           >
                         </p>
                         <div
@@ -2731,7 +2761,9 @@ function showNotice() {
                             href="#"
                             :aria-expanded="Boolean(selected['faq-7'])"
                             @click.prevent="selected['faq-7'] = selected['faq-7'] ? 0 : 1"
-                            >생활/가전/마트<span class="btn_faq_toggle">내용 펼치기</span></a
+                            >생활/가전/마트<span class="btn_faq_toggle">{{
+                              selected['faq-7'] ? '내용 접기' : '내용 펼치기'
+                            }}</span></a
                           >
                         </p>
                         <div
@@ -3246,6 +3278,7 @@ function showNotice() {
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
           ><span class="hidden">닫기</span></a
         >
