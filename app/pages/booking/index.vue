@@ -102,8 +102,13 @@ async function next() {
       </div>
     </div>
     <div class="page-width">
-      <AppBookingSteps :current="1" />
-      <h1 class="sr-only">항공편 선택</h1>
+      <h1 class="reservation-page__title">항공편 선택</h1>
+      <p
+        v-if="route.query.nearby === 'true'"
+        class="reservation-page__description"
+      >
+        가까운 날짜 조회: 선택하신 탑승일 전후의 날짜를 비교할 수 있습니다.
+      </p>
       <div class="reservation-page__toolbar">
         <p>원하시는 항공편과 좌석등급을 선택해 주세요.</p>
         <button
