@@ -7,7 +7,7 @@
   "intro": "A321-neo의 좌석 배치와 기내 시설을 확인하세요.",
   "tabs": [
     {
-      "label": "좌석 배치도",
+      "label": "A321-neo",
       "sections": [
         {
           "title": "180석 배치도",
@@ -43,12 +43,7 @@
               "to": "/guide/advance-seats"
             }
           ]
-        }
-      ]
-    },
-    {
-      "label": "객실 안내",
-      "sections": [
+        },
         {
           "title": "객실과 좌석",
           "text": "비즈니스 12석과 이코노미 168석",
