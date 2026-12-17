@@ -39,7 +39,6 @@ async function next() {
   >
     <AppJourneySummary />
     <div class="page-width">
-      <AppBookingSteps :current="2" />
       <h1 class="reservation-page__title">탑승객 정보</h1>
       <template v-if="booking.selected">
         <p class="reservation-page__description">
