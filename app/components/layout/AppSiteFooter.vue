@@ -166,8 +166,8 @@ function go(target: string) {
                 >
               </li>
               <li>
-                <a
-                  :href="
+                <NuxtLink
+                  :to="
                     sourceRoute(
                       '/C/KR/KO/cms/contents/menu/CM201802220000728397?layerId=asiana_rule',
                     )
@@ -175,7 +175,7 @@ function go(target: string) {
                   @click.prevent="
                     go('/C/KR/KO/cms/contents/menu/CM201802220000728397?layerId=asiana_rule')
                   "
-                  >아시아나클럽 규정</a
+                  >아시아나클럽 규정</NuxtLink
                 >
               </li>
             </ul>
