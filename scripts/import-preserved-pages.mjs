@@ -137,6 +137,7 @@ for (let index = 0; index < 72; index++) {
     panels.set(tabIndex, { html: serialize(body), url: record.url })
   }
   routes[new URL(base.url).pathname] = navigation[index].path
+  if (old?.entry.source) routes[new URL(old.entry.source).pathname] = navigation[index].path
   topTabs.forEach((tab, tabIndex) => {
     routes[new URL(tab.url).pathname] =
       navigation[index].path + (tabIndex ? `?tab=${tabIndex}` : '')
