@@ -5,9 +5,6 @@ defineProps<{ page: GuidePage }>()
 const popup = ref('')
 const route = useRoute()
 const activeTab = computed(() => Math.max(0, Math.min(1, Number(route.query.tab) || 0)))
-function selectTab(index: number) {
-  navigateTo({ path: route.path, query: index ? { tab: index } : {} })
-}
 function go(target: string) {
   const to = sourceRoute(target)
   navigateTo(to, { external: /^https?:/.test(to) })
@@ -33,10 +30,9 @@ function go(target: string) {
           >
             <NuxtLink
               class="loading-open"
-              title="선택됨"
               :aria-selected="activeTab === 0"
               to="/guide/medical-assistance"
-              @click.prevent="selectTab(0)"
+              :title="activeTab === 0 ? '선택됨' : undefined"
               ><span>의료 도움 안내</span></NuxtLink
             >
           </li>
@@ -49,7 +45,7 @@ function go(target: string) {
               class="loading-open"
               :aria-selected="activeTab === 1"
               to="/guide/medical-assistance?tab=1"
-              @click.prevent="selectTab(1)"
+              :title="activeTab === 1 ? '선택됨' : undefined"
               ><span>서비스 및 의료 장비</span></NuxtLink
             >
           </li>
