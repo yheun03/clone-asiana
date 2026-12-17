@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { image } from '~/constants/assets'
 import { useBookingStore } from '~/store/booking'
 import member from '~/data/temp/member.json'
 import airports from '~/data/temp/booking.json'
@@ -10,11 +11,13 @@ const filter = ref('confirmed')
 const name = ref(member.name)
 const savedName = ref(member.name)
 const message = ref('')
+const dialog = useState<string>('archive-dialog', () => '')
 const tabs = [
   { id: 'overview', label: '마이 아시아나' },
   { id: 'reservations', label: '예약 내역' },
   { id: 'mileage', label: '마일리지' },
   { id: 'profile', label: '회원 정보' },
+  { id: 'coupons', label: '쿠폰함' },
 ]
 const activeTab = computed(() =>
   tabs.some((item) => item.id === route.query.tab) ? String(route.query.tab) : 'overview',
@@ -42,35 +45,33 @@ function saveProfile() {
 <template>
   <main
     id="main-content"
-    class="my-asiana page-width"
+    class="my-asiana"
   >
+    <AppBreadcrumbs
+      section="마이아시아나"
+      current="마이아시아나"
+    />
     <nav
-      class="breadcrumbs"
-      aria-label="현재 위치"
+      v-if="activeTab !== 'overview'"
+      class="my-asiana__nav"
+      aria-label="마이아시아나 메뉴"
     >
-      <NuxtLink to="/">홈</NuxtLink><span>›</span><span>마이 아시아나</span>
+      <NuxtLink
+        v-for="tab in tabs"
+        :key="tab.id"
+        :to="{ path: '/my-asiana', query: { tab: tab.id } }"
+        :class="{ 'is-active': activeTab === tab.id }"
+        :aria-current="activeTab === tab.id ? 'page' : undefined"
+        >{{ tab.label }}</NuxtLink
+      >
     </nav>
     <div class="my-asiana__layout">
-      <aside class="my-asiana__sidebar">
-        <h2>마이 아시아나</h2>
-        <nav aria-label="마이 아시아나 메뉴">
-          <NuxtLink
-            v-for="tab in tabs"
-            :key="tab.id"
-            :to="{ path: '/my-asiana', query: { tab: tab.id } }"
-            :class="{ 'is-active': activeTab === tab.id }"
-            :aria-current="activeTab === tab.id ? 'page' : undefined"
-            >{{ tab.label }}<span>›</span></NuxtLink
-          >
-        </nav>
-        <div class="my-asiana__support">
-          <strong>아시아나클럽</strong>
-          <p>이 화면은 데모 회원 화면입니다.<br />실제 회원 인증은 제공하지 않습니다.</p>
-        </div>
-      </aside>
-      <div class="my-asiana__content">
-        <h1>{{ currentTitle }}</h1>
-        <p class="my-asiana__intro">
+      <div class="my-asiana__content page-width">
+        <h1 :class="{ 'sr-only': activeTab === 'overview' }">{{ currentTitle }}</h1>
+        <p
+          v-if="activeTab !== 'overview'"
+          class="my-asiana__intro"
+        >
           나의 여행과 아시아나클럽 혜택을 한눈에 확인하세요. <span class="demo-badge">DEMO</span>
         </p>
         <p
@@ -89,21 +90,51 @@ function saveProfile() {
             {{ booking.storageMessage }}
           </p>
           <template v-if="activeTab === 'overview'">
-            <section class="member-panel">
-              <div class="member-panel__profile">
-                <span class="member-panel__tier">{{ member.tier }}</span>
-                <div>
-                  <h2>
-                    <strong>{{ savedName }}</strong>님, 반갑습니다.
-                  </h2>
-                  <p>아시아나클럽 {{ member.number }}</p>
+            <section
+              class="member-overview"
+              :style="{
+                '--member-background': `url(${image('https://flyasiana.com/C/pc/image/sub/sub_myasiana_main.png')})`,
+              }"
+            >
+              <div class="member-overview__inner">
+                <div class="member-overview__profile">
+                  <p class="member-overview__name">
+                    {{ savedName }}<small>{{ member.englishName }}</small>
+                  </p>
+                  <p class="member-overview__card">
+                    아시아나클럽 {{ member.tier }}<span>{{ member.number }}</span>
+                  </p>
                   <NuxtLink :to="{ query: { tab: 'profile' } }">회원 정보 보기 ›</NuxtLink>
+                  <h2>나의 여행</h2>
+                  <p>예정된 여행 {{ upcoming.length }}건</p>
                 </div>
-              </div>
-              <div class="member-panel__mileage">
-                <span>사용 가능한 예제 마일리지</span
-                ><strong>{{ member.mileage.toLocaleString('ko-KR') }} <small>M</small></strong
-                ><NuxtLink :to="{ query: { tab: 'mileage' } }">마일리지 내역 보기 ›</NuxtLink>
+                <div class="member-overview__mileage">
+                  <div class="member-overview__ring">
+                    <span>사용 가능한 예제 마일리지</span
+                    ><strong>{{ member.mileage.toLocaleString('ko-KR') }}</strong
+                    ><NuxtLink :to="{ query: { tab: 'mileage' } }">마일리지 상세 ›</NuxtLink>
+                  </div>
+                  <p>
+                    탑승 마일리지 <b>{{ member.mileage.toLocaleString('ko-KR') }} M</b>
+                  </p>
+                </div>
+                <div class="member-overview__benefits">
+                  <p>올해 소멸 예정 마일리지<strong>0 M</strong></p>
+                  <p>
+                    <NuxtLink :to="{ query: { tab: 'coupons' } }"
+                      >미사용 할인쿠폰<strong>0 장</strong></NuxtLink
+                    >
+                  </p>
+                  <div>
+                    <h2>회원 등급</h2>
+                    <span>{{ member.tier }} → {{ member.nextTier }}</span
+                    ><progress
+                      :value="member.mileage"
+                      :max="member.targetMileage"
+                      aria-label="예제 회원 등급 진행률"
+                    />
+                  </div>
+                </div>
               </div>
             </section>
             <div class="member-stats">
@@ -295,6 +326,22 @@ function saveProfile() {
                   </tr>
                 </tbody>
               </table>
+            </div>
+          </section>
+          <section
+            v-else-if="activeTab === 'coupons'"
+            class="my-section"
+          >
+            <h2 class="form-section__title">나의 쿠폰</h2>
+            <div class="empty-state">
+              <h3>보유하신 쿠폰이 없습니다.</h3>
+              <p>사용 가능한 할인쿠폰을 확인하세요.</p>
+              <button
+                class="app-button"
+                @click="dialog = '쿠폰 로그인'"
+              >
+                쿠폰 다운로드
+              </button>
             </div>
           </section>
           <section

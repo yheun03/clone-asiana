@@ -1,66 +1,57 @@
+// 마이페이지는 보존된 my_info_wrap 규격을 기준으로 구성합니다.
+
 @use '../abstracts/variables' as *;
 @use '../abstracts/mixins' as *;
-.breadcrumbs {
-  display: flex;
-  gap: 16px;
-  padding: 22px 0;
-  color: $gray;
-  font-size: 12px;
-  border-bottom: 1px solid #eee;
-  a {
-    text-decoration: none;
-  }
-}
 
 .my-asiana {
+  overflow-x: clip;
   padding-bottom: 70px;
+  min-width: 1280px;
   &__layout {
-    display: grid;
-    grid-template-columns: 200px minmax(0, 1fr);
-    gap: 48px;
-    margin-top: 44px;
-  }
-  &__sidebar {
-    h2 {
-      font-size: 24px;
-      padding-bottom: 28px;
-      border-bottom: 2px solid #555;
-    }
-    nav a {
-      @include flex-align(space-between);
-      padding: 20px 0;
-      border-bottom: 1px solid $border;
-      text-decoration: none;
-      font-size: 16px;
-    }
-    .is-active {
-      color: $booking-red;
-      font-weight: bold;
-    }
-  }
-  &__support {
-    padding: 24px 16px;
-    background: $surface-subtle;
-    margin-top: 32px;
-    p {
-      margin-top: 12px;
-      color: $gray;
-      font-size: 12px;
-      line-height: 1.8;
-    }
+    display: block;
+    margin-top: 0;
   }
   &__content {
     min-width: 0;
-    > h1 {
-      font-size: 36px;
-      font-weight: 500;
-      margin: 0 0 20px;
-    }
   }
   &__intro {
     color: $gray;
     line-height: 1.8;
-    margin-bottom: 32px;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 14px;
+  }
+  &__nav {
+    display: flex;
+    width: 1180px;
+    margin: 20px auto 0;
+    gap: 24px;
+    border-bottom: 1px solid #ddd;
+    a,
+    .is-active {
+      flex: none;
+      padding: 15px 0;
+      border: 0;
+      background: white;
+      color: #555;
+      font-size: 14px;
+      font-weight: 400;
+      text-decoration: none;
+    }
+    .is-active {
+      color: #d60815;
+    }
+  }
+  &__content.page-width {
+    width: 1180px;
+    max-width: none;
+    > h1 {
+      margin: 60px 0 30px;
+      font-size: 40px;
+      line-height: 40px;
+      text-align: center;
+      font-weight: 400;
+    }
   }
 }
 .demo-badge {
@@ -72,76 +63,21 @@
   margin-left: 8px;
   vertical-align: middle;
 }
-.member-panel {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  border: 1px solid $border;
-  background: #faf8f5;
-  a {
-    display: inline-block;
-    color: $gray;
-    margin-top: 20px;
-    font-size: 12px;
-    text-underline-offset: 4px;
-  }
-  &__profile {
-    padding: 32px;
-    @include flex-align;
-    gap: 22px;
-    border-right: 1px solid $border;
-    h2 {
-      font-size: 17px;
-      font-weight: 400;
-      line-height: 1.7;
-    }
-    strong {
-      font-size: 22px;
-    }
-    p {
-      font-size: 12px;
-      color: $gray;
-      margin-top: 10px;
-    }
-  }
-  &__tier {
-    background: #77787b;
-    color: white;
-    border: 4px solid #e2e2e4;
-    border-radius: 50%;
-    width: 80px;
-    height: 80px;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    font: 13px $font-number;
-    letter-spacing: 1px;
-  }
-  &__mileage {
-    padding: 32px 24px;
-    strong {
-      display: block;
-      color: $club-color;
-      font: 36px $font-number;
-      margin: 18px 0 0;
-    }
-    small {
-      font-size: 18px;
-    }
-    > span {
-      color: $text-muted;
-    }
-  }
-}
 .member-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin: 24px 0 48px;
-  border-block: 1px solid $border;
+  margin: 20px 0 48px;
+  border: 1px solid #eee;
+  background: white;
   a {
-    text-align: center;
-    padding: 24px 16px;
     text-decoration: none;
     border-right: 1px solid $border;
+    min-height: 163px;
+    padding: 38px 39px 20px;
+    text-align: left;
+    strong {
+      color: #d60815;
+    }
   }
   a:last-child {
     border-right: 0;
@@ -152,7 +88,7 @@
   }
   strong {
     display: block;
-    font: 32px $font-number;
+    font: 40px $font-number;
     margin-top: 16px;
   }
   small {
@@ -312,13 +248,6 @@
     grid-template-columns: 170px minmax(0, 1fr);
     gap: 28px;
   }
-  .member-panel {
-    grid-template-columns: 1fr;
-    &__profile {
-      border-right: 0;
-      border-bottom: 1px solid $border;
-    }
-  }
 }
 @media (max-width: 760px) {
   .my-asiana {
@@ -326,43 +255,8 @@
       grid-template-columns: 1fr;
       margin-top: 24px;
     }
-    &__sidebar {
-      h2,
-      .my-asiana__support {
-        display: none;
-      }
-      nav {
-        display: flex;
-        border-bottom: 1px solid $border;
-        overflow-x: auto;
-      }
-      nav a {
-        flex: 1;
-        justify-content: center;
-        padding: 16px 10px;
-        white-space: nowrap;
-        font-size: 13px;
-        span {
-          display: none;
-        }
-      }
-      .is-active {
-        border-bottom: 2px solid $booking-red;
-      }
-    }
     &__content > h1 {
       font-size: 28px;
-    }
-  }
-  .member-panel {
-    &__profile {
-      padding: 24px 20px;
-      gap: 16px;
-    }
-    &__tier {
-      width: 64px;
-      height: 64px;
-      font-size: 11px;
     }
   }
   .member-stats {
@@ -396,38 +290,139 @@
     font-size: 13px;
   }
 }
-
-.reservation-detail__heading {
-  @include flex-align;
-  gap: 12px;
-  margin: 48px 0 20px;
-  h1 {
-    margin: 0;
-    font-size: 36px;
-    font-weight: 500;
+.member-overview {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  min-width: 1280px;
+  transform: translateX(-50%);
+  color: white;
+  background: var(--member-background) center / cover no-repeat;
+  &__inner {
+    display: grid;
+    grid-template-columns: 260px 324px 250px;
+    justify-content: space-between;
+    width: 1180px;
+    margin: 0 auto;
+    padding: 40px;
   }
-}
-.cancel-dialog__actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  margin-top: 24px;
-  .app-button {
-    margin: 0;
-    font-size: 16px;
-    padding: 12px 20px;
+  a {
+    color: white;
+    font-size: 14px;
+    text-underline-offset: 4px;
   }
-  .app-button--outline {
-    background: white;
-    color: $text-color;
-    border: 1px solid #999;
-  }
-}
-@media (max-width: 760px) {
-  .reservation-detail__heading {
-    margin-top: 32px;
-    h1 {
-      font-size: 28px;
+  &__name {
+    font-size: 30px;
+    margin-top: 15px;
+    line-height: 30px;
+    small {
+      display: block;
+      font-family: $font-number;
+      font-size: 14px;
+      opacity: 0.6;
     }
   }
+  &__card {
+    font-size: 23px;
+    margin: 15px 0;
+    span {
+      display: block;
+      margin-top: 5px;
+    }
+  }
+  &__profile h2 {
+    font-size: 23px;
+    font-weight: 400;
+    margin: 36px 0 20px;
+  }
+  &__ring {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 294px;
+    height: 294px;
+    margin: 0 auto;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 12px solid #e9337d;
+      border-right-color: #ffc324;
+      border-bottom-color: #8f79d9;
+      border-radius: 50%;
+    }
+    span {
+      font-size: 18px;
+    }
+    strong {
+      font: 50px $font-number;
+    }
+    a {
+      position: relative;
+    }
+  }
+  &__mileage > p {
+    margin: 34px 0 0;
+    font-size: 14px;
+    b {
+      float: right;
+      font-weight: 400;
+    }
+  }
+  &__benefits {
+    > p {
+      font-size: 18px;
+      margin-bottom: 28px;
+      strong {
+        display: block;
+        font-size: 30px;
+        margin-top: 8px;
+      }
+    }
+    > div {
+      margin-top: 60px;
+      h2 {
+        font-size: 23px;
+        font-weight: 400;
+      }
+      span {
+        display: block;
+        margin-top: 9px;
+        font-size: 14px;
+        opacity: 0.7;
+      }
+      progress {
+        width: 100%;
+        height: 7px;
+        margin-top: 18px;
+        accent-color: white;
+      }
+    }
+  }
+}
+.reservation-detail {
+  &__content.page-width {
+    width: 1180px;
+    max-width: none;
+  }
+  &__heading {
+    justify-content: center;
+    margin: 60px 0 50px;
+    h1 {
+      font-size: 40px;
+      line-height: 40px;
+      font-weight: 400;
+    }
+  }
+}
+.my-asiana__content > h1.sr-only {
+  margin: 0;
+}
+.member-overview__benefits > p a {
+  display: block;
+  font-size: 18px;
+  text-decoration: none;
 }
