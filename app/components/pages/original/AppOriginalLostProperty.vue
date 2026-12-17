@@ -359,6 +359,7 @@ function showNotice() {
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
           ><span class="hidden">닫기</span></a
         >
@@ -389,6 +390,7 @@ function showNotice() {
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
           ><span class="hidden">닫기</span></a
         >
