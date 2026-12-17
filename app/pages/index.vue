@@ -4,34 +4,123 @@ import home from '~/data/temp/home.json'
 
 const { banners, bannerLabels, notices } = home
 const destinations = home.destinations as [string, string, string][]
-const banner = ref(0)
+const banner = ref(5)
 const integration = ref(0)
-const paused = ref(false)
+const promotionPaused = ref(false)
+const integrationPaused = ref(false)
+const noticeVisible = ref(true)
+const noticeExpanded = ref(false)
+const hideNoticeToday = ref(false)
+const hiddenNoticeDay = useCookie<string>('asiana_demo_notice_hidden', {
+  maxAge: 86400,
+  sameSite: 'lax',
+})
+function closeNotice() {
+  if (hideNoticeToday.value)
+    hiddenNoticeDay.value = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' })
+  noticeVisible.value = false
+}
 const dialog = useState<string>('archive-dialog', () => '')
 const archive = (title: string | undefined) => {
   dialog.value = title ?? ''
 }
 let timer: ReturnType<typeof setInterval> | undefined
 
-useSeoMeta({ title: '아시아나항공 | 홈페이지 아카이브' })
+useSeoMeta({ title: '아시아나항공 | 항공권 예약' })
 onMounted(() => {
+  noticeVisible.value =
+    hiddenNoticeDay.value !== new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' })
   timer = setInterval(() => {
-    if (paused.value) return
-    banner.value = (banner.value + 1) % banners.length
-    integration.value = 1 - integration.value
+    if (!promotionPaused.value) banner.value = (banner.value + 1) % banners.length
+    if (!integrationPaused.value) integration.value = 1 - integration.value
   }, 6000)
 })
 onUnmounted(() => clearInterval(timer))
 </script>
 
 <template>
-  <main id="main-content">
+  <main
+    id="main-content"
+    class="home-page"
+  >
     <h1 class="sr-only">아시아나항공 홈페이지 아카이브</h1>
+    <aside
+      class="home-rail"
+      aria-label="이번 주 인기조회"
+    >
+      <h2>
+        <img
+          :src="image('https://flyasiana.com/C/pc/image/main/renew2025/ico_pin.svg')"
+          alt=""
+        />이번 주 인기조회
+      </h2>
+      <NuxtLink
+        v-for="[code, city] in [
+          ['LHR', '런던'],
+          ['CTS', '삿포로'],
+          ['SYD', '시드니'],
+          ['SIN', '싱가포르'],
+          ['SZX', '선전'],
+        ]"
+        :key="code"
+        :to="{ path: '/booking', query: { destination: code } }"
+        >{{ city }} <span aria-label="신규">N</span></NuxtLink
+      >
+      <button
+        class="home-rail__coupon"
+        aria-label="쿠폰 다운로드"
+        @click="dialog = '쿠폰 로그인'"
+      >
+        <img
+          :src="image('https://flyasiana.com/C/pc/image/main/renew2025/ico_gift.svg')"
+          alt=""
+        />
+      </button>
+    </aside>
     <section
       class="booking-area"
-      :style="{ backgroundImage: `url(${image('img_main_bg.jpg')})` }"
+      :style="{ '--main-background': `url(${image('img_main_bg.jpg')})` }"
     >
       <div class="page-width">
+        <div
+          v-if="noticeVisible"
+          class="main-notice"
+        >
+          <strong aria-hidden="true">!</strong><b>홈페이지 서비스 종료 안내</b>
+          <button
+            :aria-expanded="noticeExpanded"
+            @click="noticeExpanded = !noticeExpanded"
+          >
+            자세히보기⌄
+          </button>
+          <label
+            ><input
+              v-model="hideNoticeToday"
+              type="checkbox"
+            />
+            오늘 하루 이 창을 열지 않기</label
+          ><span>1/1</span>
+          <button
+            aria-label="공지영역 닫기"
+            @click="closeNotice"
+          >
+            ⊗
+          </button>
+        </div>
+        <section
+          v-if="noticeVisible && noticeExpanded"
+          class="main-notice__detail"
+        >
+          <h2>홈페이지 서비스 종료 안내</h2>
+          <p>
+            아시아나항공과 대한항공의 통합에 따라 아시아나항공 홈페이지 예매서비스 및 예약센터
+            서비스가 종료되었습니다.
+          </p>
+          <p>
+            문의 및 상담이 필요하신 고객께서는 대한항공 서비스센터 1588-2001로 연락주시기 바랍니다.
+          </p>
+          <button @click="noticeExpanded = false">닫기</button>
+        </section>
         <AppBookingSearch />
         <div class="integration-banner">
           <button @click="archive('통합 안내')">
@@ -69,11 +158,11 @@ onUnmounted(() => clearInterval(timer))
             alt=""
           /></button
         ><button
-          :aria-label="paused ? '재생' : '일시정지'"
-          @click="paused = !paused"
+          :aria-label="integrationPaused ? '재생' : '일시정지'"
+          @click="integrationPaused = !integrationPaused"
         >
           <img
-            :src="image(paused ? 'slide_play.png' : 'slide_pause.png')"
+            :src="image(integrationPaused ? 'slide_play.png' : 'slide_pause.png')"
             alt=""
           />
         </button>
@@ -121,11 +210,11 @@ onUnmounted(() => clearInterval(timer))
                 alt=""
               /></button
             ><button
-              :aria-label="paused ? '재생' : '일시정지'"
-              @click="paused = !paused"
+              :aria-label="promotionPaused ? '재생' : '일시정지'"
+              @click="promotionPaused = !promotionPaused"
             >
               <img
-                :src="image(paused ? 'slide_play.png' : 'slide_pause.png')"
+                :src="image(promotionPaused ? 'slide_play.png' : 'slide_pause.png')"
                 alt=""
               />
             </button>
@@ -151,69 +240,80 @@ onUnmounted(() => clearInterval(timer))
             <div class="fare-card__body">
               <span class="fare-card__badge">이코노미</span>
               <p>서울 / 인천 / SEL <span>에서</span></p>
-              <h3>{{ city }}</h3>
-              <p>왕복</p>
-              <div class="fare-card__price">
-                KRW <strong>{{ price }}</strong> ~ <small>부터</small>
+              <h3>
+                <img
+                  :src="image('ico_airplane_b_02.svg')"
+                  alt=""
+                />{{ city }}
+              </h3>
+              <div class="fare-card__bottom">
+                <span>왕복</span
+                ><span class="fare-card__price"
+                  >KRW <strong>{{ price }}~</strong></span
+                >
               </div>
             </div>
           </button>
         </div>
       </section>
-      <section class="notices">
-        <div class="section-heading">
-          <h2>공지사항</h2>
-          <button @click="archive('공지사항 전체보기')">전체보기 ›</button>
-        </div>
-        <ul>
-          <li
-            v-for="(notice, index) in notices"
-            :key="notice"
+    </div>
+    <div class="home-bottom">
+      <div class="page-width">
+        <section class="notices">
+          <div class="section-heading">
+            <h2>공지사항</h2>
+            <button @click="archive('공지사항 전체보기')">전체보기 ›</button>
+          </div>
+          <ul>
+            <li
+              v-for="(notice, index) in notices"
+              :key="notice"
+            >
+              <button @click="archive(notice)">
+                <span
+                  v-if="index < 2"
+                  class="notices__badge"
+                  >공지</span
+                >{{ notice }}</button
+              ><time>{{
+                ['2026.12.10', '2026.12.09', '2026.12.10', '2026.12.10', '2026.12.08'][index]
+              }}</time>
+            </li>
+          </ul>
+        </section>
+        <section
+          class="partners"
+          aria-label="제휴 서비스"
+        >
+          <button
+            class="partners__card"
+            :style="{ backgroundImage: `url(${image('ext_bg_insurance.png')})` }"
+            @click="archive('해외여행보험 알아보기')"
           >
-            <button @click="archive(notice)">
-              <span
-                v-if="index < 2"
-                class="notices__badge"
-                >공지</span
-              >{{ notice }}</button
-            ><time>{{
-              ['2026.12.10', '2026.12.09', '2026.12.10', '2026.12.10', '2026.12.08'][index]
-            }}</time>
-          </li>
-        </ul>
-      </section>
-      <section
-        class="partners"
-        aria-label="제휴 서비스"
-      >
-        <button
-          class="partners__card"
-          :style="{ backgroundImage: `url(${image('ext_bg_insurance.png')})` }"
-          @click="archive('해외여행보험 알아보기')"
-        >
-          <img
-            :src="image('img_kakaopay_logo.png')"
-            alt="카카오페이손해보험"
-          />
-          <h2>해외여행보험 알아보기</h2>
-          <p>
-            QR 코드를 인식하면,<br />카카오페이손해보험 ‘해외여행보험<br />알아보기’ 화면으로
-            연결됩니다.
-          </p></button
-        ><button
-          class="partners__card"
-          :style="{ backgroundImage: `url(${image('ext_bg_class.png')})` }"
-          @click="archive('비즈니스 항공권 안내')"
-        >
-          <img
-            :src="image('img_class_logo.png')"
-            alt="비즈니스 클래스"
-          />
-          <h2>비즈니스 항공권 안내</h2>
-          <p>가장 편안한 여행을 위한<br />특별한 가격을 만나보세요.</p>
-          <span>자세히 보기 ›</span>
-        </button>
-      </section>
+            <img
+              :src="image('img_kakaopay_logo.png')"
+              alt="카카오페이손해보험"
+            />
+            <h2>해외여행보험 알아보기</h2>
+            <p>
+              QR 코드를 인식하면,<br />카카오페이손해보험 ‘해외여행보험<br />알아보기’ 화면으로
+              연결됩니다.
+            </p></button
+          ><button
+            class="partners__card"
+            :style="{ backgroundImage: `url(${image('ext_bg_class.png')})` }"
+            @click="archive('비즈니스 항공권 안내')"
+          >
+            <img
+              :src="image('img_class_logo.png')"
+              alt="비즈니스 클래스"
+            />
+            <h2>비즈니스 항공권 안내</h2>
+            <p>가장 편안한 여행을 위한<br />특별한 가격을 만나보세요.</p>
+            <span>자세히 보기 ›</span>
+          </button>
+        </section>
+      </div>
     </div>
   </main>
 </template>

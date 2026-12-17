@@ -2,6 +2,7 @@
 const title = useState<string>('archive-dialog', () => '')
 const element = ref<HTMLDialogElement>()
 let previousFocus: HTMLElement | null = null
+let previousOverflow = ''
 const coupon = computed(() => title.value === '쿠폰 조회')
 const couponLogin = computed(() => title.value === '쿠폰 로그인')
 const heading = computed(() =>
@@ -11,20 +12,25 @@ const heading = computed(() =>
       ? '쿠폰을 다운로드 하시려면 로그인을\n하셔야 합니다. 로그인하시겠습니까?'
       : title.value,
 )
-watch(title, async (value) => {
+watch(title, async (value, previous) => {
   if (!import.meta.client) return
   await nextTick()
   if (value) {
-    previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    if (!previous) {
+      previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+      previousOverflow = document.body.style.overflow
+    }
+    document.body.style.overflow = 'hidden'
     if (!element.value?.open) element.value?.showModal()
   } else {
     element.value?.close()
+    document.body.style.overflow = previousOverflow
     previousFocus?.focus()
   }
 })
 function login() {
   title.value = ''
-  navigateTo({ path: '/login', query: { return: '/my-asiana' } })
+  navigateTo({ path: '/login', query: { return: '/my-asiana?tab=coupons' } })
 }
 </script>
 
@@ -47,6 +53,7 @@ function login() {
         로그인을 하시면, 페이지 이동없이 바로 쿠폰이 다운로드 가능하며<br />바로 이용하실 수
         있습니다.
       </p>
+      <p v-else-if="title === '관심노선 안내'">마이아시아나에서 관심노선을 설정하실 수 있습니다.</p>
     </div>
     <div class="archive-modal__actions">
       <button
