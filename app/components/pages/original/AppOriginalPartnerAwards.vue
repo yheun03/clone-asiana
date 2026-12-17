@@ -6,9 +6,6 @@ defineProps<{ page: GuidePage }>()
 const popup = ref('')
 const route = useRoute()
 const activeTab = computed(() => Math.max(0, Math.min(4, Number(route.query.tab) || 0)))
-function selectTab(index: number) {
-  navigateTo({ path: route.path, query: index ? { tab: index } : {} })
-}
 const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0, 'tab-2': 0, 'tab-3': 0 })
 function go(target: string) {
   const to = sourceRoute(target)
@@ -35,11 +32,10 @@ function go(target: string) {
           >
             <NuxtLink
               class="loading-open"
-              title="선택됨"
               style="height: 63px"
               :aria-selected="activeTab === 0"
               to="/guide/partner-awards"
-              @click.prevent="selectTab(0)"
+              :title="activeTab === 0 ? '선택됨' : undefined"
               ><span>대한항공</span></NuxtLink
             >
           </li>
@@ -53,7 +49,7 @@ function go(target: string) {
               style="height: 63px"
               :aria-selected="activeTab === 1"
               to="/guide/partner-awards?tab=1"
-              @click.prevent="selectTab(1)"
+              :title="activeTab === 1 ? '선택됨' : undefined"
               ><span>스타얼라이언스 마일리지 항공권</span></NuxtLink
             >
           </li>
@@ -67,7 +63,7 @@ function go(target: string) {
               style="height: 63px"
               :aria-selected="activeTab === 2"
               to="/guide/partner-awards?tab=2"
-              @click.prevent="selectTab(2)"
+              :title="activeTab === 2 ? '선택됨' : undefined"
               ><span>스타얼라이언스 좌석승급</span></NuxtLink
             >
           </li>
@@ -81,7 +77,7 @@ function go(target: string) {
               style="height: 63px"
               :aria-selected="activeTab === 3"
               to="/guide/partner-awards?tab=3"
-              @click.prevent="selectTab(3)"
+              :title="activeTab === 3 ? '선택됨' : undefined"
               ><span>스타얼라이언스 세계일주</span></NuxtLink
             >
           </li>
@@ -95,7 +91,7 @@ function go(target: string) {
               style="height: 63px"
               :aria-selected="activeTab === 4"
               to="/guide/partner-awards?tab=4"
-              @click.prevent="selectTab(4)"
+              :title="activeTab === 4 ? '선택됨' : undefined"
               ><span>제휴항공사</span></NuxtLink
             >
           </li>
@@ -117,10 +113,10 @@ function go(target: string) {
                   :class="{ on: selected['tab-0'] === 0 }"
                 >
                   <a
-                    title="선택됨"
                     style="height: 23px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 0"
+                    :title="selected['tab-0'] === 0 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 0"
                     >이용안내</a
                   >
@@ -134,6 +130,7 @@ function go(target: string) {
                     style="height: 23px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 1"
+                    :title="selected['tab-0'] === 1 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 1"
                     >마일리지 항공권 및 좌석승급 공제표</a
                   >
@@ -147,6 +144,7 @@ function go(target: string) {
                     style="height: 23px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 2"
+                    :title="selected['tab-0'] === 2 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 2"
                     >유효기간 및 환급 안내</a
                   >
@@ -160,6 +158,7 @@ function go(target: string) {
                     style="height: 23px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 3"
+                    :title="selected['tab-0'] === 3 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 3"
                     >유의사항</a
                   >
@@ -385,9 +384,9 @@ function go(target: string) {
                         :class="{ on: selected['tab-1'] === 0 }"
                       >
                         <a
-                          title="선택됨"
                           href="#"
                           :aria-selected="selected['tab-1'] === 0"
+                          :title="selected['tab-1'] === 0 ? '선택됨' : undefined"
                           @click.prevent="selected['tab-1'] = 0"
                           >마일리지 항공권 공제표</a
                         >
@@ -400,6 +399,7 @@ function go(target: string) {
                         <a
                           href="#"
                           :aria-selected="selected['tab-1'] === 1"
+                          :title="selected['tab-1'] === 1 ? '선택됨' : undefined"
                           @click.prevent="selected['tab-1'] = 1"
                           >좌석승급 마일리지 공제표</a
                         >
@@ -740,9 +740,9 @@ function go(target: string) {
                         :class="{ on: selected['tab-2'] === 0 }"
                       >
                         <a
-                          title="선택됨"
                           href="#"
                           :aria-selected="selected['tab-2'] === 0"
+                          :title="selected['tab-2'] === 0 ? '선택됨' : undefined"
                           @click.prevent="selected['tab-2'] = 0"
                           >마일리지 항공권 유효기간 및 환급 안내</a
                         >
@@ -755,6 +755,7 @@ function go(target: string) {
                         <a
                           href="#"
                           :aria-selected="selected['tab-2'] === 1"
+                          :title="selected['tab-2'] === 1 ? '선택됨' : undefined"
                           @click.prevent="selected['tab-2'] = 1"
                           >좌석승급 마일리지 유효기간 및 환급 안내</a
                         >
@@ -1170,9 +1171,9 @@ function go(target: string) {
                         :class="{ on: selected['tab-3'] === 0 }"
                       >
                         <a
-                          title="선택됨"
                           href="#"
                           :aria-selected="selected['tab-3'] === 0"
+                          :title="selected['tab-3'] === 0 ? '선택됨' : undefined"
                           @click.prevent="selected['tab-3'] = 0"
                           >마일리지 항공권 유의사항</a
                         >
@@ -1185,6 +1186,7 @@ function go(target: string) {
                         <a
                           href="#"
                           :aria-selected="selected['tab-3'] === 1"
+                          :title="selected['tab-3'] === 1 ? '선택됨' : undefined"
                           @click.prevent="selected['tab-3'] = 1"
                           >좌석승급 유의사항</a
                         >
@@ -1455,6 +1457,7 @@ function go(target: string) {
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
         >
           <span class="hidden">닫기</span>
