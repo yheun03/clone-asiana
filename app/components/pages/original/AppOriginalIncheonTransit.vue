@@ -4,7 +4,14 @@ import { image } from '~/constants/assets'
 import { sourceRoute } from '~/utils/source-route'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
-const selected = ref<Record<string, number>>({ 'tab-0': 0 })
+const selected = ref<Record<string, number>>({
+  'carousel-0': 0,
+  'carousel-1': 0,
+  'carousel-2': 0,
+  'carousel-3': 0,
+  'carousel-4': 0,
+  'tab-0': 0,
+})
 function go(target: string) {
   const to = sourceRoute(target)
   navigateTo(to, { external: /^https?:/.test(to) })
@@ -35,9 +42,9 @@ function go(target: string) {
           >
             <a
               class="slick_refresh_htn"
-              title="선택됨"
               href="#"
               :aria-selected="selected['tab-0'] === 0"
+              :title="selected['tab-0'] === 0 ? '선택됨' : undefined"
               @click.prevent="selected['tab-0'] = 0"
             >
               환승 라운지
@@ -52,6 +59,7 @@ function go(target: string) {
               class="slick_refresh_htn"
               href="#"
               :aria-selected="selected['tab-0'] === 1"
+              :title="selected['tab-0'] === 1 ? '선택됨' : undefined"
               @click.prevent="selected['tab-0'] = 1"
             >
               환승 투어
@@ -66,6 +74,7 @@ function go(target: string) {
               class="slick_refresh_htn"
               href="#"
               :aria-selected="selected['tab-0'] === 2"
+              :title="selected['tab-0'] === 2 ? '선택됨' : undefined"
               @click.prevent="selected['tab-0'] = 2"
             >
               K-Stopover
@@ -80,6 +89,7 @@ function go(target: string) {
               class="slick_refresh_htn"
               href="#"
               :aria-selected="selected['tab-0'] === 3"
+              :title="selected['tab-0'] === 3 ? '선택됨' : undefined"
               @click.prevent="selected['tab-0'] = 3"
             >
               교통 요금 할인
@@ -94,6 +104,7 @@ function go(target: string) {
               class="slick_refresh_htn"
               href="#"
               :aria-selected="selected['tab-0'] === 4"
+              :title="selected['tab-0'] === 4 ? '선택됨' : undefined"
               @click.prevent="selected['tab-0'] = 4"
             >
               환승 편의 시설
@@ -126,19 +137,20 @@ function go(target: string) {
           <div class="mz_common_slick_frame img_all mar_to30">
             <ul class="mz_slick1 mz_slick_common slick-initialized slick-slider slick-dotted">
               <div class="slick-list draggable">
-                <div
-                  class="slick-track"
-                  style="opacity: 1; width: 7080px; transform: translate3d(0px, 0px, 0px)"
-                >
+                <div class="slick-track">
                   <li
+                    v-show="selected['carousel-0'] === 0"
                     id="slick-slide00"
-                    class="slick-slide slick-current slick-active"
+                    class="slick-slide"
                     data-slick-index="0"
-                    aria-hidden="false"
-                    style="width: 1180px"
-                    tabindex="0"
                     role="tabpanel"
                     aria-describedby="slick-slide-control00"
+                    :class="{
+                      'slick-current': selected['carousel-0'] === 0,
+                      'slick-active': selected['carousel-0'] === 0,
+                    }"
+                    :aria-hidden="selected['carousel-0'] !== 0"
+                    :tabindex="selected['carousel-0'] === 0 ? 0 : -1"
                   >
                     <div>
                       <img
@@ -148,14 +160,18 @@ function go(target: string) {
                     </div>
                   </li>
                   <li
+                    v-show="selected['carousel-0'] === 1"
                     id="slick-slide01"
                     class="slick-slide"
                     data-slick-index="1"
-                    aria-hidden="true"
-                    style="width: 1180px"
-                    tabindex="-1"
                     role="tabpanel"
                     aria-describedby="slick-slide-control01"
+                    :class="{
+                      'slick-current': selected['carousel-0'] === 1,
+                      'slick-active': selected['carousel-0'] === 1,
+                    }"
+                    :aria-hidden="selected['carousel-0'] !== 1"
+                    :tabindex="selected['carousel-0'] === 1 ? 0 : -1"
                   >
                     <div>
                       <img
@@ -165,14 +181,18 @@ function go(target: string) {
                     </div>
                   </li>
                   <li
+                    v-show="selected['carousel-0'] === 2"
                     id="slick-slide02"
                     class="slick-slide"
                     data-slick-index="2"
-                    aria-hidden="true"
-                    style="width: 1180px"
-                    tabindex="-1"
                     role="tabpanel"
                     aria-describedby="slick-slide-control02"
+                    :class="{
+                      'slick-current': selected['carousel-0'] === 2,
+                      'slick-active': selected['carousel-0'] === 2,
+                    }"
+                    :aria-hidden="selected['carousel-0'] !== 2"
+                    :tabindex="selected['carousel-0'] === 2 ? 0 : -1"
                   >
                     <div>
                       <img
@@ -182,14 +202,18 @@ function go(target: string) {
                     </div>
                   </li>
                   <li
+                    v-show="selected['carousel-0'] === 3"
                     id="slick-slide03"
                     class="slick-slide"
                     data-slick-index="3"
-                    aria-hidden="true"
-                    style="width: 1180px"
-                    tabindex="-1"
                     role="tabpanel"
                     aria-describedby="slick-slide-control03"
+                    :class="{
+                      'slick-current': selected['carousel-0'] === 3,
+                      'slick-active': selected['carousel-0'] === 3,
+                    }"
+                    :aria-hidden="selected['carousel-0'] !== 3"
+                    :tabindex="selected['carousel-0'] === 3 ? 0 : -1"
                   >
                     <div>
                       <img
@@ -199,14 +223,18 @@ function go(target: string) {
                     </div>
                   </li>
                   <li
+                    v-show="selected['carousel-0'] === 4"
                     id="slick-slide04"
                     class="slick-slide"
                     data-slick-index="4"
-                    aria-hidden="true"
-                    style="width: 1180px"
-                    tabindex="-1"
                     role="tabpanel"
                     aria-describedby="slick-slide-control04"
+                    :class="{
+                      'slick-current': selected['carousel-0'] === 4,
+                      'slick-active': selected['carousel-0'] === 4,
+                    }"
+                    :aria-hidden="selected['carousel-0'] !== 4"
+                    :tabindex="selected['carousel-0'] === 4 ? 0 : -1"
                   >
                     <div>
                       <img
@@ -216,14 +244,18 @@ function go(target: string) {
                     </div>
                   </li>
                   <li
+                    v-show="selected['carousel-0'] === 5"
                     id="slick-slide05"
                     class="slick-slide"
                     data-slick-index="5"
-                    aria-hidden="true"
-                    style="width: 1180px"
-                    tabindex="-1"
                     role="tabpanel"
                     aria-describedby="slick-slide-control05"
+                    :class="{
+                      'slick-current': selected['carousel-0'] === 5,
+                      'slick-active': selected['carousel-0'] === 5,
+                    }"
+                    :aria-hidden="selected['carousel-0'] !== 5"
+                    :tabindex="selected['carousel-0'] === 5 ? 0 : -1"
                   >
                     <div>
                       <img
@@ -237,21 +269,23 @@ function go(target: string) {
             </ul>
             <div class="mz_slick_button">
               <a
-                class="mz_slick_button-prev slick-arrow slick-disabled"
+                class="mz_slick_button-prev slick-arrow"
                 role="button"
-                aria-disabled="true"
                 style=""
                 href="#"
-                @click.prevent=""
+                :class="{ 'slick-disabled': selected['carousel-0'] === 0 }"
+                :aria-disabled="selected['carousel-0'] === 0"
+                @click.prevent="selected['carousel-0'] = Math.max(0, selected['carousel-0']! - 1)"
                 ><span class="hidden">이전 슬라이드</span></a
               >
               <a
                 class="mz_slick_button-next slick-arrow"
                 role="button"
                 style=""
-                aria-disabled="false"
                 href="#"
-                @click.prevent=""
+                :class="{ 'slick-disabled': selected['carousel-0'] === 5 }"
+                :aria-disabled="selected['carousel-0'] === 5"
+                @click.prevent="selected['carousel-0'] = Math.min(5, selected['carousel-0']! + 1)"
                 ><span class="hidden">다음 슬라이드</span></a
               >
             </div>
@@ -262,77 +296,103 @@ function go(target: string) {
                 role="tablist"
               >
                 <li
-                  class="slick-active"
                   role="presentation"
+                  :class="{ 'slick-active': selected['carousel-0'] === 0 }"
                 >
                   <button
                     id="slick-slide-control00"
                     role="tab"
                     aria-controls="slick-slide00"
                     aria-label="1 of 6"
-                    tabindex="0"
-                    aria-selected="true"
                     type="button"
+                    :aria-selected="selected['carousel-0'] === 0"
+                    :tabindex="selected['carousel-0'] === 0 ? 0 : -1"
+                    @click="selected['carousel-0'] = 0"
                   >
                     <span class="hidden">총 6개 중 1번째 슬라이드</span>
                   </button>
                 </li>
-                <li role="presentation">
+                <li
+                  role="presentation"
+                  :class="{ 'slick-active': selected['carousel-0'] === 1 }"
+                >
                   <button
                     id="slick-slide-control01"
                     role="tab"
                     aria-controls="slick-slide01"
                     aria-label="2 of 6"
-                    tabindex="-1"
                     type="button"
+                    :aria-selected="selected['carousel-0'] === 1"
+                    :tabindex="selected['carousel-0'] === 1 ? 0 : -1"
+                    @click="selected['carousel-0'] = 1"
                   >
                     <span class="hidden">총 6개 중 2번째 슬라이드</span>
                   </button>
                 </li>
-                <li role="presentation">
+                <li
+                  role="presentation"
+                  :class="{ 'slick-active': selected['carousel-0'] === 2 }"
+                >
                   <button
                     id="slick-slide-control02"
                     role="tab"
                     aria-controls="slick-slide02"
                     aria-label="3 of 6"
-                    tabindex="-1"
                     type="button"
+                    :aria-selected="selected['carousel-0'] === 2"
+                    :tabindex="selected['carousel-0'] === 2 ? 0 : -1"
+                    @click="selected['carousel-0'] = 2"
                   >
                     <span class="hidden">총 6개 중 3번째 슬라이드</span>
                   </button>
                 </li>
-                <li role="presentation">
+                <li
+                  role="presentation"
+                  :class="{ 'slick-active': selected['carousel-0'] === 3 }"
+                >
                   <button
                     id="slick-slide-control03"
                     role="tab"
                     aria-controls="slick-slide03"
                     aria-label="4 of 6"
-                    tabindex="-1"
                     type="button"
+                    :aria-selected="selected['carousel-0'] === 3"
+                    :tabindex="selected['carousel-0'] === 3 ? 0 : -1"
+                    @click="selected['carousel-0'] = 3"
                   >
                     <span class="hidden">총 6개 중 4번째 슬라이드</span>
                   </button>
                 </li>
-                <li role="presentation">
+                <li
+                  role="presentation"
+                  :class="{ 'slick-active': selected['carousel-0'] === 4 }"
+                >
                   <button
                     id="slick-slide-control04"
                     role="tab"
                     aria-controls="slick-slide04"
                     aria-label="5 of 6"
-                    tabindex="-1"
                     type="button"
+                    :aria-selected="selected['carousel-0'] === 4"
+                    :tabindex="selected['carousel-0'] === 4 ? 0 : -1"
+                    @click="selected['carousel-0'] = 4"
                   >
                     <span class="hidden">총 6개 중 5번째 슬라이드</span>
                   </button>
                 </li>
-                <li role="presentation">
+                <li
+                  role="presentation"
+                  :class="{ 'slick-active': selected['carousel-0'] === 5 }"
+                >
                   <button
                     id="slick-slide-control05"
                     role="tab"
                     aria-controls="slick-slide05"
                     aria-label="6 of 6"
-                    tabindex="-1"
                     type="button"
+                    :aria-selected="selected['carousel-0'] === 5"
+                    :tabindex="selected['carousel-0'] === 5 ? 0 : -1"
+                    @click="selected['carousel-0'] = 5"
                   >
                     <span class="hidden">총 6개 중 6번째 슬라이드</span>
                   </button>
@@ -421,19 +481,20 @@ function go(target: string) {
           <div class="mz_common_slick_frame img_all mar_to30">
             <ul class="mz_slick2 mz_slick_common slick-initialized slick-slider slick-dotted">
               <div class="slick-list draggable">
-                <div
-                  class="slick-track"
-                  style="opacity: 1; width: 0px; transform: translate3d(0px, 0px, 0px)"
-                >
+                <div class="slick-track">
                   <li
+                    v-show="selected['carousel-1'] === 0"
                     id="slick-slide10"
-                    class="slick-slide slick-current slick-active"
+                    class="slick-slide"
                     data-slick-index="0"
-                    aria-hidden="false"
-                    style="width: 0px"
-                    tabindex="0"
                     role="tabpanel"
                     aria-describedby="slick-slide-control10"
+                    :class="{
+                      'slick-current': selected['carousel-1'] === 0,
+                      'slick-active': selected['carousel-1'] === 0,
+                    }"
+                    :aria-hidden="selected['carousel-1'] !== 0"
+                    :tabindex="selected['carousel-1'] === 0 ? 0 : -1"
                   >
                     <div>
                       <img
@@ -443,14 +504,18 @@ function go(target: string) {
                     </div>
                   </li>
                   <li
+                    v-show="selected['carousel-1'] === 1"
                     id="slick-slide11"
                     class="slick-slide"
                     data-slick-index="1"
-                    aria-hidden="true"
-                    tabindex="-1"
                     role="tabpanel"
                     aria-describedby="slick-slide-control11"
-                    style="width: 0px"
+                    :class="{
+                      'slick-current': selected['carousel-1'] === 1,
+                      'slick-active': selected['carousel-1'] === 1,
+                    }"
+                    :aria-hidden="selected['carousel-1'] !== 1"
+                    :tabindex="selected['carousel-1'] === 1 ? 0 : -1"
                   >
                     <div>
                       <img
@@ -460,14 +525,18 @@ function go(target: string) {
                     </div>
                   </li>
                   <li
+                    v-show="selected['carousel-1'] === 2"
                     id="slick-slide12"
                     class="slick-slide"
                     data-slick-index="2"
-                    aria-hidden="true"
-                    tabindex="-1"
                     role="tabpanel"
                     aria-describedby="slick-slide-control12"
-                    style="width: 0px"
+                    :class="{
+                      'slick-current': selected['carousel-1'] === 2,
+                      'slick-active': selected['carousel-1'] === 2,
+                    }"
+                    :aria-hidden="selected['carousel-1'] !== 2"
+                    :tabindex="selected['carousel-1'] === 2 ? 0 : -1"
                   >
                     <div>
                       <img
@@ -481,21 +550,23 @@ function go(target: string) {
             </ul>
             <div class="mz_slick_button">
               <a
-                class="mz_slick_button-prev slick-arrow slick-disabled"
+                class="mz_slick_button-prev slick-arrow"
                 role="button"
-                aria-disabled="true"
                 style=""
                 href="#"
-                @click.prevent=""
+                :class="{ 'slick-disabled': selected['carousel-1'] === 0 }"
+                :aria-disabled="selected['carousel-1'] === 0"
+                @click.prevent="selected['carousel-1'] = Math.max(0, selected['carousel-1']! - 1)"
                 ><span class="hidden">이전 슬라이드</span></a
               >
               <a
                 class="mz_slick_button-next slick-arrow"
                 role="button"
                 style=""
-                aria-disabled="false"
                 href="#"
-                @click.prevent=""
+                :class="{ 'slick-disabled': selected['carousel-1'] === 2 }"
+                :aria-disabled="selected['carousel-1'] === 2"
+                @click.prevent="selected['carousel-1'] = Math.min(2, selected['carousel-1']! + 1)"
                 ><span class="hidden">다음 슬라이드</span></a
               >
             </div>
@@ -506,41 +577,52 @@ function go(target: string) {
                 role="tablist"
               >
                 <li
-                  class="slick-active"
                   role="presentation"
+                  :class="{ 'slick-active': selected['carousel-1'] === 0 }"
                 >
                   <button
                     id="slick-slide-control10"
                     role="tab"
                     aria-controls="slick-slide10"
                     aria-label="1 of 3"
-                    tabindex="0"
-                    aria-selected="true"
                     type="button"
+                    :aria-selected="selected['carousel-1'] === 0"
+                    :tabindex="selected['carousel-1'] === 0 ? 0 : -1"
+                    @click="selected['carousel-1'] = 0"
                   >
                     <span class="hidden">총 3개 중 1번째 슬라이드</span>
                   </button>
                 </li>
-                <li role="presentation">
+                <li
+                  role="presentation"
+                  :class="{ 'slick-active': selected['carousel-1'] === 1 }"
+                >
                   <button
                     id="slick-slide-control11"
                     role="tab"
                     aria-controls="slick-slide11"
                     aria-label="2 of 3"
-                    tabindex="-1"
                     type="button"
+                    :aria-selected="selected['carousel-1'] === 1"
+                    :tabindex="selected['carousel-1'] === 1 ? 0 : -1"
+                    @click="selected['carousel-1'] = 1"
                   >
                     <span class="hidden">총 3개 중 2번째 슬라이드</span>
                   </button>
                 </li>
-                <li role="presentation">
+                <li
+                  role="presentation"
+                  :class="{ 'slick-active': selected['carousel-1'] === 2 }"
+                >
                   <button
                     id="slick-slide-control12"
                     role="tab"
                     aria-controls="slick-slide12"
                     aria-label="3 of 3"
-                    tabindex="-1"
                     type="button"
+                    :aria-selected="selected['carousel-1'] === 2"
+                    :tabindex="selected['carousel-1'] === 2 ? 0 : -1"
+                    @click="selected['carousel-1'] = 2"
                   >
                     <span class="hidden">총 3개 중 3번째 슬라이드</span>
                   </button>
@@ -619,19 +701,20 @@ function go(target: string) {
           <div class="mz_common_slick_frame img_all mar_to30">
             <ul class="mz_slick3 mz_slick_common slick-initialized slick-slider slick-dotted">
               <div class="slick-list draggable">
-                <div
-                  class="slick-track"
-                  style="opacity: 1; width: 0px; transform: translate3d(0px, 0px, 0px)"
-                >
+                <div class="slick-track">
                   <li
+                    v-show="selected['carousel-2'] === 0"
                     id="slick-slide20"
-                    class="slick-slide slick-current slick-active"
+                    class="slick-slide"
                     data-slick-index="0"
-                    aria-hidden="false"
-                    style="width: 0px"
-                    tabindex="0"
                     role="tabpanel"
                     aria-describedby="slick-slide-control20"
+                    :class="{
+                      'slick-current': selected['carousel-2'] === 0,
+                      'slick-active': selected['carousel-2'] === 0,
+                    }"
+                    :aria-hidden="selected['carousel-2'] !== 0"
+                    :tabindex="selected['carousel-2'] === 0 ? 0 : -1"
                   >
                     <div>
                       <img
@@ -641,14 +724,18 @@ function go(target: string) {
                     </div>
                   </li>
                   <li
+                    v-show="selected['carousel-2'] === 1"
                     id="slick-slide21"
                     class="slick-slide"
                     data-slick-index="1"
-                    aria-hidden="true"
-                    tabindex="-1"
                     role="tabpanel"
                     aria-describedby="slick-slide-control21"
-                    style="width: 0px"
+                    :class="{
+                      'slick-current': selected['carousel-2'] === 1,
+                      'slick-active': selected['carousel-2'] === 1,
+                    }"
+                    :aria-hidden="selected['carousel-2'] !== 1"
+                    :tabindex="selected['carousel-2'] === 1 ? 0 : -1"
                   >
                     <div>
                       <img
@@ -662,21 +749,23 @@ function go(target: string) {
             </ul>
             <div class="mz_slick_button">
               <a
-                class="mz_slick_button-prev slick-arrow slick-disabled"
+                class="mz_slick_button-prev slick-arrow"
                 role="button"
-                aria-disabled="true"
                 style=""
                 href="#"
-                @click.prevent=""
+                :class="{ 'slick-disabled': selected['carousel-2'] === 0 }"
+                :aria-disabled="selected['carousel-2'] === 0"
+                @click.prevent="selected['carousel-2'] = Math.max(0, selected['carousel-2']! - 1)"
                 ><span class="hidden">이전 슬라이드</span></a
               >
               <a
                 class="mz_slick_button-next slick-arrow"
                 role="button"
                 style=""
-                aria-disabled="false"
                 href="#"
-                @click.prevent=""
+                :class="{ 'slick-disabled': selected['carousel-2'] === 1 }"
+                :aria-disabled="selected['carousel-2'] === 1"
+                @click.prevent="selected['carousel-2'] = Math.min(1, selected['carousel-2']! + 1)"
                 ><span class="hidden">다음 슬라이드</span></a
               >
             </div>
@@ -687,29 +776,35 @@ function go(target: string) {
                 role="tablist"
               >
                 <li
-                  class="slick-active"
                   role="presentation"
+                  :class="{ 'slick-active': selected['carousel-2'] === 0 }"
                 >
                   <button
                     id="slick-slide-control20"
                     role="tab"
                     aria-controls="slick-slide20"
                     aria-label="1 of 2"
-                    tabindex="0"
-                    aria-selected="true"
                     type="button"
+                    :aria-selected="selected['carousel-2'] === 0"
+                    :tabindex="selected['carousel-2'] === 0 ? 0 : -1"
+                    @click="selected['carousel-2'] = 0"
                   >
                     <span class="hidden">총 2개 중 1번째 슬라이드</span>
                   </button>
                 </li>
-                <li role="presentation">
+                <li
+                  role="presentation"
+                  :class="{ 'slick-active': selected['carousel-2'] === 1 }"
+                >
                   <button
                     id="slick-slide-control21"
                     role="tab"
                     aria-controls="slick-slide21"
                     aria-label="2 of 2"
-                    tabindex="-1"
                     type="button"
+                    :aria-selected="selected['carousel-2'] === 1"
+                    :tabindex="selected['carousel-2'] === 1 ? 0 : -1"
+                    @click="selected['carousel-2'] = 1"
                   >
                     <span class="hidden">총 2개 중 2번째 슬라이드</span>
                   </button>
@@ -784,19 +879,20 @@ function go(target: string) {
           <div class="mz_common_slick_frame img_all mar_to30">
             <ul class="mz_slick4 mz_slick_common slick-initialized slick-slider slick-dotted">
               <div class="slick-list draggable">
-                <div
-                  class="slick-track"
-                  style="opacity: 1; width: 0px; transform: translate3d(0px, 0px, 0px)"
-                >
+                <div class="slick-track">
                   <li
+                    v-show="selected['carousel-3'] === 0"
                     id="slick-slide30"
-                    class="slick-slide slick-current slick-active"
+                    class="slick-slide"
                     data-slick-index="0"
-                    aria-hidden="false"
-                    style="width: 0px"
-                    tabindex="0"
                     role="tabpanel"
                     aria-describedby="slick-slide-control30"
+                    :class="{
+                      'slick-current': selected['carousel-3'] === 0,
+                      'slick-active': selected['carousel-3'] === 0,
+                    }"
+                    :aria-hidden="selected['carousel-3'] !== 0"
+                    :tabindex="selected['carousel-3'] === 0 ? 0 : -1"
                   >
                     <div>
                       <img
@@ -814,19 +910,21 @@ function go(target: string) {
               <a
                 class="mz_slick_button-prev slick-arrow slick-hidden"
                 role="button"
-                aria-disabled="true"
                 tabindex="-1"
                 href="#"
-                @click.prevent=""
+                :class="{ 'slick-disabled': selected['carousel-3'] === 0 }"
+                :aria-disabled="selected['carousel-3'] === 0"
+                @click.prevent="selected['carousel-3'] = Math.max(0, selected['carousel-3']! - 1)"
                 ><span class="hidden">이전 슬라이드</span></a
               >
               <a
                 class="mz_slick_button-next slick-arrow slick-hidden"
                 role="button"
-                aria-disabled="true"
                 tabindex="-1"
                 href="#"
-                @click.prevent=""
+                :class="{ 'slick-disabled': selected['carousel-3'] === 0 }"
+                :aria-disabled="selected['carousel-3'] === 0"
+                @click.prevent="selected['carousel-3'] = Math.min(0, selected['carousel-3']! + 1)"
                 ><span class="hidden">다음 슬라이드</span></a
               >
             </div>
@@ -886,19 +984,20 @@ function go(target: string) {
           <div class="mz_common_slick_frame img_all mar_to30">
             <ul class="mz_slick5 mz_slick_common slick-initialized slick-slider slick-dotted">
               <div class="slick-list draggable">
-                <div
-                  class="slick-track"
-                  style="opacity: 1; width: 0px; transform: translate3d(0px, 0px, 0px)"
-                >
+                <div class="slick-track">
                   <li
+                    v-show="selected['carousel-4'] === 0"
                     id="slick-slide40"
-                    class="slick-slide slick-current slick-active"
+                    class="slick-slide"
                     data-slick-index="0"
-                    aria-hidden="false"
-                    style="width: 0px"
-                    tabindex="0"
                     role="tabpanel"
                     aria-describedby="slick-slide-control40"
+                    :class="{
+                      'slick-current': selected['carousel-4'] === 0,
+                      'slick-active': selected['carousel-4'] === 0,
+                    }"
+                    :aria-hidden="selected['carousel-4'] !== 0"
+                    :tabindex="selected['carousel-4'] === 0 ? 0 : -1"
                   >
                     <div>
                       <img
@@ -912,14 +1011,18 @@ function go(target: string) {
                     </div>
                   </li>
                   <li
+                    v-show="selected['carousel-4'] === 1"
                     id="slick-slide41"
                     class="slick-slide"
                     data-slick-index="1"
-                    aria-hidden="true"
-                    tabindex="-1"
                     role="tabpanel"
                     aria-describedby="slick-slide-control41"
-                    style="width: 0px"
+                    :class="{
+                      'slick-current': selected['carousel-4'] === 1,
+                      'slick-active': selected['carousel-4'] === 1,
+                    }"
+                    :aria-hidden="selected['carousel-4'] !== 1"
+                    :tabindex="selected['carousel-4'] === 1 ? 0 : -1"
                   >
                     <div>
                       <img
@@ -933,14 +1036,18 @@ function go(target: string) {
                     </div>
                   </li>
                   <li
+                    v-show="selected['carousel-4'] === 2"
                     id="slick-slide42"
                     class="slick-slide"
                     data-slick-index="2"
-                    aria-hidden="true"
-                    tabindex="-1"
                     role="tabpanel"
                     aria-describedby="slick-slide-control42"
-                    style="width: 0px"
+                    :class="{
+                      'slick-current': selected['carousel-4'] === 2,
+                      'slick-active': selected['carousel-4'] === 2,
+                    }"
+                    :aria-hidden="selected['carousel-4'] !== 2"
+                    :tabindex="selected['carousel-4'] === 2 ? 0 : -1"
                   >
                     <div>
                       <img
@@ -954,14 +1061,18 @@ function go(target: string) {
                     </div>
                   </li>
                   <li
+                    v-show="selected['carousel-4'] === 3"
                     id="slick-slide43"
                     class="slick-slide"
                     data-slick-index="3"
-                    aria-hidden="true"
-                    tabindex="-1"
                     role="tabpanel"
                     aria-describedby="slick-slide-control43"
-                    style="width: 0px"
+                    :class="{
+                      'slick-current': selected['carousel-4'] === 3,
+                      'slick-active': selected['carousel-4'] === 3,
+                    }"
+                    :aria-hidden="selected['carousel-4'] !== 3"
+                    :tabindex="selected['carousel-4'] === 3 ? 0 : -1"
                   >
                     <div>
                       <img
@@ -975,14 +1086,18 @@ function go(target: string) {
                     </div>
                   </li>
                   <li
+                    v-show="selected['carousel-4'] === 4"
                     id="slick-slide44"
                     class="slick-slide"
                     data-slick-index="4"
-                    aria-hidden="true"
-                    tabindex="-1"
                     role="tabpanel"
                     aria-describedby="slick-slide-control44"
-                    style="width: 0px"
+                    :class="{
+                      'slick-current': selected['carousel-4'] === 4,
+                      'slick-active': selected['carousel-4'] === 4,
+                    }"
+                    :aria-hidden="selected['carousel-4'] !== 4"
+                    :tabindex="selected['carousel-4'] === 4 ? 0 : -1"
                   >
                     <div>
                       <img
@@ -1000,21 +1115,23 @@ function go(target: string) {
             </ul>
             <div class="mz_slick_button">
               <a
-                class="mz_slick_button-prev slick-arrow slick-disabled"
+                class="mz_slick_button-prev slick-arrow"
                 role="button"
-                aria-disabled="true"
                 style=""
                 href="#"
-                @click.prevent=""
+                :class="{ 'slick-disabled': selected['carousel-4'] === 0 }"
+                :aria-disabled="selected['carousel-4'] === 0"
+                @click.prevent="selected['carousel-4'] = Math.max(0, selected['carousel-4']! - 1)"
                 ><span class="hidden">이전 슬라이드</span></a
               >
               <a
                 class="mz_slick_button-next slick-arrow"
                 role="button"
                 style=""
-                aria-disabled="false"
                 href="#"
-                @click.prevent=""
+                :class="{ 'slick-disabled': selected['carousel-4'] === 4 }"
+                :aria-disabled="selected['carousel-4'] === 4"
+                @click.prevent="selected['carousel-4'] = Math.min(4, selected['carousel-4']! + 1)"
                 ><span class="hidden">다음 슬라이드</span></a
               >
             </div>
@@ -1025,65 +1142,86 @@ function go(target: string) {
                 role="tablist"
               >
                 <li
-                  class="slick-active"
                   role="presentation"
+                  :class="{ 'slick-active': selected['carousel-4'] === 0 }"
                 >
                   <button
                     id="slick-slide-control40"
                     role="tab"
                     aria-controls="slick-slide40"
                     aria-label="1 of 5"
-                    tabindex="0"
-                    aria-selected="true"
                     type="button"
+                    :aria-selected="selected['carousel-4'] === 0"
+                    :tabindex="selected['carousel-4'] === 0 ? 0 : -1"
+                    @click="selected['carousel-4'] = 0"
                   >
                     <span class="hidden">총 5개 중 1번째 슬라이드</span>
                   </button>
                 </li>
-                <li role="presentation">
+                <li
+                  role="presentation"
+                  :class="{ 'slick-active': selected['carousel-4'] === 1 }"
+                >
                   <button
                     id="slick-slide-control41"
                     role="tab"
                     aria-controls="slick-slide41"
                     aria-label="2 of 5"
-                    tabindex="-1"
                     type="button"
+                    :aria-selected="selected['carousel-4'] === 1"
+                    :tabindex="selected['carousel-4'] === 1 ? 0 : -1"
+                    @click="selected['carousel-4'] = 1"
                   >
                     <span class="hidden">총 5개 중 2번째 슬라이드</span>
                   </button>
                 </li>
-                <li role="presentation">
+                <li
+                  role="presentation"
+                  :class="{ 'slick-active': selected['carousel-4'] === 2 }"
+                >
                   <button
                     id="slick-slide-control42"
                     role="tab"
                     aria-controls="slick-slide42"
                     aria-label="3 of 5"
-                    tabindex="-1"
                     type="button"
+                    :aria-selected="selected['carousel-4'] === 2"
+                    :tabindex="selected['carousel-4'] === 2 ? 0 : -1"
+                    @click="selected['carousel-4'] = 2"
                   >
                     <span class="hidden">총 5개 중 3번째 슬라이드</span>
                   </button>
                 </li>
-                <li role="presentation">
+                <li
+                  role="presentation"
+                  :class="{ 'slick-active': selected['carousel-4'] === 3 }"
+                >
                   <button
                     id="slick-slide-control43"
                     role="tab"
                     aria-controls="slick-slide43"
                     aria-label="4 of 5"
-                    tabindex="-1"
                     type="button"
+                    :aria-selected="selected['carousel-4'] === 3"
+                    :tabindex="selected['carousel-4'] === 3 ? 0 : -1"
+                    @click="selected['carousel-4'] = 3"
                   >
                     <span class="hidden">총 5개 중 4번째 슬라이드</span>
                   </button>
                 </li>
-                <li role="presentation">
+                <li
+                  role="presentation"
+                  :class="{ 'slick-active': selected['carousel-4'] === 4 }"
+                >
                   <button
                     id="slick-slide-control44"
                     role="tab"
                     aria-controls="slick-slide44"
                     aria-label="5 of 5"
-                    tabindex="-1"
                     type="button"
+                    :aria-selected="selected['carousel-4'] === 4"
+                    :tabindex="selected['carousel-4'] === 4 ? 0 : -1"
+                    @click="selected['carousel-4'] = 4"
                   >
                     <span class="hidden">총 5개 중 5번째 슬라이드</span>
                   </button>
