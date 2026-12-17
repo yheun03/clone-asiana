@@ -1,0 +1,163 @@
+@use '../abstracts/variables' as *;
+.login-page {
+  padding-bottom: 100px;
+  h1 {
+    margin: 60px 0 50px;
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 40px;
+    text-align: center;
+  }
+  &__form {
+    width: 500px;
+    margin: 0 auto;
+  }
+  &__tabs {
+    display: flex;
+    margin-bottom: 30px;
+    button {
+      width: 50%;
+      height: 63px;
+      font-size: 18px;
+      color: white;
+      border: 1px solid #6d6e70;
+      border-bottom: 0;
+      background: #6d6e70;
+      font-weight: 700;
+    }
+    .is-active {
+      background: white;
+      color: #000;
+      border-color: #666;
+      font-weight: 700;
+      &::before {
+        content: '';
+        display: inline-block;
+        width: 18px;
+        height: 14px;
+        margin-right: 8px;
+        background: var(--login-tab-icon) center / contain no-repeat;
+      }
+    }
+  }
+  &__methods {
+    display: flex;
+    gap: 30px;
+    margin: 0 0 30px;
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+    }
+  }
+  input[type='radio'],
+  input[type='checkbox'] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: #222;
+  }
+  &__inputs {
+    display: grid;
+    gap: 10px;
+    input {
+      width: 100%;
+      height: 46px;
+      padding: 0 15px;
+      border: 1px solid #f3f3f3;
+      border-bottom-color: #ddd;
+      background: #f3f3f3;
+      font-size: 16px;
+    }
+  }
+  &__remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    font-size: 15px;
+    color: #737373;
+  }
+  &__submit {
+    display: block;
+    width: 100%;
+    min-height: 56px;
+    margin-top: 25px;
+    background: #d60815;
+    color: white;
+    font-size: 21px;
+    border-radius: 3px;
+  }
+  &__account {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 17px 0;
+    padding-top: 20px;
+    border-top: 1px solid $border;
+    > div {
+      display: flex;
+    }
+    > div button {
+      padding: 0 8px;
+      border-right: 1px solid $border;
+      font-size: 16px;
+    }
+    > div button:first-child {
+      padding-left: 0;
+    }
+    > div button:last-child {
+      border: 0;
+    }
+  }
+  &__join {
+    border: 1px solid #6d6e70;
+    background: #6d6e70;
+    color: white;
+    min-height: 46px;
+    padding: 10px 20px;
+    border-radius: 3px;
+  }
+  &__social {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    button {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      height: 72px;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      color: #222;
+      background: white;
+      text-align: left;
+      font-size: 15px;
+      line-height: 19px;
+    }
+    img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+  }
+  &__guest {
+    > p {
+      margin-bottom: 25px;
+      color: #555;
+    }
+    > label {
+      display: grid;
+      gap: 8px;
+      margin: 15px 0;
+    }
+    input {
+      width: 100%;
+      height: 48px;
+      padding: 12px 15px;
+      border: 1px solid #ccc;
+    }
+  }
+}

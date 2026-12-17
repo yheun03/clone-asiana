@@ -1,0 +1,681 @@
+// 보존된 club_asis.css의 로컬 자산 경로를 사용하는 파생 스타일
+
+.scroll_cont2 dl {
+  padding: 0 !important;
+}
+.scroll_cont2 dl dt {
+  height: 34px;
+  line-height: 34px;
+  padding-left: 10px;
+  padding-top: 10px !important;
+  border-top: 1px solid #808080;
+  border-bottom: 1px solid #cecfd1;
+  font-size: 11px !important;
+}
+.scroll_cont2 dl dd {
+  padding: 16px 0 7px 10px;
+  clear: both;
+}
+.scroll_cont2 .gap {
+  width: 100%;
+  position: relative;
+  margin-bottom: 20px;
+}
+.scroll_cont2 .gap:after {
+  content: '';
+  display: block;
+  clear: both;
+}
+.scroll_cont2 .card,
+.scroll_cont2 .text-card {
+  float: left; /*border-top:1px solid #CECFD1;margin:-26px 0 0 0;padding-top:16px;padding-bottom:20px;*/
+}
+.scroll_cont2 .card {
+  width: 200px;
+}
+.scroll_cont2 .card strong {
+  display: inline-block;
+  margin-bottom: 5px;
+  color: #000;
+  font-size: 18px;
+}
+.scroll_cont2 .text-card {
+  color: #333;
+  width: 456px;
+  padding-left: 19px;
+}
+.scroll_cont2 .text-card p {
+  margin-top: 10px;
+}
+
+.scroll_cont2 .title {
+  display: block;
+  margin-bottom: 8px;
+  color: #000;
+  font-size: 18px;
+  font-weight: normal;
+}
+.scroll_cont2 .edit .div-type-1 {
+  line-height: 20px;
+}
+.scroll_cont2 .edit .div-type-1:after {
+  content: '';
+  display: block;
+  clear: both;
+}
+.scroll_cont2 .edit .div-type-1 .left,
+.scroll_cont2 .edit .div-type-1 .right {
+  float: left;
+  color: #333;
+  line-height: 20px;
+}
+.scroll_cont2 .edit .div-type-1 .a-type-1 {
+  font-weight: bold;
+  text-decoration: underline;
+}
+.scroll_cont2 .edit .ol-type-1 {
+  margin-top: 10px;
+}
+.scroll_cont2 .edit .ol-type-1 li {
+  line-height: 1.5;
+  margin-bottom: 10px;
+  text-indent: -15px;
+  margin: 0 0 0 15px;
+  float: none !important;
+}
+.scroll_cont2 .edit .ol-type-1 li > a {
+  text-indent: 0;
+}
+
+.scroll_cont2 p > strong,
+.scroll_cont2 p > span {
+  font-size: 15px !important;
+  color: #222 !important;
+}
+
+.div-type-1 a,
+.div-type-1 a span {
+  color: #75563b !important;
+}
+.title + .div-type-1 {
+  margin-bottom: 20px;
+}
+.title + .div-type-1 p {
+  margin-left: 0 !important;
+  font-size: 15px !important;
+}
+
+.common-table-1 {
+  position: relative;
+  width: 100%;
+  margin-top: 10px;
+}
+.common-table-1.tbl_fixed {
+  table-layout: fixed;
+}
+.common-table-1 thead tr th {
+  padding: 10px 0;
+  border-left: 1px solid #ddd;
+  border-top: 1px solid #999ba1;
+  color: #555;
+  font-size: 15px;
+  font-weight: normal;
+  background: #9da0a6;
+  color: #fff;
+}
+.common-table-1 thead tr:first-child th:first-child {
+  border-left: none;
+}
+.common-table-1 thead tr + tr th {
+  border-top: 1px solid #ddd;
+}
+.common-table-1 tbody tr td,
+.common-table-1 tbody tr th {
+  position: relative;
+  padding: 15px 20px;
+  border-left: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  color: #000;
+  font-size: 16px;
+  font-weight: normal;
+  text-align: center;
+}
+.common-table-1 tbody tr td.via_type,
+.common-table-1 tbody tr th.via_type {
+  border-bottom-style: dashed;
+}
+.common-table-1 thead tr td.bor_left,
+.common-table-1 thead tr th.bor_left,
+.common-table-1 tbody tr td.bor_left,
+.common-table-1 tbody tr th.bor_left {
+  border-left: 1px solid #ddd !important;
+}
+.common-table-1 tbody tr td:first-child,
+.common-table-1 tbody tr th:first-child {
+  border-left: none;
+}
+.common-table-1 tbody tr th.bg_gray,
+.common-table-1 tbody tr td.bg_gray {
+  background: #f7f7f7;
+}
+.common-table-1 tbody tr th.pad_0 {
+  padding: 0 !important;
+}
+.common-table-1 tfoot tr td,
+.common-table-1 tfoot tr th {
+  padding: 20px 20px;
+  background: #f0f0f0;
+  border-bottom: 1px solid #ddd;
+  border-left: 1px solid #ddd;
+  line-height: 1;
+}
+.common-table-1 tfoot tr th:first-child {
+  border-left: none;
+}
+.common-table-1 tfoot.sum tr td {
+  text-align: right;
+  font-weight: bold;
+  color: #d60815;
+  font-size: 18px;
+  font-family: 'latofont';
+}
+.common-table-1 tfoot.sum tr th {
+  font-size: 20px;
+  font-weight: normal;
+  text-align: left;
+}
+
+.common-table-2 {
+  position: relative;
+  width: 100%;
+  margin-top: 10px;
+}
+.common-table-2.tbl_fixed {
+  table-layout: fixed;
+}
+.common-table-2 thead tr th {
+  padding: 10px 0;
+  border-left: 1px solid #ddd;
+  border-top: 1px solid #999ba1;
+  color: #555;
+  font-size: 15px;
+  font-weight: normal;
+  background: #9da0a6;
+  color: #fff;
+}
+.common-table-2 thead tr:first-child th:first-child {
+  border-left: none;
+}
+.common-table-2 thead tr + tr th {
+  border-top: 1px solid #ddd;
+}
+.common-table-2 tbody tr td,
+.common-table-2 tbody tr th {
+  position: relative;
+  padding: 15px 20px;
+  border-left: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  color: #000;
+  font-size: 16px;
+  font-weight: normal;
+  text-align: center;
+}
+.common-table-2 tbody tr td.via_type,
+.common-table-2 tbody tr th.via_type {
+  border-bottom-style: dashed;
+}
+.common-table-2 thead tr td.bor_left,
+.common-table-2 thead tr th.bor_left,
+.common-table-2 tbody tr td.bor_left,
+.common-table-2 tbody tr th.bor_left {
+  border-left: 1px solid #ddd !important;
+}
+.common-table-2 tbody tr td:first-child,
+.common-table-2 tbody tr th:first-child {
+  border-left: none;
+}
+.common-table-2 tbody tr th.bg_gray,
+.common-table-2 tbody tr td.bg_gray {
+  background: #f7f7f7;
+}
+.common-table-2 tbody tr th.pad_0 {
+  padding: 0 !important;
+}
+.common-table-2 tfoot tr td,
+.common-table-2 tfoot tr th {
+  padding: 20px 20px;
+  background: #f0f0f0;
+  border-bottom: 1px solid #ddd;
+  border-left: 1px solid #ddd;
+  line-height: 1;
+}
+.common-table-2 tfoot tr th:first-child {
+  border-left: none;
+}
+.common-table-2 tfoot.sum tr td {
+  text-align: right;
+  font-weight: bold;
+  color: #d60815;
+  font-size: 18px;
+  font-family: 'latofont';
+}
+.common-table-2 tfoot.sum tr th {
+  font-size: 20px;
+  font-weight: normal;
+  text-align: left;
+}
+
+.common-table-3 {
+  position: relative;
+  width: 100%;
+  margin-top: 10px;
+}
+.common-table-3.tbl_fixed {
+  table-layout: fixed;
+}
+.common-table-3 thead tr th {
+  padding: 10px 0;
+  border-left: 1px solid #ddd;
+  border-top: 1px solid #999ba1;
+  color: #555;
+  font-size: 15px;
+  font-weight: normal;
+  background: #9da0a6;
+  color: #fff;
+}
+.common-table-3 thead tr:first-child th:first-child {
+  border-left: none;
+}
+.common-table-3 thead tr + tr th {
+  border-top: 1px solid #ddd;
+}
+.common-table-3 tbody tr td,
+.common-table-3 tbody tr th {
+  position: relative;
+  padding: 15px 20px;
+  border-right: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  color: #000;
+  font-size: 16px;
+  font-weight: normal;
+  text-align: center;
+}
+.common-table-3 tbody tr td.via_type,
+.common-table-3 tbody tr th.via_type {
+  border-bottom-style: dashed;
+}
+.common-table-3 thead tr td.bor_left,
+.common-table-3 thead tr th.bor_left,
+.common-table-3 tbody tr td.bor_left,
+.common-table-3 tbody tr th.bor_left {
+  border-left: 1px solid #ddd !important;
+}
+.common-table-3 tbody tr td:last-child,
+.common-table-3 tbody tr th:last-child {
+  border-right: none;
+}
+.common-table-3 tbody tr th.bg_gray,
+.common-table-3 tbody tr td.bg_gray {
+  background: #f7f7f7;
+}
+.common-table-3 tbody tr th.pad_0 {
+  padding: 0 !important;
+}
+.common-table-3 tfoot tr td,
+.common-table-3 tfoot tr th {
+  padding: 20px 20px;
+  background: #f0f0f0;
+  border-bottom: 1px solid #ddd;
+  border-left: 1px solid #ddd;
+  line-height: 1;
+}
+.common-table-3 tfoot tr th:first-child {
+  border-left: none;
+}
+.common-table-3 tfoot.sum tr td {
+  text-align: right;
+  font-weight: bold;
+  color: #d60815;
+  font-size: 18px;
+  font-family: 'latofont';
+}
+.common-table-3 tfoot.sum tr th {
+  font-size: 20px;
+  font-weight: normal;
+  text-align: left;
+}
+
+.common-table-4 {
+  position: relative;
+  width: 100%;
+  margin-top: 10px;
+  border-bottom: 1px solid #ddd;
+}
+.common-table-4.tbl_fixed {
+  table-layout: fixed;
+}
+.common-table-4 tbody th,
+.common-table-4 tbody td {
+  position: relative;
+  padding: 15px;
+  font-size: 15px;
+  border-top: 1px solid #ddd;
+  border-right: 1px solid #ddd;
+  font-weight: normal;
+  text-align: center;
+  color: #000;
+}
+.common-table-4 tbody th:last-child,
+.common-table-4 tbody td:last-child {
+  border-right: none;
+}
+.common-table-4 tbody th {
+  background: #f7f7f7;
+}
+.common-table-4 tbody td {
+  text-align: left;
+}
+
+.btnType05 a,
+.btnType13_1 a,
+.plan-btnType-1 a,
+.plan-btnType-3 a,
+.btn-type-wrap .move-btn a,
+.div-type-1 a,
+.list_type_minus a,
+dd.desc_cnt.txt_desc02 a {
+  font-size: 15px;
+  color: #75563b;
+  text-decoration: underline;
+  text-indent: 0;
+}
+
+.btnType05 a:after,
+.btnType13_1 a:after,
+.plan-btnType-1 a:after,
+.plan-btnType-3 a:after,
+.btn-type-wrap .move-btn a:after,
+.div-type-1 a:after,
+.list_type_minus a:after,
+dd.desc_cnt.txt_desc02 a:after {
+  display: inline-block;
+  width: 11px;
+  height: 14px;
+  margin: 0 0 0 5px;
+  background: url('/assets/original/887ba3fe5ca77cd6620f.png') no-repeat 0 0;
+  vertical-align: middle;
+  content: '';
+}
+
+.btnType05 a:hover,
+.btnType13_1 a:hover,
+.plan-btnType-1 a:hover,
+.plan-btnType-3 a:hover,
+.btn-type-wrap .move-btn a:hover,
+.div-type-1 a:hover,
+.list_type_minus a:hover,
+dd.desc_cnt.txt_desc02 a:hover {
+  border: 0;
+  color: #4a2e92;
+  text-decoration: underline;
+}
+
+/*tobe tag ver*/
+.aff_info_list dl dt {
+  height: auto;
+  padding: 0 !important;
+  border: none;
+  font-size: 18px !important;
+  line-height: 24px;
+}
+.aff_info_list dl dt strong {
+  font-weight: normal;
+}
+.aff_info_list dl dd {
+  padding: 0;
+}
+.aff_info_list.colum dl dd {
+  clear: inherit;
+  padding: 0;
+}
+
+.aff_info_list .tbl_type02 {
+  margin-left: -1px;
+  border-bottom: 1px solid #ddd;
+}
+.aff_info_list .tbl_type02 tbody th,
+.aff_info_list .tbl_type02 tbody td {
+  position: relative;
+  padding: 15px;
+  font-size: 15px;
+  border-top: 1px solid #ddd;
+  border-left: 1px solid #ddd;
+  font-weight: normal;
+  text-align: center;
+  color: #000;
+}
+.aff_info_list .tbl_type02 tbody th {
+  background: #f7f7f7;
+}
+.aff_info_list .tbl_type02 tbody td {
+  text-align: left;
+}
+
+.aff_info_list .notice_list {
+}
+.aff_info_list .notice_list li {
+  line-height: 1.5;
+}
+.aff_info_list .notice_list > li {
+  padding-left: 13px;
+  text-indent: -10px;
+  color: #555;
+}
+.aff_info_list .notice_list > li > ul {
+  margin-top: 10px;
+  padding-left: 13px;
+}
+.aff_info_list .notice_list > li > ul > li {
+  line-height: 1;
+}
+
+/*jp ver*/
+
+dl dt.desc_title {
+  height: auto;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  padding: 0 !important;
+  border: none;
+  font-size: 18px !important;
+  line-height: 24px;
+  color: #000;
+}
+dl dt.desc_title:first-child {
+  margin-top: 0;
+}
+dd.desc_cnt.txt_desc02 {
+  margin-bottom: 20px;
+  padding: 0;
+  color: #222;
+}
+
+dd.desc_cnt.txt_desc02 dl {
+}
+dd.desc_cnt.txt_desc02 dt {
+  height: auto;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  padding: 0 !important;
+  border: none;
+  font-size: 18px !important;
+  line-height: 24px;
+  color: #000;
+  font-weight: normal;
+}
+dd.desc_cnt.txt_desc02 dd {
+  margin-bottom: 20px;
+  padding: 0;
+  color: #222;
+}
+
+.btn-type-wrap {
+  margin-top: 20px;
+}
+.btn-type-wrap .move-btn {
+}
+.list_type_minus {
+}
+.list_type_minus li {
+  position: relative;
+  padding-left: 13px;
+}
+.list_type_minus li:before {
+  content: '-';
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.desc_sub_p {
+}
+.desc_sub_p li {
+  position: relative;
+  padding-left: 13px;
+}
+.desc_sub_p li:before {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  background: #555;
+}
+
+/* partner_earn renewal - 20190722 */
+.partner_area .img_area.img_area_affiliate {
+  background: none;
+}
+.partner_area .img_area.img_area_affiliate ul {
+  width: 940px;
+}
+.partner_area .img_area.img_area_affiliate ul li {
+  margin: 0 0 0 7px;
+  width: 180px;
+}
+.alliance_affiliate_wrap {
+  margin-bottom: 7px;
+  padding-bottom: 10px;
+  width: 180px;
+  height: 150px;
+  background: #fff;
+}
+.alliance_affiliate_wrap a {
+  display: block;
+  height: 100%;
+}
+.alliance_affiliate_wrap dl dt {
+  position: relative;
+}
+.alliance_affiliate_wrap dl dt:after {
+  display: inline-block;
+  position: absolute;
+  bottom: 0;
+  left: 9px;
+  right: 0;
+  width: 160px;
+  content: '';
+  border-bottom: 1px solid #eaeaea;
+}
+.alliance_affiliate_wrap dl dt .alliance_logo {
+  line-height: 0;
+  vertical-align: middle;
+  padding: 5px 0;
+  margin: 0 !important;
+}
+.partner_area .img_area.img_area_affiliate ul li .alliance_logo img {
+  position: static;
+}
+.alliance_affiliate_wrap .alliance_affiliate_tit {
+  padding: 15px 0;
+  color: #555;
+  font-size: 13px;
+}
+.alliance_affiliate_wrap .alliance_affiliate_tit.row2 {
+  padding: 7px 0;
+}
+.alliance_affiliate_wrap .alliance_affiliate_txt {
+  color: #555;
+  font-size: 13px;
+}
+.alliance_affiliate_wrap .alliance_affiliate_txt span {
+  color: #d90000;
+}
+/* //partner_earn renewal - 20190722 */
+
+/* 할인제휴사 리뉴얼 메가존 - 20211026 */
+.discount_partner_banner {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  background: url('/assets/original/20d527f7c3f82c06c30f.png');
+  background-size: cover;
+  display: flex;
+  align-items: center;
+}
+.discount_partner_banner > div {
+  padding-left: 50px;
+  width: 740px;
+}
+.discount_partner_banner > div p {
+  font-size: 20px;
+  letter-spacing: -1px;
+}
+.discount_partner_banner > div a {
+  margin-top: 20px;
+}
+.club_discount_partner_box {
+  margin-top: 50px;
+}
+.club_list_btnbox ul {
+  display: flex;
+  width: 100%;
+  height: 80px;
+}
+.club_list_btnbox ul li {
+  width: 16.6666%;
+  height: 100%;
+  border: 1px solid #bfbfbf;
+  border-bottom: 2px solid black;
+  box-sizing: border-box;
+  color: #222222;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+}
+.club_list_btnbox ul li:nth-child(2n) {
+  border-left: none;
+  border-right: none;
+}
+.club_list_btnbox ul li:last-child {
+  border-right: 1px solid #bfbfbf;
+}
+.club_list_btnbox ul li.on {
+  border-color: black;
+  background: black;
+}
+.club_list_btnbox ul li.on a {
+  color: white;
+}
+.club_list_btnbox ul li a {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.club_discount_partner_box .partner_list_wrap {
+  margin-top: 40px;
+}
+/*// 할인제휴사 리뉴얼 메가존 - 20211026 */

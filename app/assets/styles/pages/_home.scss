@@ -697,3 +697,58 @@
     }
   }
 }
+.booking {
+  &__options {
+    position: relative;
+  }
+  &__favorite-panel {
+    position: absolute;
+    z-index: 8;
+    top: 39px;
+    left: 200px;
+    width: 590px;
+    border: 1px solid #ccc;
+    box-shadow: 3px 3px 5px #0002;
+    border-radius: 16px;
+    padding: 20px 30px 15px;
+    background: white;
+    text-align: left;
+  }
+  &__favorite-panel h2 {
+    font-size: 20px;
+    line-height: 20px;
+    margin-bottom: 15px;
+  }
+  &__favorite-panel p {
+    font-size: 15px;
+    margin-bottom: 10px;
+    line-height: 20px;
+  }
+  &__favorite-panel > div {
+    display: flex;
+    gap: 10px;
+  }
+  &__favorite-info,
+  &__favorite-login {
+    min-height: 34px;
+    border: 1px solid #ccc;
+    padding: 5px 12px;
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 3px;
+  }
+  &__favorite-login {
+    background: #d60815;
+    border-color: #d60815;
+    color: white;
+  }
+  &__favorite-close {
+    position: absolute;
+    top: 7px;
+    right: 22px;
+    font-size: 34px;
+    color: #999;
+    padding: 0;
+    line-height: 34px;
+  }
+}

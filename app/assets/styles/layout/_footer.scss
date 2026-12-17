@@ -1,0 +1,782 @@
+// 원본 푸터의 공통 선택자를 한 범위에서 재사용합니다.
+.site-footer {
+  border: 0;
+  padding: 0;
+  color: #222;
+  font-size: 15px;
+  line-height: normal;
+  ul,
+  li,
+  dl,
+  dt,
+  dd {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  a {
+    display: inline-block;
+    text-decoration: none;
+  }
+  address {
+    font-style: normal;
+  }
+  .hidden {
+    position: absolute;
+    overflow: hidden;
+    width: 0;
+    height: 0;
+    font-size: 0;
+  }
+  .btn_popup {
+    border: 1px solid #ddd;
+    border-radius: 3px;
+  }
+  .layer_tooltip {
+    position: absolute;
+    z-index: 5;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #ccc;
+  }
+  address .special_logo .star_men .star_members,
+  address .btn_popup:after,
+  .foot_menuwrap dl dd ul li.privacy_policy a.ico,
+  .sns_wrap .sns_list li a,
+  address .special_logo .i_mecena,
+  address .qrcode > ul li > div:first-child:before {
+    background: url('/assets/original/265deda3fd63ad09.png');
+    background-repeat: no-repeat;
+  }
+  background: #252523;
+  .inner {
+    width: 1180px;
+    margin: 0 auto;
+  }
+  .group_wrap {
+    position: relative;
+    height: 54px;
+    display: none;
+  }
+  .group_wrap:after {
+    content: '';
+    clear: both;
+    display: block;
+  }
+  .group_wrap .group_site {
+    position: relative;
+    float: left;
+    display: inline-block;
+    width: 258px;
+    height: 100%;
+    background: #6d6e70;
+    z-index: 98;
+  }
+  .group_wrap .group_site .famliy_site {
+    display: block;
+  }
+  .group_wrap .group_site .famliy_site > span {
+    position: relative;
+    display: block;
+    padding: 0 40px 0 20px;
+    color: #fff;
+    line-height: 55px;
+    box-sizing: border-box;
+    font-size: 15px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .group_wrap .group_site .famliy_site > span:after {
+    content: '';
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    width: 20px;
+    height: 14px;
+    background: url('/assets/original/129c640bd2c71f56a4d6.png') -500px 0 no-repeat;
+  }
+  .group_wrap .group_site .site_list {
+    display: none;
+    position: absolute;
+    bottom: 54px;
+    width: 100%;
+  }
+  .group_wrap .group_site .site_list > li {
+    width: 100%;
+    border-top: 1px solid #7a7b7e;
+  }
+  .group_wrap .group_site .site_list > li:first-child {
+    border-top: none;
+  }
+  .group_wrap .group_site .site_list > li > a {
+    display: block;
+    padding: 0 10px 0 20px;
+    height: 44px;
+    line-height: 44px;
+    background: #6e6d72;
+    color: #fff;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .group_wrap .group_site .site_list > li > a:hover,
+  .group_wrap .group_site .site_list > li > a:focus {
+    background: #d60815;
+  }
+  .group_wrap .group_icon {
+    position: relative;
+    float: left;
+  }
+  .group_wrap .group_icon > ul {
+    position: relative;
+    margin-top: 5px;
+    padding-left: 40px;
+  }
+  .group_wrap .group_icon > ul:after {
+    content: '';
+    clear: both;
+    display: block;
+  }
+  .group_wrap .group_icon > ul > li {
+    position: relative;
+    float: left;
+    margin-left: 15px;
+  }
+  .group_wrap .group_icon > ul > li > a {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    box-sizing: border-box;
+    background: url('/assets/original/129c640bd2c71f56a4d6.png') 0 0 no-repeat;
+  }
+  .group_wrap .group_icon > ul > li > a.ico_01 {
+    background-position: 0 0;
+  }
+  .group_wrap .group_icon > ul > li > a.ico_02 {
+    background-position: -40px 0;
+  }
+  .group_wrap .group_icon > ul > li > a.ico_03 {
+    background-position: -80px 0;
+  }
+  .group_wrap .group_icon > ul > li > a.ico_04 {
+    background-position: -120px 0;
+  }
+  .group_wrap .group_icon > ul > li > a.ico_05 {
+    background-position: -160px 0;
+  }
+  .group_wrap .group_icon > ul > li > a.ico_06 {
+    background-position: -200px 0;
+  }
+  .group_wrap .group_icon > ul > li > a.ico_07 {
+    background-position: -240px 0;
+  }
+  .group_wrap .group_icon > ul > li > a.ico_08 {
+    background-position: -280px 0;
+  }
+  .group_wrap .group_icon > ul > li > a.ico_09 {
+    background-position: -320px 0;
+  }
+  .group_wrap .group_icon > ul > li > a.ico_10 {
+    background-position: -360px 0;
+  }
+  .group_wrap .group_icon > ul > li > a.ico_11 {
+    background-position: -400px 0;
+  }
+  .group_wrap .group_icon > ul > li > a.ico_12 {
+    background-position: -440px 0;
+  }
+  .group_wrap .group_icon > ul > li > a.active {
+    background-position-y: -40px;
+  }
+  .group_wrap .group_icon > ul > li .tip {
+    position: absolute;
+    opacity: 0;
+    bottom: 44px;
+    left: -10px;
+    right: 0;
+    margin: auto;
+    white-space: nowrap;
+  }
+  .group_wrap .group_icon > ul > li > a.active .tip,
+  .group_wrap .group_icon > ul > li > a:focus .tip {
+    opacity: 1;
+  }
+  .group_wrap .group_icon > ul > li .tip:after {
+    position: absolute;
+    left: 0px;
+    bottom: -5px;
+    margin: 0 50%;
+    content: '';
+    border-left: 5px solid transparent;
+    border-top: 5px solid #d60815;
+    border-right: 5px solid transparent;
+  }
+  .group_wrap .group_icon > ul > li .tip span {
+    position: relative;
+    display: inline-block;
+    height: 26px;
+    padding: 0 8px;
+    background: #d60815;
+    color: #fff;
+    font-size: 12px;
+    line-height: 26px;
+  }
+  .foot_menuwrap {
+    display: table;
+    width: 100%;
+    position: relative;
+    padding: 50px 0;
+  }
+  .foot_menuwrap dl {
+    display: table-cell;
+    height: 100%;
+    width: 33.33%;
+    padding-left: 20px;
+    box-sizing: border-box;
+  }
+  .foot_menuwrap dl:first-child {
+    padding-left: 0;
+    border-left: none;
+  }
+  .foot_menuwrap dl dt {
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+  }
+  .foot_menuwrap dl dt a {
+    color: white;
+  }
+  .foot_menuwrap dl dd {
+    position: relative;
+  }
+  .foot_menuwrap dl dd:after {
+    content: '';
+    clear: both;
+    display: block;
+  }
+  .foot_menuwrap dl dd ul {
+    display: inline-block;
+    width: 50%;
+    float: left;
+    box-sizing: border-box;
+  }
+  .foot_menuwrap dl dd ul:last-child {
+    padding-left: 20px;
+  }
+  .foot_menuwrap dl dd ul li a {
+    font-size: 14px;
+    color: #909090;
+    padding-right: 5px;
+  }
+  .foot_menuwrap dl dd ul li a:hover,
+  .foot_menuwrap dl dd ul li a:focus {
+    text-decoration: underline;
+    color: #d60815;
+  }
+  .foot_menuwrap dl dd ul li.privacy_policy a {
+    font-weight: bold;
+    color: white;
+    padding-right: 0px;
+  }
+  .foot_menuwrap dl dd ul li.privacy_policy a.ico {
+    content: '';
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    vertical-align: middle;
+    background-position: -343px -50px;
+    position: relative;
+    top: -1px;
+  }
+  .foot_menuwrap dl dd ul li.privacy_policy .tooltip_wrap .layer_tooltip {
+    top: 27px;
+    left: -40px;
+  }
+  .foot_menuwrap dl dd ul li.privacy_policy .tooltip_wrap .layer_tooltip:before {
+    top: -12px;
+    left: 23px;
+    transform: rotate(90deg);
+  }
+  .foot_menuwrap dl dd ul li.privacy_policy .tooltip_wrap .layer_tooltip .title {
+    font-size: 16px;
+    font-weight: bold;
+  }
+  .foot_menuwrap dl dd ul li.privacy_policy .tooltip_wrap .layer_tooltip .inner {
+    font-size: 13px;
+  }
+  .foot_menuwrap dl dd ul li.privacy_policy .tooltip_wrap .layer_tooltip .inner .link_popup {
+    font-size: 13px;
+    font-weight: normal;
+    color: #75563b;
+    text-decoration: underline;
+  }
+  .foot_menuwrap dl dd ul li.privacy_policy .tooltip_wrap .layer_tooltip .tooltip_close {
+    padding: 0;
+  }
+  .sns_wrap {
+    position: absolute;
+    top: 0;
+    right: 0;
+    text-align: right;
+    z-index: 1;
+  }
+  .sns_wrap:after {
+    content: '';
+    clear: both;
+    display: block;
+  }
+  .sns_wrap .star_members {
+    display: inline-block;
+    width: 260px;
+    height: 30px;
+    background: url('/assets/original/129c640bd2c71f56a4d6.png') 0 -80px no-repeat;
+  }
+  .sns_wrap > .fr {
+    display: inline-block;
+    float: inherit;
+  }
+  .sns_wrap .sns_list {
+    position: relative;
+    display: flex;
+  }
+  .sns_wrap .sns_list:after {
+    content: '';
+    clear: both;
+    display: block;
+  }
+  .sns_wrap .sns_list li {
+    margin-left: 10px;
+  }
+  .sns_wrap .sns_list li a {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+  }
+  .sns_wrap .sns_list li a.facebook {
+    background-position: -31px -230px;
+  }
+  .sns_wrap .sns_list li a.twitter {
+    background-position: -62px -230px;
+  }
+  .sns_wrap .sns_list li a.google {
+    background-position: -93px -230px;
+  }
+  .sns_wrap .sns_list li a.instagram {
+    background-position: -124px -230px;
+  }
+  .sns_wrap .sns_list li a.weibo {
+    background-position: -186px -230px;
+  }
+  .sns_wrap .sns_list li a.wechat {
+    background-position: -217px -230px;
+  }
+  .sns_wrap .sns_list li a.kakaostory {
+    background-position: -155px -230px;
+  }
+  .sns_wrap .sns_list li a.pinterest {
+    background-position: -248px -230px;
+  }
+  .sns_wrap .sns_list li a.youtube {
+    background-position: 0px -230px;
+  }
+  .sns_wrap .sns_list li a.xiaohongshu {
+    background-position: -462px -230px;
+  }
+  .sns_wrap .sns_list li a:hover,
+  .sns_wrap .sns_list li a:focus {
+    background-position-y: -261px;
+  }
+  address {
+    position: relative;
+    padding: 0px 0 100px;
+    box-sizing: border-box;
+  }
+  address .info_wrap {
+    position: relative;
+  }
+  address .info_wrap > li > ul {
+    position: relative;
+    display: inline-block;
+  }
+  address .info_wrap > li > ul:after {
+    content: '';
+    clear: both;
+    display: block;
+  }
+  address .info_wrap > li > ul > li {
+    float: left;
+    font-size: 13px;
+    color: #909090;
+  }
+  address .info_wrap > li > ul > li:before {
+    content: '';
+    display: inline-block;
+    margin: 0 10px;
+    width: 1px;
+    height: 12px;
+    background: #acacac;
+  }
+  address .info_wrap > li > ul > li:first-child:before {
+    display: none;
+  }
+  address .info_wrap > li > ul > li a {
+    font-size: 13px;
+    color: #ed1c24;
+  }
+  address .info_wrap > li > ul > li .corp {
+    margin-right: 10px;
+    color: white;
+    font-size: 14px;
+  }
+  address .copy_area {
+    margin-top: 5px;
+  }
+  address .copy_area .copy {
+    display: inline-block;
+    margin-right: 10px;
+    font-size: 14px;
+    color: #909090;
+  }
+  address .btn_popup {
+    padding: 0px 11px 0px 7px;
+    font-size: 12px;
+    background: transparent;
+    color: #6d6d6d;
+    line-height: 20px;
+    min-height: 23px;
+    border-color: #909090;
+    margin-right: 4px;
+    height: 23px;
+    box-sizing: border-box;
+    padding-bottom: 4px;
+  }
+  address .btn_popup:hover {
+    border: 1px solid white;
+    color: white;
+  }
+  address .btn_popup:after {
+    background-position: -343px -38px;
+    margin: 0 0 0 10px;
+    height: 11px;
+    vertical-align: baseline;
+  }
+  address .special_logo {
+    margin-top: 28px;
+    position: relative;
+  }
+  address .special_logo.VN {
+    padding-bottom: 50px;
+  }
+  address .special_logo:after {
+    content: '';
+    clear: both;
+    display: block;
+  }
+  address .special_logo > ul {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  address .special_logo > ul:after {
+    content: '';
+    clear: both;
+    display: block;
+  }
+  address .special_logo > ul > li {
+    margin-left: 30px;
+  }
+  address .special_logo > ul > li > a {
+    display: block;
+    height: 100%;
+    width: 100%;
+  }
+  address .special_logo > ul > li:first-child {
+    margin-left: 0;
+  }
+  address .special_logo .visiting_korea {
+    width: 115px;
+    height: 59px;
+    background-position: 0 -140px;
+  }
+  address .special_logo .i_mecena {
+    width: 163px;
+    height: 55px;
+    background-position: 0 -294px;
+    margin-left: 10px;
+  }
+  address .special_logo .saekDong img {
+    width: 90px;
+  }
+  address .special_logo .years_30 {
+    width: 60px;
+    height: 60px;
+    background-position: 0 -290px;
+  }
+  address .special_logo .star_men .star_members {
+    display: inline-block;
+    width: 234px;
+    height: 23px;
+    background-position: 0 -145px;
+  }
+  address.eng .special_logo .i_mecena,
+  address.jpn .special_logo .i_mecena,
+  address.esp .special_logo .i_mecena,
+  address.deu .special_logo .i_mecena,
+  address.viet .special_logo .i_mecena,
+  address.рус .special_logo .i_mecena,
+  address.fra .special_logo .i_mecena,
+  address.esp .special_logo .i_mecena,
+  address.chn .special_logo .i_mecena {
+    width: 98px;
+    height: 25px;
+    background-position: -33px -294px;
+    margin-left: 30px;
+  }
+  address.eng .visiting_korea {
+    width: 166px;
+    height: 52px;
+    background-position: -130px -140px;
+  }
+  address.jpn .visiting_korea {
+    width: 109px;
+    height: 52px;
+    background-position: -560px -140px;
+  }
+  address.chn .visiting_korea {
+    width: 106px;
+    height: 52px;
+    background-position: -430px -140px;
+  }
+  address.chn.gan .visiting_korea {
+    width: 106px;
+    height: 52px;
+    background-position: -300px -140px;
+  }
+  address .qrcode > ul > li > a:before {
+    content: '';
+    display: inline-block;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 5px;
+    background: url('/assets/original/129c640bd2c71f56a4d6.png') -180px -290px no-repeat;
+  }
+  address .qrcode > ul > li.m_web > a:before {
+    background-position: -180px -290px;
+  }
+  address .qrcode > ul > li.m_app > a:before {
+    background-position: -250px -290px;
+  }
+  address .qrcode > ul > li.apk > a:before {
+    display: none;
+  }
+  address .qrcode {
+    width: 200px;
+    clear: both;
+    border-radius: 10px;
+    position: relative;
+    margin-top: 33px;
+  }
+  address .qrcode > ul {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+  }
+  address .qrcode > ul li {
+    width: 90px;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  address .qrcode > ul li > div:first-child {
+    padding: 15px;
+    box-sizing: border-box;
+    background: white;
+  }
+  address .qrcode > ul li > div:first-child:before {
+    content: '';
+    width: 60px;
+    height: 60px;
+    display: block;
+  }
+  address .qrcode > ul li.m_app_Android div:before {
+    background-position: -279px -219px;
+  }
+  address .qrcode > ul li.m_app_ios div:before {
+    background-position: -340px -219px;
+  }
+  address .qrcode > ul li.m_app_Android.china_qr div:before {
+    background-position: -401px -219px;
+  }
+  .normal {
+    background: #f0f0f0;
+    padding: 30px;
+    box-sizing: border-box;
+  }
+  .normal address {
+    border: none;
+    margin: 0;
+    padding: 0;
+    min-height: inherit;
+  }
+  background: #efefef;
+  .inner {
+    width: 1280px;
+  }
+  .foot_menuwrap dl dt a {
+    font-weight: 800;
+    color: #454b52;
+  }
+  .foot_menuwrap dl dd ul li a,
+  .foot_menuwrap dl dd ul li.privacy_policy a {
+    font-weight: 400;
+    color: #1f1d1d;
+  }
+  address {
+    padding: 0 0 100px;
+  }
+  address .info_wrap li ul li {
+    font-size: 14px;
+    color: #807f7e;
+  }
+  address .info_wrap li ul li::before {
+    background: #78716e;
+    opacity: 0.3;
+  }
+  address .info_wrap li ul li .corp {
+    color: #454b52;
+  }
+  address .copy_area .copy {
+    color: #2c2a27;
+    opacity: 0.6;
+    margin-right: 20px;
+  }
+  address .copy_area .copy::after {
+    content: '';
+    display: inline-block;
+    width: 1px;
+    height: 13px;
+    margin-left: 20px;
+    background: #78716e;
+    opacity: 0.3;
+  }
+  address .btn_popup {
+    height: 24px;
+    min-height: 24px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    border: 1px solid #444444;
+    color: #444444;
+    line-height: 1;
+    transition: all 0.1s;
+  }
+  address .btn_popup::after {
+    width: 16px;
+    height: 16px;
+    margin: 0 0 0 4px;
+    background: url('/assets/original/4a984bff055ac976.png') no-repeat center;
+    vertical-align: middle;
+  }
+  address .btn_popup:focus,
+  address .btn_popup:hover {
+    border-color: #2c2a27;
+    color: #2c2a27;
+    font-weight: bold;
+  }
+  address .special_logo {
+    margin-top: 38px;
+  }
+  address .special_logo > ul > li {
+    margin-left: 32px;
+  }
+  address .special_logo > ul > li:first-child {
+    margin-left: 0;
+  }
+  address .special_logo .star_men .star_members {
+    width: 228px;
+    height: 24px;
+    background: url('/assets/original/dc7a3a987201f230.svg') no-repeat center;
+  }
+  address .special_logo .skytrax {
+    width: 116px;
+    height: 68px;
+    background: url('/assets/original/d9a317108ca7ef69.png') no-repeat center;
+    background-size: cover;
+  }
+  address.eng .special_logo .skytrax {
+    background: url('/assets/original/b1404bc214e24b57e67f.png') no-repeat center;
+    background-size: cover;
+  }
+  address.jpn .special_logo .skytrax {
+    background: url('/assets/original/f2227d685b6d2fca2ad4.png') no-repeat center;
+    background-size: cover;
+  }
+  address.sim .special_logo .skytrax {
+    background: url('/assets/original/332b77c78bbf3320bf36.png') no-repeat center;
+    background-size: cover;
+  }
+  address.tre .special_logo .skytrax {
+    background: url('/assets/original/81661c4f322bd9655a3a.png') no-repeat center;
+    background-size: cover;
+  }
+  address.рус .special_logo .skytrax {
+    background: url('/assets/original/0d90f30c7323e148ba19.png') no-repeat center;
+    background-size: cover;
+  }
+  address.deu .special_logo .skytrax {
+    background: url('/assets/original/dcd7878361fe1240c47c.png') no-repeat center;
+    background-size: cover;
+  }
+  address.fra .special_logo .skytrax {
+    background: url('/assets/original/860da97900796e32de7a.png') no-repeat center;
+    background-size: cover;
+  }
+  address.esp .special_logo .skytrax {
+    background: url('/assets/original/39216fa27665e1f258a2.png') no-repeat center;
+    background-size: cover;
+  }
+  address.viet .special_logo .skytrax {
+    background: url('/assets/original/479ae4c3a4d8d6a8e722.png') no-repeat center;
+    background-size: cover;
+  }
+  address .special_logo .saekDong img {
+    width: 87px;
+  }
+  address .sns_wrap .sns_list li a {
+    width: 50px;
+    height: 50px;
+    background: url('/assets/original/01824ec4b8708e55.png');
+    background-size: auto 50px;
+  }
+  address .sns_wrap .sns_list li a.youtube {
+    background-position: 0 0;
+  }
+  address .sns_wrap .sns_list li a.instagram {
+    background-position: -50px 0;
+  }
+  address .sns_wrap .sns_list li a.facebook {
+    background-position: -100px 0;
+  }
+  address .sns_wrap .sns_list li a.twitter {
+    background-position: -150px 0;
+  }
+  address .sns_wrap .sns_list li a.xiaohongshu {
+    background-position: -200px 0;
+  }
+  address .sns_wrap .sns_list li a.weibo {
+    background-position: -250px 0;
+  }
+  address .sns_wrap .sns_list li a.wechat {
+    background-position: -300px 0;
+  }
+  address .sns_wrap .sns_list li span {
+    font-size: 10px !important;
+    color: #1f1d1d !important;
+  }
+  address .qrcode {
+    position: absolute;
+    right: 0;
+  }
+}

@@ -25,6 +25,7 @@ export default defineNuxtConfig({
             '/booking/payment',
             '/booking/complete',
             '/my-asiana',
+            '/login',
             ...navigation
               .filter((item) => item.path.startsWith('/guide/'))
               .map((item) => item.path),

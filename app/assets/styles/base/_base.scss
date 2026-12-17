@@ -72,3 +72,19 @@ p {
     top: 8px;
   }
 }
+// PC 원본의 고정 콘텐츠 폭을 기준으로 화면을 대조합니다.
+@media (min-width: 1001px) {
+  body {
+    min-width: 1280px;
+  }
+  .page-width {
+    width: 1280px;
+    max-width: none;
+  }
+  .guide-page__content,
+  .guide-page__breadcrumbs > .page-width,
+  .login-page > .page-width,
+  .site-footer > .page-width {
+    width: 1180px;
+  }
+}

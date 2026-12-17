@@ -1,0 +1,53 @@
+@use 'sass:meta';
+@use '../original/page-overrides.scss';
+
+// 원본의 클래스와 문서 순서를 유지하며 안내 페이지 안에서만 적용합니다.
+.original-guide {
+  @include meta.load-css('../original/reset');
+  @include meta.load-css('../original/layout');
+  @include meta.load-css('../original/common');
+  @include meta.load-css('../original/static');
+  @include meta.load-css('../original/flyasiana');
+  @include meta.load-css('../original/cabin');
+  @include meta.load-css('../original/slick');
+  @include meta.load-css('../original/club_asis');
+  @include meta.load-css('../original/jquery-mThumbnailScroller');
+
+  color: #222;
+  display: flow-root;
+  font-size: 15px;
+  line-height: normal;
+  word-break: keep-all;
+
+  .container {
+    width: 1180px;
+    margin: 0 auto 100px;
+  }
+
+  .container.full_type02 {
+    width: 100%;
+  }
+
+  .layer_wrap .layer_pop {
+    position: fixed;
+    top: 50% !important;
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+    transform: translateY(-50%);
+  }
+
+  .swiper-wrapper {
+    display: block;
+    height: auto;
+  }
+
+  .swiper-slide {
+    width: 100% !important;
+  }
+
+  &__unavailable {
+    padding: 70px 0;
+    text-align: center;
+    color: #737373;
+  }
+}

@@ -15,7 +15,7 @@ const archive = (title: string) => {
 function openMenu(title: string) {
   menu.value = ''
   if (['로그인', '마이 아시아나', '예약 조회', '예약 내역', '항공권 구매 내역'].includes(title)) {
-    return navigateTo('/my-asiana')
+    return navigateTo('/login')
   }
   if (title === '항공권 예약') return navigateTo('/booking')
   archive(title)
@@ -83,7 +83,7 @@ function openMenu(title: string) {
             ['gnb_ico_search_off.svg', '검색'],
           ]"
           :key="label"
-          @click="label === '마이 아시아나' ? navigateTo('/my-asiana') : archive(label)"
+          @click="label === '마이 아시아나' ? navigateTo('/login') : archive(label)"
         >
           <img
             :src="image(icon)"
@@ -115,7 +115,7 @@ function openMenu(title: string) {
                 (item) => item.section === menu && item.group === group,
               )"
               :key="item.slug"
-              :to="item.path"
+              :to="['reservations', 'purchases'].includes(item.slug) ? '/login' : item.path"
               @click="menu = ''"
               >{{ item.title }}</NuxtLink
             >

@@ -7,6 +7,7 @@ const booking = useBookingStore()
 const activeTab = ref(0)
 const tabs = ['항공권 예약', '예약 조회', '체크인', '출도착 조회']
 const dialog = useState<string>('archive-dialog', () => '')
+const favoriteOpen = ref(false)
 const error = ref('')
 const dateInput = ref<HTMLInputElement>()
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' })
@@ -34,7 +35,7 @@ async function search() {
 
 function selectTab(index: number) {
   if (index === 1) {
-    navigateTo('/my-asiana?tab=reservations')
+    navigateTo('/login')
     return
   }
   activeTab.value = index
@@ -83,20 +84,51 @@ function selectTab(index: number) {
         </div>
         <button
           class="booking__mileage"
-          @click="dialog = '마일리지 사용은 실제 회원 연동이 필요합니다.'"
+          @click="navigateTo('/login?callType=IBE')"
         >
           마일리지 사용 <span class="booking__switch" />
         </button>
         <button
           class="booking__favorite"
           aria-label="관심노선"
-          @click="dialog = '관심노선'"
+          @click="favoriteOpen = !favoriteOpen"
         >
           <img
             :src="image('ico_star_off.png')"
             alt=""
           />
         </button>
+        <section
+          v-if="favoriteOpen"
+          class="booking__favorite-panel"
+          aria-label="관심 노선"
+        >
+          <h2>관심 노선</h2>
+          <p>설정한 관심노선이 없습니다. 마이아시아나에서 관심노선을 설정하실 수 있습니다.</p>
+          <div>
+            <button
+              type="button"
+              class="booking__favorite-info"
+              @click="
+                dialog =
+                  '관심노선이란? 마이아시아나에서 자주 이용하는 노선을 설정하고 빠르게 여정을 선택할 수 있습니다.'
+              "
+            >
+              ⓘ 관심노선이란?</button
+            ><NuxtLink
+              to="/login"
+              class="booking__favorite-login"
+              >로그인</NuxtLink
+            >
+          </div>
+          <button
+            class="booking__favorite-close"
+            aria-label="관심 노선 닫기"
+            @click="favoriteOpen = false"
+          >
+            ×
+          </button>
+        </section>
         <div class="booking__extra">
           <button @click="dialog = '쿠폰 조회'">
             <img

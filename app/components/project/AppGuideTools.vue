@@ -122,7 +122,6 @@ const activeRecord = ref('')
     class="guide-tools"
     :aria-label="`${slug} 데모 기능`"
   >
-    <p class="guide-tools__demo">DEMO <span>예제 데이터로 동작하는 화면입니다.</span></p>
     <form
       v-if="routeModes.includes(mode)"
       class="guide-tools__form"
