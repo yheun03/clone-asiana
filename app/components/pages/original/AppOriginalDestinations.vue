@@ -30,7 +30,9 @@ function showNotice() {
     <div class="box_travel_info pad_bo0">
       <div
         class="setting_sail_banner"
-        style="background-image: url(/assets/original/e8ac3853be29456b9955.jpeg)"
+        :style="{
+          backgroundImage: `url(${image('https://ozimg.flyasiana.com/temp/image/20180608/7cf4fece-601a-4560-8d17-e34bf2c72468.jpeg')})`,
+        }"
       >
         <div class="inner_container">
           <div class="cabin_title white">
@@ -38,19 +40,14 @@ function showNotice() {
             <div class="tab_cabin">
               <ul>
                 <li class="on">
-                  <a
+                  <NuxtLink
                     title="선택됨"
-                    href="#"
-                    @click.prevent=""
-                    >여행 정보</a
+                    to="/guide/destinations"
+                    >여행 정보</NuxtLink
                   >
                 </li>
                 <li>
-                  <a
-                    href="#"
-                    @click.prevent=""
-                    >운항 노선</a
-                  >
+                  <NuxtLink to="/guide/routes">운항 노선</NuxtLink>
                 </li>
               </ul>
             </div>
@@ -509,6 +506,7 @@ function showNotice() {
           <a
             class="dim_close"
             href="#"
+            aria-label="닫기"
             @click.prevent="popup = ''"
             ><span class="hidden">닫기</span></a
           >
