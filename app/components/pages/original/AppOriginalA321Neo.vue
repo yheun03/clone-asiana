@@ -70,9 +70,9 @@ function changeAircraft(event: Event) {
             :class="{ on: selected['tab-0'] === 0 }"
           >
             <a
-              title="선택됨"
               style="height: 33px"
               href="#"
+              :title="selected['tab-0'] === 0 ? '선택됨' : undefined"
               :aria-selected="selected['tab-0'] === 0"
               @click.prevent="selected['tab-0'] = 0"
               >180<span data-language="com_seat">석</span></a
@@ -86,6 +86,7 @@ function changeAircraft(event: Event) {
             <a
               style="height: 33px"
               href="#"
+              :title="selected['tab-0'] === 1 ? '선택됨' : undefined"
               :aria-selected="selected['tab-0'] === 1"
               @click.prevent="selected['tab-0'] = 1"
               >188<span data-language="com_seat">석</span></a
@@ -109,10 +110,10 @@ function changeAircraft(event: Event) {
                   :class="{ on: selected['tab-1'] === 0 }"
                 >
                   <a
-                    title="선택됨"
                     data-language="big_tab_area_title1"
                     style="height: 47px"
                     href="#"
+                    :title="selected['tab-1'] === 0 ? '선택됨' : undefined"
                     :aria-selected="selected['tab-1'] === 0"
                     @click.prevent="selected['tab-1'] = 0"
                     >2026년 12월 16일 출발편까지</a
@@ -127,6 +128,7 @@ function changeAircraft(event: Event) {
                     data-language="big_tab_area_title2"
                     style="height: 47px"
                     href="#"
+                    :title="selected['tab-1'] === 1 ? '선택됨' : undefined"
                     :aria-selected="selected['tab-1'] === 1"
                     @click.prevent="selected['tab-1'] = 1"
                     >2026년 12월 17일 이후 ~</a
@@ -726,9 +728,9 @@ function changeAircraft(event: Event) {
                   :class="{ on: selected['tab-2'] === 0 }"
                 >
                   <a
-                    title="선택됨"
                     data-language="big_tab_area_title1"
                     href="#"
+                    :title="selected['tab-2'] === 0 ? '선택됨' : undefined"
                     :aria-selected="selected['tab-2'] === 0"
                     @click.prevent="selected['tab-2'] = 0"
                     >2026년 12월 16일 출발편까지</a
@@ -742,6 +744,7 @@ function changeAircraft(event: Event) {
                   <a
                     data-language="big_tab_area_title2"
                     href="#"
+                    :title="selected['tab-2'] === 1 ? '선택됨' : undefined"
                     :aria-selected="selected['tab-2'] === 1"
                     @click.prevent="selected['tab-2'] = 1"
                     >2026년 12월 17일 이후 ~</a
@@ -1417,7 +1420,13 @@ function changeAircraft(event: Event) {
                   />
                 </div>
               </div>
-              <div class="swiper-pagination"><br /></div>
+              <div
+                class="swiper-pagination"
+                aria-live="polite"
+              >
+                <span class="swiper-pagination-current">{{ selected['slide-3']! + 1 }}</span> /
+                <span class="swiper-pagination-total">5</span>
+              </div>
               <a
                 class="swiper-button-prev"
                 href="#"
@@ -1500,6 +1509,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -1603,6 +1613,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -1689,7 +1700,13 @@ function changeAircraft(event: Event) {
                   />
                 </div>
               </div>
-              <div class="swiper-pagination"><br /></div>
+              <div
+                class="swiper-pagination"
+                aria-live="polite"
+              >
+                <span class="swiper-pagination-current">{{ selected['slide-4']! + 1 }}</span> /
+                <span class="swiper-pagination-total">4</span>
+              </div>
               <a
                 class="swiper-button-prev"
                 href="#"
@@ -1773,6 +1790,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -1838,6 +1856,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -1927,6 +1946,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -2006,6 +2026,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -2105,7 +2126,13 @@ function changeAircraft(event: Event) {
                   />
                 </div>
               </div>
-              <div class="swiper-pagination"><br /></div>
+              <div
+                class="swiper-pagination"
+                aria-live="polite"
+              >
+                <span class="swiper-pagination-current">{{ selected['slide-5']! + 1 }}</span> /
+                <span class="swiper-pagination-total">5</span>
+              </div>
               <a
                 class="swiper-button-prev"
                 href="#"
@@ -2188,6 +2215,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -2291,6 +2319,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -2377,7 +2406,13 @@ function changeAircraft(event: Event) {
                   />
                 </div>
               </div>
-              <div class="swiper-pagination"><br /></div>
+              <div
+                class="swiper-pagination"
+                aria-live="polite"
+              >
+                <span class="swiper-pagination-current">{{ selected['slide-6']! + 1 }}</span> /
+                <span class="swiper-pagination-total">4</span>
+              </div>
               <a
                 class="swiper-button-prev"
                 href="#"
@@ -2461,6 +2496,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -2526,6 +2562,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -2600,6 +2637,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -2679,6 +2717,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -2778,7 +2817,13 @@ function changeAircraft(event: Event) {
                   />
                 </div>
               </div>
-              <div class="swiper-pagination"><br /></div>
+              <div
+                class="swiper-pagination"
+                aria-live="polite"
+              >
+                <span class="swiper-pagination-current">{{ selected['slide-7']! + 1 }}</span> /
+                <span class="swiper-pagination-total">5</span>
+              </div>
               <a
                 class="swiper-button-prev"
                 href="#"
@@ -2861,6 +2906,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -2964,6 +3010,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -3050,7 +3097,13 @@ function changeAircraft(event: Event) {
                   />
                 </div>
               </div>
-              <div class="swiper-pagination"><br /></div>
+              <div
+                class="swiper-pagination"
+                aria-live="polite"
+              >
+                <span class="swiper-pagination-current">{{ selected['slide-8']! + 1 }}</span> /
+                <span class="swiper-pagination-total">4</span>
+              </div>
               <a
                 class="swiper-button-prev"
                 href="#"
@@ -3134,6 +3187,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -3199,6 +3253,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -3288,6 +3343,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -3367,6 +3423,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -3466,7 +3523,13 @@ function changeAircraft(event: Event) {
                   />
                 </div>
               </div>
-              <div class="swiper-pagination"><br /></div>
+              <div
+                class="swiper-pagination"
+                aria-live="polite"
+              >
+                <span class="swiper-pagination-current">{{ selected['slide-9']! + 1 }}</span> /
+                <span class="swiper-pagination-total">5</span>
+              </div>
               <a
                 class="swiper-button-prev"
                 href="#"
@@ -3549,6 +3612,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -3652,6 +3716,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -3738,7 +3803,13 @@ function changeAircraft(event: Event) {
                   />
                 </div>
               </div>
-              <div class="swiper-pagination"><br /></div>
+              <div
+                class="swiper-pagination"
+                aria-live="polite"
+              >
+                <span class="swiper-pagination-current">{{ selected['slide-10']! + 1 }}</span> /
+                <span class="swiper-pagination-total">4</span>
+              </div>
               <a
                 class="swiper-button-prev"
                 href="#"
@@ -3822,6 +3893,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -3887,6 +3959,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -3961,6 +4034,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
@@ -4040,6 +4114,7 @@ function changeAircraft(event: Event) {
           </div>
           <a
             class="dim_close"
+            aria-label="닫기"
             href="#"
             @click.prevent="popup = ''"
             ><span
