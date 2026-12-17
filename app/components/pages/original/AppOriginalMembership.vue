@@ -6,9 +6,6 @@ defineProps<{ page: GuidePage }>()
 const popup = ref('')
 const route = useRoute()
 const activeTab = computed(() => Math.max(0, Math.min(5, Number(route.query.tab) || 0)))
-function selectTab(index: number) {
-  navigateTo({ path: route.path, query: index ? { tab: index } : {} })
-}
 const selected = ref<Record<string, number>>({ 'tab-0': 0 })
 function go(target: string) {
   const to = sourceRoute(target)
@@ -35,11 +32,10 @@ function go(target: string) {
           >
             <NuxtLink
               class="loading-open"
-              title="선택됨"
               style="height: 63px"
               :aria-selected="activeTab === 0"
               to="/guide/membership"
-              @click.prevent="selectTab(0)"
+              :title="activeTab === 0 ? '선택됨' : undefined"
               ><span>회원제도/가입</span></NuxtLink
             >
           </li>
@@ -53,7 +49,7 @@ function go(target: string) {
               style="height: 63px"
               :aria-selected="activeTab === 1"
               to="/guide/membership?tab=1"
-              @click.prevent="selectTab(1)"
+              :title="activeTab === 1 ? '선택됨' : undefined"
               ><span>우수회원 승급/자격 유지 기준</span></NuxtLink
             >
           </li>
@@ -67,7 +63,7 @@ function go(target: string) {
               style="height: 63px"
               :aria-selected="activeTab === 2"
               to="/guide/membership?tab=2"
-              @click.prevent="selectTab(2)"
+              :title="activeTab === 2 ? '선택됨' : undefined"
               ><span>우수회원 등급별 혜택</span></NuxtLink
             >
           </li>
@@ -81,7 +77,7 @@ function go(target: string) {
               style="height: 63px"
               :aria-selected="activeTab === 3"
               to="/guide/membership?tab=3"
-              @click.prevent="selectTab(3)"
+              :title="activeTab === 3 ? '선택됨' : undefined"
               ><span>우수회원 자격 유지기간</span></NuxtLink
             >
           </li>
@@ -95,7 +91,7 @@ function go(target: string) {
               style="height: 63px"
               :aria-selected="activeTab === 4"
               to="/guide/membership?tab=4"
-              @click.prevent="selectTab(4)"
+              :title="activeTab === 4 ? '선택됨' : undefined"
               ><span>스타얼라이언스 회원안내</span></NuxtLink
             >
           </li>
@@ -109,7 +105,7 @@ function go(target: string) {
               style="height: 63px"
               :aria-selected="activeTab === 5"
               to="/guide/membership?tab=5"
-              @click.prevent="selectTab(5)"
+              :title="activeTab === 5 ? '선택됨' : undefined"
               ><span>가족 마일리지 합산 및 마일리지 양도</span></NuxtLink
             >
           </li>
@@ -163,10 +159,10 @@ function go(target: string) {
                   :class="{ on: selected['tab-0'] === 0 }"
                 >
                   <a
-                    title="선택됨"
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 0"
+                    :title="selected['tab-0'] === 0 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 0"
                     >실버</a
                   >
@@ -179,6 +175,7 @@ function go(target: string) {
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 1"
+                    :title="selected['tab-0'] === 1 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 1"
                     >골드</a
                   >
@@ -191,6 +188,7 @@ function go(target: string) {
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 2"
+                    :title="selected['tab-0'] === 2 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 2"
                     >다이아몬드</a
                   >
@@ -203,6 +201,7 @@ function go(target: string) {
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 3"
+                    :title="selected['tab-0'] === 3 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 3"
                     >다이아몬드 플러스</a
                   >
@@ -215,6 +214,7 @@ function go(target: string) {
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 4"
+                    :title="selected['tab-0'] === 4 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 4"
                     >플래티늄</a
                   >
@@ -3142,6 +3142,7 @@ function go(target: string) {
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
         >
           <span class="hidden">닫기</span>
@@ -3352,6 +3353,7 @@ function go(target: string) {
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
           ><span class="hidden">닫기</span></a
         >
