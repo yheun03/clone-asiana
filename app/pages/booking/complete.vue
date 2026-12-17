@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { image } from '~/constants/assets'
 import { useBookingStore } from '~/store/booking'
 
 const booking = useBookingStore()
@@ -19,7 +20,6 @@ useSeoMeta({ title: '데모 예약 완료 | 아시아나항공' })
     class="reservation-page completion-page"
   >
     <div class="page-width">
-      <AppBookingSteps :current="4" />
       <p
         v-if="!mounted || !booking.hydrated"
         class="empty-state"
@@ -29,7 +29,11 @@ useSeoMeta({ title: '데모 예약 완료 | 아시아나항공' })
       </p>
       <template v-else-if="reservation">
         <header class="completion-page__heading">
-          <span aria-hidden="true">✓</span>
+          <span aria-hidden="true"
+            ><img
+              :src="image('https://flyasiana.com/C/pc/image/common/icon_success.png')"
+              alt=""
+          /></span>
           <h1>데모 예약이 완료되었습니다.</h1>
           <p>
             실제 결제 및 항공권 발권은 이루어지지 않았습니다.<br />이 예약번호와 확인서는 실제
