@@ -45,8 +45,14 @@
 .reservation-page {
   padding-bottom: 140px;
   min-height: 70vh;
+  min-width: 1280px;
+  .page-width {
+    width: 1180px;
+    max-width: none;
+  }
   &__notice {
-    padding: 22px 0;
+    padding: 10px 0;
+    font-size: 13px;
     background: #f3f4f6;
     line-height: 1.7;
   }
@@ -60,9 +66,11 @@
     color: $text-muted;
   }
   &__title {
-    font-size: 32px;
-    font-weight: 500;
-    margin: 0 0 16px;
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 40px;
+    text-align: center;
+    margin: 60px 0 50px;
   }
   &__description {
     color: $text-muted;
@@ -89,41 +97,73 @@
     }
   }
 }
-.booking-steps {
-  display: flex;
-  justify-content: center;
-  list-style: none;
-  margin: 56px 0;
-  padding: 0;
-  gap: 30px;
-  li {
-    @include flex-align;
-    gap: 10px;
-    color: #999;
+// 보존된 layout.scss의 step_indi_wrap 규격을 공통 단계에 적용합니다.
+.booking-header {
+  min-width: 1280px;
+  height: 83px;
+  background: white;
+  &__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 1180px;
+    height: 83px;
+    margin: 0 auto;
+    > a img {
+      display: block;
+      width: 216px;
+      height: 22px;
+    }
   }
-  span {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border: 1px solid $border;
-    border-radius: 50%;
+  &__links {
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+    a {
+      text-decoration: none;
+    }
+  }
+}
+.booking-steps {
+  position: absolute;
+  left: 50%;
+  top: 30px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 3px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+  li {
+    display: flex;
+    gap: 5px;
+    padding: 0 20px 5px;
+    border-bottom: 3px solid #ccc;
+    color: #ccc;
+    font-size: 14px;
   }
   strong {
+    position: absolute;
+    overflow: hidden;
+    width: 0;
+    height: 0;
     font-weight: 400;
   }
   .is-active {
-    color: $booking-red;
-    font-weight: 700;
-    span {
-      background: $booking-red;
-      color: white;
-      border-color: $booking-red;
+    padding: 0 50px 5px;
+    border-bottom-color: #d60815;
+    color: #555;
+    strong {
+      position: static;
+      width: auto;
+      height: auto;
     }
   }
-  .is-complete span {
-    color: $booking-red;
-    border-color: $booking-red;
+  .is-complete {
+    border-bottom-color: #555;
+    color: #555;
   }
 }
 .flight-options {
@@ -178,6 +218,7 @@
   display: grid;
   grid-template-columns: repeat(7, minmax(76px, 1fr));
   overflow-x: auto;
+  overflow-y: hidden;
   margin: 48px 0 24px;
   border-bottom: 1px solid #999;
   button {
@@ -739,17 +780,21 @@
     > span {
       display: grid;
       place-items: center;
-      width: 72px;
-      height: 72px;
+      width: 74px;
+      height: 74px;
       border-radius: 50%;
-      background: $booking-red;
+      background: transparent;
       color: white;
-      margin: 0 auto 28px;
+      margin: 0 auto 20px;
+      img {
+        width: 74px;
+        height: 74px;
+      }
       font-size: 36px;
     }
     h1 {
-      font-size: 32px;
-      font-weight: 500;
+      font-size: 40px;
+      font-weight: 400;
       margin: 0 0 20px;
     }
     p {
@@ -799,5 +844,38 @@
   .page-actions .app-button {
     font-size: 15px;
     padding: 12px 22px;
+  }
+}
+// 보존된 common.scss의 입력 필드와 제목 규격을 기존 폼에 재사용합니다.
+.reservation-page {
+  .form-section__title {
+    font-size: 28px;
+    line-height: 32px;
+    font-weight: 400;
+    padding-bottom: 20px;
+  }
+  .passenger-form {
+    background: white;
+    padding: 30px 0;
+    input,
+    select {
+      min-height: 46px;
+      height: 46px;
+      padding: 0 15px;
+      border: 1px solid #f3f3f3;
+      border-bottom-color: #ddd;
+      background: #f3f3f3;
+      font-size: 16px;
+    }
+    input:focus,
+    select:focus {
+      border-color: #d60815;
+      background: white;
+    }
+  }
+  .information-box {
+    background: #f7f7f7;
+    border-color: #ddd;
+    padding: 30px 40px;
   }
 }

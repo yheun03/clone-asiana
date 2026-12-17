@@ -14,7 +14,7 @@ const steps = ['여정 선택', '항공편 선택', '탑승객 정보', '결제'
       :class="{ 'is-active': current === index, 'is-complete': current > index }"
       :aria-current="current === index ? 'step' : undefined"
     >
-      <span>{{ current > index ? '✓' : index + 1 }}</span><strong>{{ step }}</strong>
+      <span>{{ String(index + 1).padStart(2, '0') }}</span><strong>{{ step }}</strong>
     </li>
   </ol>
 </template>
