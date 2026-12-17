@@ -6,9 +6,6 @@ defineProps<{ page: GuidePage }>()
 const popup = ref('')
 const route = useRoute()
 const activeTab = computed(() => Math.max(0, Math.min(5, Number(route.query.tab) || 0)))
-function selectTab(index: number) {
-  navigateTo({ path: route.path, query: index ? { tab: index } : {} })
-}
 const selected = ref<Record<string, number>>({
   'tab-0': 0,
   'tab-1': 0,
@@ -20,7 +17,7 @@ const selected = ref<Record<string, number>>({
   'faq-7': 0,
   'faq-8': 0,
   'faq-9': 0,
-  'faq-10': 0,
+  'faq-10': 1,
   'page-11': 0,
   'step-12': 0,
 })
@@ -49,11 +46,10 @@ function go(target: string) {
           >
             <NuxtLink
               class="loading-open"
-              title="선택됨"
               style="height: 63px"
               :aria-selected="activeTab === 0"
               to="/guide/airport-check-in"
-              @click.prevent="selectTab(0)"
+              :title="activeTab === 0 ? '선택됨' : undefined"
               ><span>키오스크 셀프 체크인</span></NuxtLink
             >
           </li>
@@ -67,7 +63,7 @@ function go(target: string) {
               style="height: 63px"
               :aria-selected="activeTab === 1"
               to="/guide/airport-check-in?tab=1"
-              @click.prevent="selectTab(1)"
+              :title="activeTab === 1 ? '선택됨' : undefined"
               ><span>셀프백드랍</span></NuxtLink
             >
           </li>
@@ -81,7 +77,7 @@ function go(target: string) {
               style="height: 63px"
               :aria-selected="activeTab === 2"
               to="/guide/airport-check-in?tab=2"
-              @click.prevent="selectTab(2)"
+              :title="activeTab === 2 ? '선택됨' : undefined"
               ><span>공항 카운터 체크인</span></NuxtLink
             >
           </li>
@@ -95,7 +91,7 @@ function go(target: string) {
               style="height: 63px"
               :aria-selected="activeTab === 3"
               to="/guide/airport-check-in?tab=3"
-              @click.prevent="selectTab(3)"
+              :title="activeTab === 3 ? '선택됨' : undefined"
               ><span>도심 공항 체크인</span></NuxtLink
             >
           </li>
@@ -109,7 +105,7 @@ function go(target: string) {
               style="height: 63px"
               :aria-selected="activeTab === 4"
               to="/guide/airport-check-in?tab=4"
-              @click.prevent="selectTab(4)"
+              :title="activeTab === 4 ? '선택됨' : undefined"
               ><span>국내/국제 연계</span></NuxtLink
             >
           </li>
@@ -123,7 +119,7 @@ function go(target: string) {
               style="height: 63px"
               :aria-selected="activeTab === 5"
               to="/guide/airport-check-in?tab=5"
-              @click.prevent="selectTab(5)"
+              :title="activeTab === 5 ? '선택됨' : undefined"
               ><span>공동운항편 안내</span></NuxtLink
             >
           </li>
@@ -215,7 +211,9 @@ function go(target: string) {
                     >
                       <span class="txt_ques">Q</span>
                       <span class="cont">공항 키오스크에서 체크인하려면 무엇이 필요한가요?</span>
-                      <span class="btn_faq_toggle">내용 더보기</span>
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-2'] ? '내용 접기' : '내용 펼치기'
+                      }}</span>
                     </a>
                   </p>
                   <div
@@ -243,7 +241,9 @@ function go(target: string) {
                     >
                       <span class="txt_ques">Q</span>
                       <span class="cont">공항 키오스크에서는 무엇을 할 수 있나요?</span>
-                      <span class="btn_faq_toggle">내용 더 보기</span>
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-3'] ? '내용 접기' : '내용 펼치기'
+                      }}</span>
                     </a>
                   </p>
                   <div
@@ -271,7 +271,9 @@ function go(target: string) {
                     >
                       <span class="txt_ques">Q</span>
                       <span class="cont">부칠 짐이 있는데 셀프로 체크인할 수 있나요?</span>
-                      <span class="btn_faq_toggle">내용 더 보기</span>
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-4'] ? '내용 접기' : '내용 펼치기'
+                      }}</span>
                     </a>
                   </p>
                   <div
@@ -307,7 +309,9 @@ function go(target: string) {
                     >
                       <span class="txt_ques">Q</span>
                       <span class="cont">공항 키오스크에서 체크인 할 수 없는 여정이 있나요?</span>
-                      <span class="btn_faq_toggle">내용 더 보기</span>
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-5'] ? '내용 접기' : '내용 펼치기'
+                      }}</span>
                     </a>
                   </p>
                   <div
@@ -350,7 +354,9 @@ function go(target: string) {
                     >
                       <span class="txt_ques">Q</span>
                       <span class="cont">공항 키오스크에서 지원하는 언어는 무엇입니까?</span>
-                      <span class="btn_faq_toggle">내용 더 보기</span>
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-6'] ? '내용 접기' : '내용 펼치기'
+                      }}</span>
                     </a>
                   </p>
                   <div
@@ -377,7 +383,9 @@ function go(target: string) {
                       <span class="cont"
                         >단체로 여행하는데 공항 키오스크에서 탑승권을 받을 수 있나요?</span
                       >
-                      <span class="btn_faq_toggle">내용 더 보기</span>
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-7'] ? '내용 접기' : '내용 펼치기'
+                      }}</span>
                     </a>
                   </p>
                   <div
@@ -415,7 +423,9 @@ function go(target: string) {
                       <span class="cont"
                         >소셜커머스에서 티켓을 구매했는데 공항 키오스크에서 수속할 수 있나요?</span
                       >
-                      <span class="btn_faq_toggle">내용 더 보기</span>
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-8'] ? '내용 접기' : '내용 펼치기'
+                      }}</span>
                     </a>
                   </p>
                   <div
@@ -445,7 +455,9 @@ function go(target: string) {
                       <span class="cont"
                         >18개월 된 아이와 함께 가는데 공항 키오스크를 사용할 수 있나요?</span
                       >
-                      <span class="btn_faq_toggle">내용 더 보기</span>
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-9'] ? '내용 접기' : '내용 펼치기'
+                      }}</span>
                     </a>
                   </p>
                   <div
@@ -474,6 +486,7 @@ function go(target: string) {
                 href="#"
                 class=""
                 :class="{ on: selected['page-11'] === 0 }"
+                :title="selected['page-11'] === 0 ? '선택됨' : undefined"
                 @click.prevent="selected['page-11'] = 0"
                 >1<span class="hidden">선택됨</span></a
               >
@@ -481,6 +494,7 @@ function go(target: string) {
                 href="#"
                 class=""
                 :class="{ on: selected['page-11'] === 1 }"
+                :title="selected['page-11'] === 1 ? '선택됨' : undefined"
                 @click.prevent="selected['page-11'] = 1"
                 >2</a
               >
@@ -488,6 +502,7 @@ function go(target: string) {
                 href="#"
                 class=""
                 :class="{ on: selected['page-11'] === 2 }"
+                :title="selected['page-11'] === 2 ? '선택됨' : undefined"
                 @click.prevent="selected['page-11'] = 2"
                 >3</a
               >
@@ -655,10 +670,10 @@ function go(target: string) {
             <ol class="step_slide_menu">
               <li>
                 <a
-                  title="선택됨"
                   href="#"
                   class=""
                   :class="{ on: selected['step-12'] === 0 }"
+                  :title="selected['step-12'] === 0 ? '선택됨' : undefined"
                   @click.prevent="selected['step-12'] = 0"
                   ><span>01</span>탑승권/여권스캔</a
                 >
@@ -668,6 +683,7 @@ function go(target: string) {
                   href="#"
                   class=""
                   :class="{ on: selected['step-12'] === 1 }"
+                  :title="selected['step-12'] === 1 ? '선택됨' : undefined"
                   @click.prevent="selected['step-12'] = 1"
                   ><span>02</span>수하물 투입</a
                 >
@@ -677,6 +693,7 @@ function go(target: string) {
                   href="#"
                   class=""
                   :class="{ on: selected['step-12'] === 2 }"
+                  :title="selected['step-12'] === 2 ? '선택됨' : undefined"
                   @click.prevent="selected['step-12'] = 2"
                   ><span>03</span>수하물 택 부착</a
                 >
@@ -686,6 +703,7 @@ function go(target: string) {
                   href="#"
                   class=""
                   :class="{ on: selected['step-12'] === 3 }"
+                  :title="selected['step-12'] === 3 ? '선택됨' : undefined"
                   @click.prevent="selected['step-12'] = 3"
                   ><span>04</span>확인증 수령</a
                 >
@@ -1090,10 +1108,10 @@ function go(target: string) {
                   :class="{ on: selected['tab-0'] === 0 }"
                 >
                   <a
-                    title="선택됨"
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 0"
+                    :title="selected['tab-0'] === 0 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 0"
                     >서울역 도심공항</a
                   >
@@ -1106,6 +1124,7 @@ function go(target: string) {
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 1"
+                    :title="selected['tab-0'] === 1 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 1"
                     >광명역 도심공항</a
                   >
@@ -1283,10 +1302,10 @@ function go(target: string) {
                   :class="{ on: selected['tab-1'] === 0 }"
                 >
                   <a
-                    title="선택됨"
                     style="height: 23px"
                     href="#"
                     :aria-selected="selected['tab-1'] === 0"
+                    :title="selected['tab-1'] === 0 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-1'] = 0"
                     >국내선 - 국제선 연결</a
                   >
@@ -1299,6 +1318,7 @@ function go(target: string) {
                     style="height: 23px"
                     href="#"
                     :aria-selected="selected['tab-1'] === 1"
+                    :title="selected['tab-1'] === 1 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-1'] = 1"
                     >스타얼라이언스 회원사간 국제선 연결</a
                   >
@@ -1553,7 +1573,7 @@ function go(target: string) {
           <h5 class="mar_to50">체크인 카운터 이용 예</h5>
           <div class="faq_acco_wrap mar_to30">
             <div
-              class="faq_wrap on"
+              class="faq_wrap"
               :class="{ on: Boolean(selected['faq-10']) }"
             >
               <p class="acco_tit">
@@ -1570,7 +1590,9 @@ function go(target: string) {
                     <br />
                     이 경우 어느 항공사의 카운터에서 수속을 받아야 하나요?</span
                   >
-                  <span class="btn_faq_toggle">내용 접기</span>
+                  <span class="btn_faq_toggle">{{
+                    selected['faq-10'] ? '내용 접기' : '내용 펼치기'
+                  }}</span>
                 </a>
               </p>
               <div
