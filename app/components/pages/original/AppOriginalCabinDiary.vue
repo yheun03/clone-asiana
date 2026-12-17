@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { GuidePage } from '~/types/guide'
+import { image } from '~/constants/assets'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
 function showNotice() {
@@ -23,19 +24,14 @@ function showNotice() {
           <div class="tab_cabin">
             <ul>
               <li class="on">
-                <a
+                <NuxtLink
                   title="선택됨"
-                  href="#"
-                  @click.prevent=""
-                  >여행 정보</a
+                  to="/guide/destinations"
+                  >여행 정보</NuxtLink
                 >
               </li>
               <li>
-                <a
-                  href="#"
-                  @click.prevent=""
-                  >운항 노선</a
-                >
+                <NuxtLink to="/guide/routes">운항 노선</NuxtLink>
               </li>
             </ul>
           </div>
@@ -44,7 +40,9 @@ function showNotice() {
 
       <div
         class="visual_banner cabin"
-        style="background-image: url(/assets/original/bc480f41c1fd21aaff9c.jpg)"
+        :style="{
+          backgroundImage: `url(${image('https://flyasiana.com/C/pc/image/sub/banner_cabin.jpg')})`,
+        }"
       >
         <div class="banner_cont">
           <p>아시아나항공 객실승무원의 색다른 여행 이야기</p>
@@ -214,6 +212,7 @@ function showNotice() {
           <a
             class="dim_close"
             href="#"
+            aria-label="닫기"
             @click.prevent="popup = ''"
             ><span class="hidden">닫기</span></a
           >
