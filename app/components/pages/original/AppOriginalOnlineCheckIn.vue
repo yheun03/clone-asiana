@@ -6,9 +6,6 @@ defineProps<{ page: GuidePage }>()
 const popup = ref('')
 const route = useRoute()
 const activeTab = computed(() => Math.max(0, Math.min(1, Number(route.query.tab) || 0)))
-function selectTab(index: number) {
-  navigateTo({ path: route.path, query: index ? { tab: index } : {} })
-}
 const selected = ref<Record<string, number>>({
   'tab-0': 0,
   'faq-1': 0,
@@ -74,11 +71,10 @@ function go(target: string) {
           >
             <NuxtLink
               class="loading-open"
-              title="선택됨"
               style="height: 63px"
               :aria-selected="activeTab === 0"
               to="/guide/online-check-in"
-              @click.prevent="selectTab(0)"
+              :title="activeTab === 0 ? '선택됨' : undefined"
               ><span>온라인 체크인</span></NuxtLink
             >
           </li>
@@ -92,7 +88,7 @@ function go(target: string) {
               style="height: 63px"
               :aria-selected="activeTab === 1"
               to="/guide/online-check-in?tab=1"
-              @click.prevent="selectTab(1)"
+              :title="activeTab === 1 ? '선택됨' : undefined"
               ><span>오토체크인</span></NuxtLink
             >
           </li>
@@ -198,10 +194,10 @@ function go(target: string) {
             <ol class="step_slide_menu">
               <li>
                 <a
-                  title="선택됨"
                   href="#"
                   class=""
                   :class="{ on: selected['step-36'] === 0 }"
+                  :title="selected['step-36'] === 0 ? '선택됨' : undefined"
                   @click.prevent="selected['step-36'] = 0"
                   ><span>01</span>탑승일 입력</a
                 >
@@ -211,6 +207,7 @@ function go(target: string) {
                   href="#"
                   class=""
                   :class="{ on: selected['step-36'] === 1 }"
+                  :title="selected['step-36'] === 1 ? '선택됨' : undefined"
                   @click.prevent="selected['step-36'] = 1"
                   ><span>02</span>좌석/마일리지</a
                 >
@@ -220,6 +217,7 @@ function go(target: string) {
                   href="#"
                   class=""
                   :class="{ on: selected['step-36'] === 2 }"
+                  :title="selected['step-36'] === 2 ? '선택됨' : undefined"
                   @click.prevent="selected['step-36'] = 2"
                   ><span>03</span>여행서류 입력(국제선)</a
                 >
@@ -229,6 +227,7 @@ function go(target: string) {
                   href="#"
                   class=""
                   :class="{ on: selected['step-36'] === 3 }"
+                  :title="selected['step-36'] === 3 ? '선택됨' : undefined"
                   @click.prevent="selected['step-36'] = 3"
                   ><span>04</span>체크인 완료</a
                 >
@@ -522,10 +521,10 @@ function go(target: string) {
                   :class="{ on: selected['tab-0'] === 0 }"
                 >
                   <a
-                    title="선택됨"
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 0"
+                    :title="selected['tab-0'] === 0 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 0"
                     >국내선</a
                   >
@@ -538,6 +537,7 @@ function go(target: string) {
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 1"
+                    :title="selected['tab-0'] === 1 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 1"
                     >국제선</a
                   >
@@ -761,7 +761,9 @@ function go(target: string) {
                       @click.prevent="selected['faq-1'] = selected['faq-1'] ? 0 : 1"
                       ><span class="txt_ques">Q</span>
                       <span>여행사에서 구입한 e-티켓도 온라인에서 체크인이 가능한가요?</span>
-                      <span class="btn_faq_toggle">내용 더보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-1'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -788,7 +790,9 @@ function go(target: string) {
                       @click.prevent="selected['faq-2'] = selected['faq-2'] ? 0 : 1"
                       ><span class="txt_ques">Q</span>
                       <span>온라인 체크인 이용가능시간은 언제인가요?</span>
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-2'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -822,7 +826,9 @@ function go(target: string) {
                       @click.prevent="selected['faq-3'] = selected['faq-3'] ? 0 : 1"
                       ><span class="txt_ques">Q</span>
                       <span>온라인 체크인을 이용하려면 사전에 무엇을 준비해야 하나요?</span>
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-3'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -867,7 +873,9 @@ function go(target: string) {
                       @click.prevent="selected['faq-4'] = selected['faq-4'] ? 0 : 1"
                       ><span class="txt_ques">Q</span>
                       <span>혼자 여행하는 어린이도 온라인 체크인이 가능한가요?</span>
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-4'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -894,7 +902,9 @@ function go(target: string) {
                       @click.prevent="selected['faq-5'] = selected['faq-5'] ? 0 : 1"
                       ><span class="txt_ques">Q</span>
                       <span>24개월 미만 유아를 동반하는 경우에도 온라인 체크인이 가능한가요?</span>
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-5'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -920,7 +930,9 @@ function go(target: string) {
                       @click.prevent="selected['faq-6'] = selected['faq-6'] ? 0 : 1"
                       ><span class="txt_ques">Q</span>
                       <span>온라인체크인을 이용할 수 없는 대상에 대해 알려주세요.</span>
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-6'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -960,7 +972,9 @@ function go(target: string) {
                       @click.prevent="selected['faq-7'] = selected['faq-7'] ? 0 : 1"
                       ><span class="txt_ques">Q</span>
                       <span>로그인 했는데도 예약목록에 제 예약이 나오지 않습니다.</span>
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-7'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -996,7 +1010,9 @@ function go(target: string) {
                         >여권번호 입력 후 체크인이 불가하다는 안내가 표시되었습니다. 이유가
                         무엇입니까?</span
                       >
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-8'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -1028,7 +1044,9 @@ function go(target: string) {
                         >온라인 체크인 이용 시 미국비자(ESTA) 관련 체크인 실패 메시지가 나오는데 왜
                         그런건가요?</span
                       >
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-9'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -1077,7 +1095,9 @@ function go(target: string) {
                         >좌석을 선택한 후 다음 단계로 진행하였으나 선택한 대로 반영이 되질
                         않았습니다. 이유가 무엇입니까?</span
                       >
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-10'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -1105,7 +1125,9 @@ function go(target: string) {
                       @click.prevent="selected['faq-11'] = selected['faq-11'] ? 0 : 1"
                       ><span class="txt_ques">Q</span>
                       <span>일행 중 일부가 체크인을 완료할 수 없습니다.</span>
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-11'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -1133,7 +1155,9 @@ function go(target: string) {
                       @click.prevent="selected['faq-12'] = selected['faq-12'] ? 0 : 1"
                       ><span class="txt_ques">Q</span>
                       <span>모바일 탑승권은 어디에 저장되어 있나요?</span>
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-12'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -1176,7 +1200,9 @@ function go(target: string) {
                       @click.prevent="selected['faq-13'] = selected['faq-13'] ? 0 : 1"
                       ><span class="txt_ques">Q</span>
                       <span>온라인 체크인 취소도 온라인으로 할 수 있나요?</span>
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-13'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -1203,7 +1229,9 @@ function go(target: string) {
                       @click.prevent="selected['faq-14'] = selected['faq-14'] ? 0 : 1"
                       ><span class="txt_ques">Q</span>
                       <span>온라인 체크인(좌석배정)을 취소하면 예약 취소도 함께 되나요?</span>
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-14'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -1230,7 +1258,9 @@ function go(target: string) {
                       @click.prevent="selected['faq-15'] = selected['faq-15'] ? 0 : 1"
                       ><span class="txt_ques">Q</span>
                       <span>온라인 체크인(좌석배정)을 완료한 후에도 좌석을 변경할 수 있나요?</span>
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-15'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -1266,7 +1296,9 @@ function go(target: string) {
                       @click.prevent="selected['faq-16'] = selected['faq-16'] ? 0 : 1"
                       ><span class="txt_ques">Q</span>
                       <span>여권정보를 잘못 입력했는데, 문제 없을까요?</span>
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-16'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -1296,7 +1328,9 @@ function go(target: string) {
                       :aria-expanded="Boolean(selected['faq-17'])"
                       @click.prevent="selected['faq-17'] = selected['faq-17'] ? 0 : 1"
                       ><span class="txt_ques">Q</span> <span>왜 여권정보를 입력해야 하나요?</span>
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-17'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -1331,7 +1365,9 @@ function go(target: string) {
                         >일행이 함께 예약했는데, 저만 탑승자 선택란이 비활성화되어 선택을 할 수
                         없습니다.</span
                       >
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-18'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -1369,7 +1405,9 @@ function go(target: string) {
                         >온라인으로 탑승권을 출력했습니다. 공항에서 별도의 수속을 거쳐야
                         하나요?</span
                       >
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-19'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -1411,7 +1449,9 @@ function go(target: string) {
                         >(국내선) 출발장 입구에서 모바일 탑승권으로 입장을 하지 못했습니다. 왜
                         그런가요?</span
                       >
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-20'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -1446,7 +1486,9 @@ function go(target: string) {
                         >휴대수하물 이외에 맡겨야 할 수하물이 추가로 있습니다. 온라인 체크인 후
                         어떻게 해야 하나요?</span
                       >
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-21'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -1490,7 +1532,9 @@ function go(target: string) {
                         >인터넷 탑승권 일부가 정상적으로 인쇄되지 않았습니다. 이용에 문제가
                         없을까요?</span
                       >
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-22'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -1521,7 +1565,9 @@ function go(target: string) {
                       @click.prevent="selected['faq-23'] = selected['faq-23'] ? 0 : 1"
                       ><span class="txt_ques">Q</span>
                       <span>인터넷/모바일 탑승권을 분실했어요. 다시 인쇄할 수 있나요? </span>
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-23'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -1548,7 +1594,9 @@ function go(target: string) {
                       @click.prevent="selected['faq-24'] = selected['faq-24'] ? 0 : 1"
                       ><span class="txt_ques">Q</span>
                       <span>교환증은 무엇이며 어떻게 이용하나요?</span>
-                      <span class="btn_faq_toggle">내용 더 보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-24'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -1588,48 +1636,56 @@ function go(target: string) {
                 href="#"
                 class=""
                 :class="{ on: selected['page-34'] === 0 }"
+                :title="selected['page-34'] === 0 ? '선택됨' : undefined"
                 @click.prevent="selected['page-34'] = 0"
                 >1 <span class="hidden">선택됨</span> </a
               ><a
                 href="#"
                 class=""
                 :class="{ on: selected['page-34'] === 1 }"
+                :title="selected['page-34'] === 1 ? '선택됨' : undefined"
                 @click.prevent="selected['page-34'] = 1"
                 >2</a
               ><a
                 href="#"
                 class=""
                 :class="{ on: selected['page-34'] === 2 }"
+                :title="selected['page-34'] === 2 ? '선택됨' : undefined"
                 @click.prevent="selected['page-34'] = 2"
                 >3</a
               ><a
                 href="#"
                 class=""
                 :class="{ on: selected['page-34'] === 3 }"
+                :title="selected['page-34'] === 3 ? '선택됨' : undefined"
                 @click.prevent="selected['page-34'] = 3"
                 >4</a
               ><a
                 href="#"
                 class=""
                 :class="{ on: selected['page-34'] === 4 }"
+                :title="selected['page-34'] === 4 ? '선택됨' : undefined"
                 @click.prevent="selected['page-34'] = 4"
                 >5</a
               ><a
                 href="#"
                 class=""
                 :class="{ on: selected['page-34'] === 5 }"
+                :title="selected['page-34'] === 5 ? '선택됨' : undefined"
                 @click.prevent="selected['page-34'] = 5"
                 >6</a
               ><a
                 href="#"
                 class=""
                 :class="{ on: selected['page-34'] === 6 }"
+                :title="selected['page-34'] === 6 ? '선택됨' : undefined"
                 @click.prevent="selected['page-34'] = 6"
                 >7</a
               ><a
                 href="#"
                 class=""
                 :class="{ on: selected['page-34'] === 7 }"
+                :title="selected['page-34'] === 7 ? '선택됨' : undefined"
                 @click.prevent="selected['page-34'] = 7"
                 >8</a
               ><button
@@ -1740,10 +1796,10 @@ function go(target: string) {
             <ol class="step_slide_menu">
               <li>
                 <a
-                  title="선택됨"
                   href="#"
                   class=""
                   :class="{ on: selected['step-37'] === 0 }"
+                  :title="selected['step-37'] === 0 ? '선택됨' : undefined"
                   @click.prevent="selected['step-37'] = 0"
                 >
                   <span>01</span>시작</a
@@ -1754,6 +1810,7 @@ function go(target: string) {
                   href="#"
                   class=""
                   :class="{ on: selected['step-37'] === 1 }"
+                  :title="selected['step-37'] === 1 ? '선택됨' : undefined"
                   @click.prevent="selected['step-37'] = 1"
                 >
                   <span>02</span>좌석배정</a
@@ -1764,6 +1821,7 @@ function go(target: string) {
                   href="#"
                   class=""
                   :class="{ on: selected['step-37'] === 2 }"
+                  :title="selected['step-37'] === 2 ? '선택됨' : undefined"
                   @click.prevent="selected['step-37'] = 2"
                 >
                   <span>03</span>연락처/여권정보</a
@@ -1774,6 +1832,7 @@ function go(target: string) {
                   href="#"
                   class=""
                   :class="{ on: selected['step-37'] === 3 }"
+                  :title="selected['step-37'] === 3 ? '선택됨' : undefined"
                   @click.prevent="selected['step-37'] = 3"
                 >
                   <span>04</span>신청 완료</a
@@ -1946,7 +2005,9 @@ function go(target: string) {
                     >
                       <span class="txt_ques">Q</span>
                       <span>오토체크인은 좌석배정 후에만 신청할 수 있나요?</span>
-                      <span class="btn_faq_toggle">내용 더보기</span>
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-25'] ? '내용 접기' : '내용 펼치기'
+                      }}</span>
                     </a>
                   </p>
                   <div
@@ -1970,7 +2031,9 @@ function go(target: string) {
                       @click.prevent="selected['faq-26'] = selected['faq-26'] ? 0 : 1"
                       ><span class="txt_ques">Q</span>
                       <span>오토체크인은 언제까지 신청할 수 있나요?</span>
-                      <span class="btn_faq_toggle">내용 더보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-26'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -1998,7 +2061,9 @@ function go(target: string) {
                     >
                       <span class="txt_ques">Q</span>
                       <span>여권정보와 연락처를 잘못 입력했는데 어떻게 해야 할까요?</span>
-                      <span class="btn_faq_toggle">내용 더보기</span>
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-27'] ? '내용 접기' : '내용 펼치기'
+                      }}</span>
                     </a>
                   </p>
                   <div
@@ -2041,7 +2106,9 @@ function go(target: string) {
                       <span
                         >여러 명과 같이 예약했는데 그 중 일부만 오토체크인을 신청할 수 있나요?</span
                       >
-                      <span class="btn_faq_toggle">내용 더보기</span>
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-28'] ? '내용 접기' : '내용 펼치기'
+                      }}</span>
                     </a>
                   </p>
                   <div
@@ -2069,7 +2136,9 @@ function go(target: string) {
                     >
                       <span class="txt_ques">Q</span>
                       <span>여행사에서 예약한 단체 예약도 가능한가요?</span>
-                      <span class="btn_faq_toggle">내용 더보기</span>
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-29'] ? '내용 접기' : '내용 펼치기'
+                      }}</span>
                     </a>
                   </p>
                   <div
@@ -2097,7 +2166,9 @@ function go(target: string) {
                     >
                       <span class="txt_ques">Q</span>
                       <span>24개월 미만 유아를 동반하는 경우에도 오토체크인을 할 수 있나요?</span>
-                      <span class="btn_faq_toggle">내용 더보기</span>
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-30'] ? '내용 접기' : '내용 펼치기'
+                      }}</span>
                     </a>
                   </p>
                   <div
@@ -2140,7 +2211,9 @@ function go(target: string) {
                         >예약센터를 통하여 사전에 좌석배정을 받았는데 따로 오토체크인을 신청 할 수
                         있나요?</span
                       >
-                      <span class="btn_faq_toggle">내용 더보기</span>
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-31'] ? '내용 접기' : '내용 펼치기'
+                      }}</span>
                     </a>
                   </p>
                   <div
@@ -2167,7 +2240,9 @@ function go(target: string) {
                       @click.prevent="selected['faq-32'] = selected['faq-32'] ? 0 : 1"
                       ><span class="txt_ques">Q</span>
                       <span>오토체크인을 이미 신청하였는데 온라인 체크인을 할 수 있나요?</span>
-                      <span class="btn_faq_toggle">내용 더보기</span></a
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-32'] ? '내용 접기' : '내용 펼치기'
+                      }}</span></a
                     >
                   </p>
                   <div
@@ -2203,7 +2278,9 @@ function go(target: string) {
                         >코드쉐어(공동운항) 항공편을 예약하여 다른 항공사를 탑승하는데 오토체크인이
                         가능한가요?</span
                       >
-                      <span class="btn_faq_toggle">내용 더보기</span>
+                      <span class="btn_faq_toggle">{{
+                        selected['faq-33'] ? '내용 접기' : '내용 펼치기'
+                      }}</span>
                     </a>
                   </p>
                   <div
@@ -2232,6 +2309,7 @@ function go(target: string) {
                 href="#"
                 class=""
                 :class="{ on: selected['page-35'] === 0 }"
+                :title="selected['page-35'] === 0 ? '선택됨' : undefined"
                 @click.prevent="selected['page-35'] = 0"
                 >1 <span class="hidden">선택됨</span>
               </a>
@@ -2239,6 +2317,7 @@ function go(target: string) {
                 href="#"
                 class=""
                 :class="{ on: selected['page-35'] === 1 }"
+                :title="selected['page-35'] === 1 ? '선택됨' : undefined"
                 @click.prevent="selected['page-35'] = 1"
                 >2</a
               >
@@ -2246,6 +2325,7 @@ function go(target: string) {
                 href="#"
                 class=""
                 :class="{ on: selected['page-35'] === 2 }"
+                :title="selected['page-35'] === 2 ? '선택됨' : undefined"
                 @click.prevent="selected['page-35'] = 2"
                 >3</a
               >
