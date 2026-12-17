@@ -6,9 +6,6 @@ defineProps<{ page: GuidePage }>()
 const popup = ref('')
 const route = useRoute()
 const activeTab = computed(() => Math.max(0, Math.min(2, Number(route.query.tab) || 0)))
-function selectTab(index: number) {
-  navigateTo({ path: route.path, query: index ? { tab: index } : {} })
-}
 function go(target: string) {
   const to = sourceRoute(target)
   navigateTo(to, { external: /^https?:/.test(to) })
@@ -34,11 +31,10 @@ function go(target: string) {
           >
             <NuxtLink
               class="loading-open"
-              title="선택됨"
               style="height: 63px"
               :aria-selected="activeTab === 0"
               to="/guide/partner-mileage"
-              @click.prevent="selectTab(0)"
+              :title="activeTab === 0 ? '선택됨' : undefined"
               ><span>스타얼라이언스 적립 안내</span></NuxtLink
             >
           </li>
@@ -52,7 +48,7 @@ function go(target: string) {
               style="height: 63px"
               :aria-selected="activeTab === 1"
               to="/guide/partner-mileage?tab=1"
-              @click.prevent="selectTab(1)"
+              :title="activeTab === 1 ? '선택됨' : undefined"
               ><span>제휴항공사 마일리지 적립안내</span></NuxtLink
             >
           </li>
@@ -66,7 +62,7 @@ function go(target: string) {
               style="height: 63px"
               :aria-selected="activeTab === 2"
               to="/guide/partner-mileage?tab=2"
-              @click.prevent="selectTab(2)"
+              :title="activeTab === 2 ? '선택됨' : undefined"
               ><span>공동운항 마일리지 적립 안내</span></NuxtLink
             >
           </li>
