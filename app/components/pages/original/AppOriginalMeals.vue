@@ -6,9 +6,6 @@ defineProps<{ page: GuidePage }>()
 const popup = ref('')
 const route = useRoute()
 const activeTab = computed(() => Math.max(0, Math.min(2, Number(route.query.tab) || 0)))
-function selectTab(index: number) {
-  navigateTo({ path: route.path, query: index ? { tab: index } : {} })
-}
 const selected = ref<Record<string, number>>({ 'tab-0': 0 })
 function go(target: string) {
   const to = sourceRoute(target)
@@ -35,11 +32,10 @@ function go(target: string) {
           >
             <NuxtLink
               class="loading-open"
-              title="선택됨"
               style="height: 63px"
               :aria-selected="activeTab === 0"
               to="/guide/meals"
-              @click.prevent="selectTab(0)"
+              :title="activeTab === 0 ? '선택됨' : undefined"
               ><span>비즈니스</span></NuxtLink
             >
           </li>
@@ -53,7 +49,7 @@ function go(target: string) {
               style="height: 63px"
               :aria-selected="activeTab === 1"
               to="/guide/meals?tab=1"
-              @click.prevent="selectTab(1)"
+              :title="activeTab === 1 ? '선택됨' : undefined"
               ><span>이코노미</span></NuxtLink
             >
           </li>
@@ -67,7 +63,7 @@ function go(target: string) {
               style="height: 63px"
               :aria-selected="activeTab === 2"
               to="/guide/meals?tab=2"
-              @click.prevent="selectTab(2)"
+              :title="activeTab === 2 ? '선택됨' : undefined"
               ><span>특별 기내식</span></NuxtLink
             >
           </li>
@@ -319,10 +315,10 @@ function go(target: string) {
                   :class="{ on: selected['tab-0'] === 0 }"
                 >
                   <a
-                    title="선택됨"
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 0"
+                    :title="selected['tab-0'] === 0 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 0"
                     >종교식</a
                   >
@@ -335,6 +331,7 @@ function go(target: string) {
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 1"
+                    :title="selected['tab-0'] === 1 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 1"
                     >채식/과일식</a
                   >
@@ -347,6 +344,7 @@ function go(target: string) {
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 2"
+                    :title="selected['tab-0'] === 2 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 2"
                     >식이요법식</a
                   >
@@ -359,6 +357,7 @@ function go(target: string) {
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 3"
+                    :title="selected['tab-0'] === 3 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 3"
                     >기타</a
                   >
@@ -371,6 +370,7 @@ function go(target: string) {
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 4"
+                    :title="selected['tab-0'] === 4 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 4"
                     >유아식 및 어린이식</a
                   >
