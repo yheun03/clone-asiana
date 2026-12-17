@@ -1,0 +1,169 @@
+<script setup lang="ts">
+import type { GuidePage } from '~/types/guide'
+import { image } from '~/constants/assets'
+import { sourceRoute } from '~/utils/source-route'
+defineProps<{ page: GuidePage }>()
+const tabs = ref<Record<string, number>>({"tab-0":0})
+function go(target: string) { navigateTo(sourceRoute(target)) }
+</script>
+
+<template>
+<AppOriginalGuide :page="page" title="인천공항 환승 프로그램" :tabs='[]'>
+
+
+<div class="visual_banner icn_airport"> 
+<div class="banner_cont"> 아시아나항공과 함께라면<br> 다양하고 알찬 인천공항 환승 프로그램을 이용하실 수 있습니다. </div> </div>
+<div class="tab_area pc_type01"> 
+<div class="tab_indicator"> 
+<ul class="col05 slick_refresh"> 
+<li data-tabid="tab_01" class="" :class="{ on: tabs[&quot;tab-0&quot;] === 0 }"> <a class="slick_refresh_htn" href="#" title="선택됨" @click.prevent="tabs[&quot;tab-0&quot;] = 0" :aria-selected="tabs[&quot;tab-0&quot;] === 0"> 환승 라운지 </a> </li> 
+<li data-tabid="tab_02" class="" :class="{ on: tabs[&quot;tab-0&quot;] === 1 }"> <a class="slick_refresh_htn" href="#" @click.prevent="tabs[&quot;tab-0&quot;] = 1" :aria-selected="tabs[&quot;tab-0&quot;] === 1"> 환승 투어 </a> </li> 
+<li data-tabid="tab_03" class="" :class="{ on: tabs[&quot;tab-0&quot;] === 2 }"> <a class="slick_refresh_htn" href="#" @click.prevent="tabs[&quot;tab-0&quot;] = 2" :aria-selected="tabs[&quot;tab-0&quot;] === 2"> K-Stopover </a> </li> 
+<li data-tabid="tab_04" class="" :class="{ on: tabs[&quot;tab-0&quot;] === 3 }"> <a class="slick_refresh_htn" href="#" @click.prevent="tabs[&quot;tab-0&quot;] = 3" :aria-selected="tabs[&quot;tab-0&quot;] === 3"> 교통 요금 할인 </a> </li> 
+<li data-tabid="tab_05" class="" :class="{ on: tabs[&quot;tab-0&quot;] === 4 }"> <a class="slick_refresh_htn" href="#" @click.prevent="tabs[&quot;tab-0&quot;] = 4" :aria-selected="tabs[&quot;tab-0&quot;] === 4"> 환승 편의 시설 </a> </li> 
+</ul> </div> 
+<div class="tab_container"> 
+<div class="tab_cate" :class="{ on: tabs[&quot;tab-0&quot;] === 0 }" v-show="tabs[&quot;tab-0&quot;] === 0"> 
+<h4 class="hidden">환승 라운지</h4> 
+<h4 class="mar_to0 mar_b20">환승 라운지</h4> 
+<p class=""> 아시아나항공으로 인천공항에서 24시간 내 환승하시는 고객은 인천공항 환승 라운지를 40% 할인된 가격으로 이용하실 수 있습니다. </p> 
+<div class="mar_to20"> <button title="새 창 열림" class="btn_popup" type="button" @click.prevent="go(&quot;/C/KR/KO/travel/mbp/main?keyId=MBP_0000000000000053&quot;)">자세히 보기</button> </div> 
+<div class="mz_common_slick_frame img_all mar_to30"> 
+<ul class="mz_slick1 mz_slick_common slick-initialized slick-slider slick-dotted"> 
+<div class="slick-list draggable"><div class="slick-track" style="opacity: 1; width: 7080px; transform: translate3d(0px, 0px, 0px);"><li class="slick-slide slick-current slick-active" data-slick-index="0" aria-hidden="false" style="width: 1180px;" tabindex="0" role="tabpanel" id="slick-slide00" aria-describedby="slick-slide-control00"> 
+<div> <img alt="" :src="image(&quot;transit_lounge1.jpg&quot;)"> </div> </li><li class="slick-slide" data-slick-index="1" aria-hidden="true" style="width: 1180px;" tabindex="-1" role="tabpanel" id="slick-slide01" aria-describedby="slick-slide-control01"> 
+<div> <img alt="" :src="image(&quot;transit_lounge2.jpg&quot;)"> </div> </li><li class="slick-slide" data-slick-index="2" aria-hidden="true" style="width: 1180px;" tabindex="-1" role="tabpanel" id="slick-slide02" aria-describedby="slick-slide-control02"> 
+<div> <img alt="" :src="image(&quot;transit_lounge3.jpg&quot;)"> </div> </li><li class="slick-slide" data-slick-index="3" aria-hidden="true" style="width: 1180px;" tabindex="-1" role="tabpanel" id="slick-slide03" aria-describedby="slick-slide-control03"> 
+<div> <img alt="" :src="image(&quot;transit_lounge4.jpg&quot;)"> </div> </li><li class="slick-slide" data-slick-index="4" aria-hidden="true" style="width: 1180px;" tabindex="-1" role="tabpanel" id="slick-slide04" aria-describedby="slick-slide-control04"> 
+<div> <img alt="" :src="image(&quot;transit_lounge5.jpg&quot;)"> </div> </li><li class="slick-slide" data-slick-index="5" aria-hidden="true" style="width: 1180px;" tabindex="-1" role="tabpanel" id="slick-slide05" aria-describedby="slick-slide-control05"> 
+<div> <img alt="" :src="image(&quot;transit_lounge6.jpg&quot;)"> </div> </li></div></div> 
+ 
+ 
+ 
+ 
+ 
+</ul> 
+<div class="mz_slick_button"> <a href="#" class="mz_slick_button-prev slick-arrow slick-disabled" role="button" aria-disabled="true" style="" @click.prevent=""><span class="hidden">이전 슬라이드</span></a> <a href="#" class="mz_slick_button-next slick-arrow" role="button" style="" aria-disabled="false" @click.prevent=""><span class="hidden">다음 슬라이드</span></a> </div> 
+<div class="mz_slick_dots"><ul class="slick-dots" style="" role="tablist"><li class="slick-active" role="presentation"><button type="button" role="tab" id="slick-slide-control00" aria-controls="slick-slide00" aria-label="1 of 6" tabindex="0" aria-selected="true"><span class="hidden">총 6개 중 1번째 슬라이드</span></button></li><li role="presentation"><button type="button" role="tab" id="slick-slide-control01" aria-controls="slick-slide01" aria-label="2 of 6" tabindex="-1"><span class="hidden">총 6개 중 2번째 슬라이드</span></button></li><li role="presentation"><button type="button" role="tab" id="slick-slide-control02" aria-controls="slick-slide02" aria-label="3 of 6" tabindex="-1"><span class="hidden">총 6개 중 3번째 슬라이드</span></button></li><li role="presentation"><button type="button" role="tab" id="slick-slide-control03" aria-controls="slick-slide03" aria-label="4 of 6" tabindex="-1"><span class="hidden">총 6개 중 4번째 슬라이드</span></button></li><li role="presentation"><button type="button" role="tab" id="slick-slide-control04" aria-controls="slick-slide04" aria-label="5 of 6" tabindex="-1"><span class="hidden">총 6개 중 5번째 슬라이드</span></button></li><li role="presentation"><button type="button" role="tab" id="slick-slide-control05" aria-controls="slick-slide05" aria-label="6 of 6" tabindex="-1"><span class="hidden">총 6개 중 6번째 슬라이드</span></button></li></ul></div> </div> 
+<div> <dl class="line_row"> <dt><span class="tit">이용 가능 라운지</span></dt> <dd> 
+<ul class="list_type2"> 
+<li>스카이 허브 라운지 
+<div class="flex_area"> <span class="text_type5 dis_block pad_le10 mar_ri30">- 위치 : 인천국제공항 제2여객터미널 면세구역 4층 출국장_ GATE 268</span> <span class="text_type5 dis_block pad_le10">- 연락처 : +82-32-743-4818</span> </div> 
+<div class="flex_area"> <span class="text_type5 dis_block pad_le10 mar_ri30">- 위치 : 인천국제공항 제2여객터미널 면세구역 4층 출국장_ GATE 231</span> <span class="text_type5 dis_block pad_le10">- 연락처 : +82-32-743-4795</span> </div> </li> 
+<li>마티나 라운지 
+<div class="flex_area"> <span class="text_type5 dis_block pad_le10 mar_ri30">- 위치 : 인천국제공항 제2여객터미널 면세구역 4층 출국장_ GATE 252</span> <span class="text_type5 dis_block pad_le10">- 연락처 : +82-32-743-5000</span> </div> 
+<p class="text_type5 pad_le16"> ※ 유의사항 : 마티나 골드 라운지(면세구역 4층 GATE 249)는 환승 라운지에 해당되지 않습니다. 이용에 유의 부탁 드립니다. </p> </li> 
+</ul> </dd> </dl> <dl class="line_row"> <dt><span class="tit">이용 안내</span></dt> <dd> 
+<ul class="list_type2"> 
+<li> 아시아나항공으로 인천공항 도착 후 출국 시 이용하실 수 있습니다. <span class="text_type5 dis_block pad_le16">(국제선 24시간 내 환승 당일에 한하여 제공)</span> </li> 
+<li> 환승 라운지 입장 시 아시아나항공 탑승권을 제시해 주시기 바랍니다. <span class="text_type5 dis_block pad_le16">(인천공항 도착 편 및 출국 편 모두)</span> </li> 
+<li> 운영 시간 등 상세 내용은 라운지 사정에 따라 변경될 수 있습니다. </li> 
+</ul> </dd> </dl> </div> </div> 
+<div class="tab_cate" :class="{ on: tabs[&quot;tab-0&quot;] === 1 }" v-show="tabs[&quot;tab-0&quot;] === 1"> 
+<h4 class="hidden">환승 투어</h4> 
+<h4 class="mar_to0 mar_b20">환승 투어</h4> 
+<p class=""> 인천공항 환승 대기시간이 4시간 이상 ~ 24시간 이내의 경우 서울과 인천 인근 지역 무료 환승 투어를 이용하실 수 있습니다. </p> 
+<div class="mar_to20"> <button title="새 창 열림" class="btn_popup" type="button" @click.prevent="go(&quot;/C/KR/KO/travel/mbp/main?keyId=MBP_0000000000000053&quot;)">자세히 보기</button> </div> 
+<div class="mz_common_slick_frame img_all mar_to30"> 
+<ul class="mz_slick2 mz_slick_common slick-initialized slick-slider slick-dotted"> 
+<div class="slick-list draggable"><div class="slick-track" style="opacity: 1; width: 0px; transform: translate3d(0px, 0px, 0px);"><li class="slick-slide slick-current slick-active" data-slick-index="0" aria-hidden="false" style="width: 0px;" tabindex="0" role="tabpanel" id="slick-slide10" aria-describedby="slick-slide-control10"> 
+<div> <img alt="" :src="image(&quot;transit_tour1.jpg&quot;)"> </div> </li><li class="slick-slide" data-slick-index="1" aria-hidden="true" tabindex="-1" role="tabpanel" id="slick-slide11" aria-describedby="slick-slide-control11" style="width: 0px;"> 
+<div> <img alt="" :src="image(&quot;transit_tour2.jpg&quot;)"> </div> </li><li class="slick-slide" data-slick-index="2" aria-hidden="true" tabindex="-1" role="tabpanel" id="slick-slide12" aria-describedby="slick-slide-control12" style="width: 0px;"> 
+<div> <img alt="" :src="image(&quot;transit_tour3.jpg&quot;)"> </div> </li></div></div> 
+ 
+ 
+</ul> 
+<div class="mz_slick_button"> <a href="#" class="mz_slick_button-prev slick-arrow slick-disabled" role="button" aria-disabled="true" style="" @click.prevent=""><span class="hidden">이전 슬라이드</span></a> <a href="#" class="mz_slick_button-next slick-arrow" role="button" style="" aria-disabled="false" @click.prevent=""><span class="hidden">다음 슬라이드</span></a> </div> 
+<div class="mz_slick_dots"><ul class="slick-dots" style="" role="tablist"><li class="slick-active" role="presentation"><button type="button" role="tab" id="slick-slide-control10" aria-controls="slick-slide10" aria-label="1 of 3" tabindex="0" aria-selected="true"><span class="hidden">총 3개 중 1번째 슬라이드</span></button></li><li role="presentation"><button type="button" role="tab" id="slick-slide-control11" aria-controls="slick-slide11" aria-label="2 of 3" tabindex="-1"><span class="hidden">총 3개 중 2번째 슬라이드</span></button></li><li role="presentation"><button type="button" role="tab" id="slick-slide-control12" aria-controls="slick-slide12" aria-label="3 of 3" tabindex="-1"><span class="hidden">총 3개 중 3번째 슬라이드</span></button></li></ul></div> </div> 
+<div> <dl class="line_row"> <dt><span class="tit">이용 위치</span></dt> <dd> 
+<ul class="list_type2"> 
+<li>인천국제공항 제2여객터미널 1층 등록 데스크 <span class="text_type5 dis_block pad_le10">- 위치 : 입국 수속 후 일반 구역 1층 Gate 5번 게이트 인근, 데스크번호 12</span> </li> 
+</ul> </dd> </dl> <dl class="line_row"> <dt><span class="tit">이용 안내</span></dt> <dd> 
+<ul class="list_type2"> 
+<li> 모든 프로그램은 선착순으로 제공되며 사전 예약을 권장합니다. <span class="text_type5 dis_block pad_le16">(잔여석이 있을 경우 당일 신청 가능)</span> </li> 
+<li> 대한민국 입국을 위한 K-ETA 허가 또는 대한민국 비자 발급 필요합니다. </li> 
+<li> 관광버스 이용, 전문 가이드 서비스를 제외한 입장료, 식사 등의 지출 비용은 본인 부담입니다. </li> 
+<li> 한국 법무부는 1회 한국 방문 시 2회의 입국을 허용하지 않습니다. </li> 
+<li> 이용 가능 시간 : 07:00~18:00 (한국시간 기준) </li> 
+<li> 환승 투어 운영사 사정에 따라 일부 내용이 변경될 수 있습니다. </li> 
+</ul> </dd> </dl> <dl class="line_row"> <dt><span class="tit">문의</span></dt> <dd> 
+<ul class="list_type2"> 
+<li> +82-32-741-3140 (문의 가능 시간 07:00~18:00) </li> 
+<li> transferinfodesk@gmail.com </li> 
+</ul> </dd> </dl> </div> </div> 
+<div class="tab_cate" :class="{ on: tabs[&quot;tab-0&quot;] === 2 }" v-show="tabs[&quot;tab-0&quot;] === 2"> 
+<h4 class="hidden">K-Stopover</h4> 
+<h4 class="mar_to0 mar_b20">K-Stopover</h4> 
+<p class=""> 인천공항에서 환승하시는 동안 아름다운 한국을 경험하실 수 있습니다.<br> 72시간 이내 인천공항 환승객께서는 숙박을 포함한 교통, 투어, 환승 라운지, 쇼핑 바우처,  여행자 보험 등이 포함된 특별한 단기 체류(Stopover) 상품을 합리적인 가격으로 이용하실 수 있습니다. </p> 
+<div class="mar_to20"> <button title="새 창 열림" class="btn_popup" type="button" @click.prevent="go(&quot;/C/KR/KO/travel/mbp/main?keyId=MBP_0000000000000053&quot;)">자세히 보기</button> </div> 
+<div class="mz_common_slick_frame img_all mar_to30"> 
+<ul class="mz_slick3 mz_slick_common slick-initialized slick-slider slick-dotted"> 
+<div class="slick-list draggable"><div class="slick-track" style="opacity: 1; width: 0px; transform: translate3d(0px, 0px, 0px);"><li class="slick-slide slick-current slick-active" data-slick-index="0" aria-hidden="false" style="width: 0px;" tabindex="0" role="tabpanel" id="slick-slide20" aria-describedby="slick-slide-control20"> 
+<div> <img alt="" :src="image(&quot;k_Stopover1.jpg&quot;)"> </div> </li><li class="slick-slide" data-slick-index="1" aria-hidden="true" tabindex="-1" role="tabpanel" id="slick-slide21" aria-describedby="slick-slide-control21" style="width: 0px;"> 
+<div> <img alt="" :src="image(&quot;k_Stopover2.jpg&quot;)"> </div> </li></div></div> 
+ 
+</ul> 
+<div class="mz_slick_button"> <a href="#" class="mz_slick_button-prev slick-arrow slick-disabled" role="button" aria-disabled="true" style="" @click.prevent=""><span class="hidden">이전 슬라이드</span></a> <a href="#" class="mz_slick_button-next slick-arrow" role="button" style="" aria-disabled="false" @click.prevent=""><span class="hidden">다음 슬라이드</span></a> </div> 
+<div class="mz_slick_dots"><ul class="slick-dots" style="" role="tablist"><li class="slick-active" role="presentation"><button type="button" role="tab" id="slick-slide-control20" aria-controls="slick-slide20" aria-label="1 of 2" tabindex="0" aria-selected="true"><span class="hidden">총 2개 중 1번째 슬라이드</span></button></li><li role="presentation"><button type="button" role="tab" id="slick-slide-control21" aria-controls="slick-slide21" aria-label="2 of 2" tabindex="-1"><span class="hidden">총 2개 중 2번째 슬라이드</span></button></li></ul></div> </div> 
+<div> <dl class="line_row"> <dt><span class="tit">이용 위치</span></dt> <dd> 
+<ul class="list_type2"> 
+<li>인천국제공항 제2여객터미널 1층 등록 데스크 <span class="text_type5 dis_block pad_le10">- 위치 : 입국 수속 후 일반 구역 1층 Gate 5번 게이트 인근, 데스크번호 12</span> </li> 
+</ul> </dd> </dl> <dl class="line_row"> <dt><span class="tit">이용 안내</span></dt> <dd> 
+<ul class="list_type2"> 
+<li> 72시간 이내 인천공항을 환승하시는 경우 D-3일 전 예약 후 이용하실 수 있습니다. </li> 
+<li> 대한민국 입국을 위한 K-ETA 허가 또는 비자 발급 필요합니다. </li> 
+<li> 숙박을 포함한 유료 상품으로 서울, 인천, 경기 및 지방 관광지를 체험할 수 있는 다양한 상품들이 준비되어있습니다. </li> 
+<li> 한국 법무부는 1회 한국 방문 시 2회의 입국을 허용하지 않습니다. </li> 
+<li> 이용 가능 시간 : 07:00~18:00 (한국시간 기준) </li> 
+<li> K-Stopover 운영사 사정에 따라 일부 내용이 변경될 수 있습니다. </li> 
+</ul> </dd> </dl> <dl class="line_row"> <dt><span class="tit">문의</span></dt> <dd> 
+<ul class="list_type2"> 
+<li> +82-32-743-5236 (문의 가능 시간 07:00~18:00) </li> 
+<li> transferinfodesk@gmail.com </li> 
+</ul> </dd> </dl> </div> </div> 
+<div class="tab_cate" :class="{ on: tabs[&quot;tab-0&quot;] === 3 }" v-show="tabs[&quot;tab-0&quot;] === 3"> 
+<h4 class="hidden">교통 요금 할인</h4> 
+<h4 class="mar_to0 mar_b20">교통 요금 할인</h4> 
+<p class=""> 아시아나항공을 이용하시는 고객께서는 인천공항과 서울 시내 간 교통 요금을 할인된 가격으로 이용하실 수 있습니다. </p> 
+<div class="mar_to20"> <button title="새 창 열림" class="btn_popup" type="button" @click.prevent="go(&quot;/C/KR/KO/travel/mbp/main?keyId=MBP_0000000000000053&quot;)">자세히 보기</button> </div> 
+<div class="mz_common_slick_frame img_all mar_to30"> 
+<ul class="mz_slick4 mz_slick_common slick-initialized slick-slider slick-dotted"> 
+<div class="slick-list draggable"><div class="slick-track" style="opacity: 1; width: 0px; transform: translate3d(0px, 0px, 0px);"><li class="slick-slide slick-current slick-active" data-slick-index="0" aria-hidden="false" style="width: 0px;" tabindex="0" role="tabpanel" id="slick-slide30" aria-describedby="slick-slide-control30"> 
+<div> <img alt="" :src="image(&quot;traffic_fare_discount1.jpg&quot;)"> </div> </li></div></div> 
+</ul> 
+<div class="mz_slick_button"> <a href="#" class="mz_slick_button-prev slick-arrow slick-hidden" role="button" aria-disabled="true" tabindex="-1" @click.prevent=""><span class="hidden">이전 슬라이드</span></a> <a href="#" class="mz_slick_button-next slick-arrow slick-hidden" role="button" aria-disabled="true" tabindex="-1" @click.prevent=""><span class="hidden">다음 슬라이드</span></a> </div> </div> 
+<div> <dl class="line_row"> <dt><span class="tit">이용 가능 교통</span></dt> <dd> 
+<ul class="list_type2"> 
+<li> 공항철도 AREX (연락처 : +82-2-1599-7788) </li> 
+</ul> </dd> </dl> <dl class="line_row"> <dt><span class="tit">이용 안내</span></dt> <dd> 
+<ul class="list_type2"> 
+<li> 공항철도(AREX) 직통 열차 요금 9,500원 → 8,000원으로 할인되며, 홈페이지를 통한 사전 예약이 필요합니다. <a title="새 창 열림" class="btn_arrow" href="https://www.airportrailroad.com/rt/mrktnDisc.do?param1=JhnWYZF97sstVf0rtTjc50JOYsbZg2imM5KskP5iqS8%3D" target="_blank">바로가기</a> </li> 
+<li> 타 할인과의 중복 적용은 불가능합니다. </li> 
+</ul> </dd> </dl> </div> </div> 
+<div class="tab_cate" :class="{ on: tabs[&quot;tab-0&quot;] === 4 }" v-show="tabs[&quot;tab-0&quot;] === 4"> 
+<h4 class="hidden">환승 편의 시설</h4> 
+<h4 class="mar_to0 mar_b20">환승 편의 시설</h4> 
+<p class=""> 인천국제공항에는 전시, 체험, 휴식을 위한 다양한 환승 편의 시설이 준비되어 있습니다. <br> 또한 인천공항 환승 고객을 위한 시설 할인 쿠폰 및 쇼핑 바우처를 이용하시면 할인된 가격으로 안락한 휴식의 시간을 누리실 수 있습니다. </p> 
+<div class="mar_to20"> <button title="새 창 열림" class="btn_popup" type="button" @click.prevent="go(&quot;/C/KR/KO/travel/mbp/main?keyId=MBP_0000000000000053&quot;)">자세히 보기</button> </div> 
+<div class="mz_common_slick_frame img_all mar_to30"> 
+<ul class="mz_slick5 mz_slick_common slick-initialized slick-slider slick-dotted"> 
+<div class="slick-list draggable"><div class="slick-track" style="opacity: 1; width: 0px; transform: translate3d(0px, 0px, 0px);"><li class="slick-slide slick-current slick-active" data-slick-index="0" aria-hidden="false" style="width: 0px;" tabindex="0" role="tabpanel" id="slick-slide40" aria-describedby="slick-slide-control40"> 
+<div> <img alt="" :src="image(&quot;transfer_convenience_facilities1.jpg&quot;)"> </div> </li><li class="slick-slide" data-slick-index="1" aria-hidden="true" tabindex="-1" role="tabpanel" id="slick-slide41" aria-describedby="slick-slide-control41" style="width: 0px;"> 
+<div> <img alt="" :src="image(&quot;transfer_convenience_facilities2.jpg&quot;)"> </div> </li><li class="slick-slide" data-slick-index="2" aria-hidden="true" tabindex="-1" role="tabpanel" id="slick-slide42" aria-describedby="slick-slide-control42" style="width: 0px;"> 
+<div> <img alt="" :src="image(&quot;transfer_convenience_facilities3.jpg&quot;)"> </div> </li><li class="slick-slide" data-slick-index="3" aria-hidden="true" tabindex="-1" role="tabpanel" id="slick-slide43" aria-describedby="slick-slide-control43" style="width: 0px;"> 
+<div> <img alt="" :src="image(&quot;transfer_convenience_facilities4.jpg&quot;)"> </div> </li><li class="slick-slide" data-slick-index="4" aria-hidden="true" tabindex="-1" role="tabpanel" id="slick-slide44" aria-describedby="slick-slide-control44" style="width: 0px;"> 
+<div> <img alt="" :src="image(&quot;transfer_convenience_facilities5.jpg&quot;)"> </div> </li></div></div> 
+ 
+ 
+ 
+ 
+</ul> 
+<div class="mz_slick_button"> <a href="#" class="mz_slick_button-prev slick-arrow slick-disabled" role="button" aria-disabled="true" style="" @click.prevent=""><span class="hidden">이전 슬라이드</span></a> <a href="#" class="mz_slick_button-next slick-arrow" role="button" style="" aria-disabled="false" @click.prevent=""><span class="hidden">다음 슬라이드</span></a> </div> 
+<div class="mz_slick_dots"><ul class="slick-dots" style="" role="tablist"><li class="slick-active" role="presentation"><button type="button" role="tab" id="slick-slide-control40" aria-controls="slick-slide40" aria-label="1 of 5" tabindex="0" aria-selected="true"><span class="hidden">총 5개 중 1번째 슬라이드</span></button></li><li role="presentation"><button type="button" role="tab" id="slick-slide-control41" aria-controls="slick-slide41" aria-label="2 of 5" tabindex="-1"><span class="hidden">총 5개 중 2번째 슬라이드</span></button></li><li role="presentation"><button type="button" role="tab" id="slick-slide-control42" aria-controls="slick-slide42" aria-label="3 of 5" tabindex="-1"><span class="hidden">총 5개 중 3번째 슬라이드</span></button></li><li role="presentation"><button type="button" role="tab" id="slick-slide-control43" aria-controls="slick-slide43" aria-label="4 of 5" tabindex="-1"><span class="hidden">총 5개 중 4번째 슬라이드</span></button></li><li role="presentation"><button type="button" role="tab" id="slick-slide-control44" aria-controls="slick-slide44" aria-label="5 of 5" tabindex="-1"><span class="hidden">총 5개 중 5번째 슬라이드</span></button></li></ul></div> </div> 
+<div> <dl class="line_row"> <dt><span class="tit">이용 안내</span></dt> <dd> 
+<ul class="list_type2"> 
+<li>환승 편의 시설 <span class="text_type5 dis_block pad_le10">- 케이컬쳐존, 전시 및 체험, 환승 호텔, 액티비티, 면세점, 스낵, 휴게 공간,  샤워룸, 스킨케어, 키즈존, 인터넷존 등</span> </li> 
+<li>시설 할인 쿠폰 및 쇼핑 바우처 <span class="text_type5 dis_block pad_le10">- 인천국제공항 제2여객터미널 면세 구역 내 안내데스크에서 수령 가능</span> </li> 
+</ul> </dd> </dl> </div> </div> </div> </div>
+</AppOriginalGuide>
+</template>

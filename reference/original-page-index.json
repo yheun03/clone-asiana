@@ -1,0 +1,604 @@
+[
+  {
+    "index": 3,
+    "slug": "credit-cards",
+    "source": "https://flyasiana.com/C/KR/KO/booking/creditcard",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/booking/creditcard"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 4,
+    "slug": "ticket-information",
+    "source": "https://flyasiana.com/C/KR/KO/contents/ticket-information",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/ticket-information"
+    ],
+    "tabs": [
+      "항공권 변경 및 환불",
+      "온라인 예약",
+      "전화 예약"
+    ],
+    "ready": false
+  },
+  {
+    "index": 5,
+    "slug": "fares",
+    "source": "https://flyasiana.com/C/KR/KO/contents/fares-domestic-flights",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/fares-domestic-flights"
+    ],
+    "tabs": [
+      "국내선",
+      "국제선"
+    ],
+    "ready": false
+  },
+  {
+    "index": 11,
+    "slug": "routes",
+    "source": "https://flyasiana.com/C/KR/KO/booking/route",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/booking/route"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 12,
+    "slug": "destinations",
+    "source": "https://flyasiana.com/C/KR/KO/booking/travel/main",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/booking/travel/main"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 13,
+    "slug": "cabin-diary",
+    "source": "https://flyasiana.com/C/KR/KO/booking/travel/cabin-crew-diary",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/booking/travel/cabin-crew-diary"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 14,
+    "slug": "online-check-in",
+    "source": "https://flyasiana.com/C/KR/KO/contents/online-check-in",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/online-check-in"
+    ],
+    "tabs": [
+      "온라인 체크인",
+      "오토체크인"
+    ],
+    "ready": false
+  },
+  {
+    "index": 15,
+    "slug": "airport-check-in",
+    "source": "https://flyasiana.com/C/KR/KO/contents/kiosk-self-check-in",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/kiosk-self-check-in"
+    ],
+    "tabs": [
+      "키오스크 셀프 체크인",
+      "셀프백드랍",
+      "공항 카운터 체크인",
+      "도심 공항 체크인",
+      "국내/국제 연계",
+      "공동운항편 안내"
+    ],
+    "ready": false
+  },
+  {
+    "index": 16,
+    "slug": "exit-seat",
+    "source": "https://flyasiana.com/C/KR/KO/contents/exit-check-in",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/exit-check-in"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 17,
+    "slug": "paid-seats",
+    "source": "https://flyasiana.com/C/KR/KO/contents/early-seat-assignment",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/early-seat-assignment"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 18,
+    "slug": "advance-seats",
+    "source": "https://flyasiana.com/C/KR/KO/contents/advance-seat-assignment",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/advance-seat-assignment"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 19,
+    "slug": "baggage-guide",
+    "source": "https://flyasiana.com/C/KR/KO/contents/user-guide",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/user-guide"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 20,
+    "slug": "checked-baggage",
+    "source": "https://flyasiana.com/C/KR/KO/contents/free-baggage",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/free-baggage"
+    ],
+    "tabs": [
+      "무료 수하물",
+      "초과 수하물",
+      "공동운항 수하물",
+      "특수 수하물",
+      "환승 수하물"
+    ],
+    "ready": false
+  },
+  {
+    "index": 21,
+    "slug": "cabin-baggage",
+    "source": "https://flyasiana.com/C/KR/KO/contents/carry-on-baggage",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/carry-on-baggage"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 23,
+    "slug": "restricted-items",
+    "source": "https://flyasiana.com/C/KR/KO/contents/restricted-transport-items",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/restricted-transport-items"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 24,
+    "slug": "baggage-compensation",
+    "source": "https://flyasiana.com/C/KR/KO/contents/baggage-compensation-liability",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/baggage-compensation-liability"
+    ],
+    "tabs": [
+      "수하물 보상 책임",
+      "수하물 보상 기준"
+    ],
+    "ready": false
+  },
+  {
+    "index": 25,
+    "slug": "special-assistance",
+    "source": "https://flyasiana.com/C/KR/KO/contents/disabled-passenger",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/disabled-passenger"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 26,
+    "slug": "elderly-passenger",
+    "source": "https://flyasiana.com/C/KR/KO/contents/elderly-passenger",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/elderly-passenger"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 27,
+    "slug": "pregnant-passenger",
+    "source": "https://flyasiana.com/C/KR/KO/contents/pregnant-passenger",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/pregnant-passenger"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 28,
+    "slug": "traveling-with-minors",
+    "source": "https://flyasiana.com/C/KR/KO/contents/traveling-with-minors",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/traveling-with-minors"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 29,
+    "slug": "unaccompanied-minor",
+    "source": "https://flyasiana.com/C/KR/KO/contents/unaccompanied-minor",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/unaccompanied-minor"
+    ],
+    "tabs": [
+      "혼자 여행하는 어린이",
+      "혼자 여행하는 청소년"
+    ],
+    "ready": false
+  },
+  {
+    "index": 30,
+    "slug": "pets",
+    "source": "https://flyasiana.com/C/KR/KO/contents/traveling-with-pets",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/traveling-with-pets"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 31,
+    "slug": "medical-assistance",
+    "source": "https://flyasiana.com/C/KR/KO/contents/medical-assistance-guide",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/medical-assistance-guide"
+    ],
+    "tabs": [
+      "의료 도움 안내",
+      "서비스 및 의료 장비"
+    ],
+    "ready": false
+  },
+  {
+    "index": 32,
+    "slug": "immigration",
+    "source": "https://flyasiana.com/C/KR/KO/contents/immigration-regulations",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/immigration-regulations"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 33,
+    "slug": "declarations",
+    "source": "https://flyasiana.com/C/KR/KO/ready/immgrtn",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/ready/immgrtn"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 34,
+    "slug": "airport",
+    "source": "https://flyasiana.com/C/KR/KO/travel/airport",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/travel/airport"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 35,
+    "slug": "boarding-procedure",
+    "source": "https://flyasiana.com/C/KR/KO/contents/check-in-procedure-domestic-flights",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/check-in-procedure-domestic-flights"
+    ],
+    "tabs": [
+      "국내선",
+      "국제선"
+    ],
+    "ready": false
+  },
+  {
+    "index": 36,
+    "slug": "lounge",
+    "source": "https://flyasiana.com/C/KR/KO/travel/airport/lounge",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/travel/airport/lounge"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 37,
+    "slug": "incheon-transit",
+    "source": "https://flyasiana.com/C/KR/KO/contents/incheon-transit",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/incheon-transit"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 38,
+    "slug": "coatroom",
+    "source": "https://flyasiana.com/C/KR/KO/contents/coatroom-service",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/coatroom-service"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 39,
+    "slug": "cabin-classes",
+    "source": "https://flyasiana.com/C/KR/KO/contents/class-information",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/class-information"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 40,
+    "slug": "meals",
+    "source": "https://flyasiana.com/C/KR/KO/contents/in-flight-meals-business-class",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/in-flight-meals-business-class"
+    ],
+    "tabs": [
+      "비즈니스",
+      "이코노미",
+      "특별 기내식"
+    ],
+    "ready": false
+  },
+  {
+    "index": 41,
+    "slug": "service-order",
+    "source": "https://flyasiana.com/C/KR/KO/contents/order-in-flight-service",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/order-in-flight-service"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 42,
+    "slug": "lost-property",
+    "source": "https://flyasiana.com/C/KR/KO/travel/cabin/lost-lookup/list",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/travel/cabin/lost-lookup/list"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 43,
+    "slug": "entertainment",
+    "source": "https://flyasiana.com/C/KR/KO/contents/contents",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/contents"
+    ],
+    "tabs": [
+      "콘텐츠 안내",
+      "이용방법 안내"
+    ],
+    "ready": false
+  },
+  {
+    "index": 44,
+    "slug": "cabin-etiquette",
+    "source": "https://flyasiana.com/C/KR/KO/contents/in-flight-health",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/in-flight-health"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 45,
+    "slug": "duty-free",
+    "source": "https://flyasiana.com/C/KR/KO/contents/in-flight-duty-free-shop",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/in-flight-duty-free-shop"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 46,
+    "slug": "starlink-wifi",
+    "source": "https://flyasiana.com/C/KR/KO/contents/inflight-wi-fi",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/inflight-wi-fi"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 47,
+    "slug": "a380-800",
+    "source": "https://flyasiana.com/C/KR/KO/contents/a380-800",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/a380-800"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 48,
+    "slug": "a350-900",
+    "source": "https://flyasiana.com/C/KR/KO/contents/a350-900",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/a350-900"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 49,
+    "slug": "b777-200er",
+    "source": "https://flyasiana.com/C/KR/KO/contents/b777-200er",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/b777-200er"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 50,
+    "slug": "a330-300",
+    "source": "https://flyasiana.com/C/KR/KO/contents/a330-300",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/a330-300"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 51,
+    "slug": "a321-neo",
+    "source": "https://flyasiana.com/C/KR/KO/contents/a321-neo",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/a321-neo"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 52,
+    "slug": "a321-200",
+    "source": "https://flyasiana.com/C/KR/KO/contents/a321-100-200",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/a321-100-200"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 53,
+    "slug": "business-suite",
+    "source": "https://flyasiana.com/C/KR/KO/contents/business-suite-a380-800",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/business-suite-a380-800"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 54,
+    "slug": "extra-legroom",
+    "source": "https://flyasiana.com/C/KR/KO/contents/advanced-reservation-for-preferred-seating",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/advanced-reservation-for-preferred-seating"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 55,
+    "slug": "duo-seat",
+    "source": "https://flyasiana.com/C/KR/KO/contents/duo-seat",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/duo-seat"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 56,
+    "slug": "front-zone",
+    "source": "https://flyasiana.com/C/KR/KO/contents/front-zone",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/front-zone"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 57,
+    "slug": "upgrade-standby",
+    "source": "https://flyasiana.com/C/KR/KO/contents/upgrade-standby",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/upgrade-standby"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 58,
+    "slug": "cabin-wifi",
+    "source": "https://flyasiana.com/C/KR/KO/contents/cabin-wi-fi",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/cabin-wi-fi"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 59,
+    "slug": "paid-assistance",
+    "source": "https://flyasiana.com/C/KR/KO/contents/passengers-with-special-requirements",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/passengers-with-special-requirements"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 60,
+    "slug": "magic-pass",
+    "source": "https://flyasiana.com/C/KR/KO/travel/mbp/main",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/travel/mbp/main"
+    ],
+    "tabs": [],
+    "ready": true
+  },
+  {
+    "index": 61,
+    "slug": "membership",
+    "source": "https://flyasiana.com/C/KR/KO/contents/membership-system-registration",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/membership-system-registration"
+    ],
+    "tabs": [
+      "회원제도/가입",
+      "우수회원 승급/자격 유지 기준",
+      "우수회원 등급별 혜택",
+      "우수회원 자격 유지기간",
+      "스타얼라이언스 회원안내",
+      "가족 마일리지 합산 및 마일리지 양도"
+    ],
+    "ready": false
+  },
+  {
+    "index": 62,
+    "slug": "special-programs",
+    "source": "https://flyasiana.com/C/KR/KO/contents/newsletter",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/newsletter"
+    ],
+    "tabs": [
+      "뉴스레터",
+      "한사랑회원"
+    ],
+    "ready": false
+  },
+  {
+    "index": 63,
+    "slug": "find-mileage",
+    "source": "https://flyasiana.com/C/KR/KO/contents/merge-member",
+    "variants": [
+      "https://flyasiana.com/C/KR/KO/contents/merge-member"
+    ],
+    "tabs": [],
+    "ready": true
+  }
+]
