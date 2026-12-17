@@ -441,6 +441,7 @@ const popup = ref('')
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
           ><span class="hidden">닫기</span></a
         >
