@@ -76,10 +76,10 @@ function go(target: string) {
             :class="{ on: selected['tab-0'] === 0 }"
           >
             <a
-              title="선택됨"
               style="height: 63px"
               href="#"
               :aria-selected="selected['tab-0'] === 0"
+              :title="selected['tab-0'] === 0 ? '선택됨' : undefined"
               @click.prevent="selected['tab-0'] = 0"
               >온라인 사전 구매 가격 (5% 할인)</a
             >
@@ -93,6 +93,7 @@ function go(target: string) {
               style="height: 63px"
               href="#"
               :aria-selected="selected['tab-0'] === 1"
+              :title="selected['tab-0'] === 1 ? '선택됨' : undefined"
               @click.prevent="selected['tab-0'] = 1"
               >기본가격</a
             >
