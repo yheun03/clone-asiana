@@ -42,7 +42,6 @@ async function complete() {
   >
     <AppJourneySummary />
     <div class="page-width">
-      <AppBookingSteps :current="3" />
       <h1 class="reservation-page__title">예약 확인 및 결제</h1>
       <template v-if="ready">
         <p class="reservation-page__description">
