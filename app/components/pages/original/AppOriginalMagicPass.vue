@@ -3,6 +3,27 @@ import type { GuidePage } from '~/types/guide'
 import { image } from '~/constants/assets'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
+const country = ref('KR')
+const category = ref('ALL')
+const bannerVisible = ref(true)
+const hideBannerToday = ref(false)
+const hiddenBannerDay = useCookie<string>('asiana_demo_magic_banner_hidden', {
+  maxAge: 86400,
+  sameSite: 'lax',
+})
+onMounted(() => {
+  bannerVisible.value =
+    hiddenBannerDay.value !== new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' })
+})
+function closeBanner() {
+  if (hideBannerToday.value)
+    hiddenBannerDay.value = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' })
+  bannerVisible.value = false
+}
+function selectCountry(value: string) {
+  country.value = value
+  category.value = 'ALL'
+}
 </script>
 
 <template>
@@ -14,9 +35,14 @@ const popup = ref('')
   >
     <div
       class="magic_boarding_pass"
-      style="background-image: url(/assets/original/20d9b685251026e86e4c.png)"
+      :style="{
+        backgroundImage: `url(${image('https://flyasiana.com/C/pc/image/sub/bg_magic_boarding_pass_visual.png')})`,
+      }"
     >
-      <div class="list_banner">
+      <div
+        v-if="bannerVisible"
+        class="list_banner"
+      >
         <div class="inner">
           <div class="img_box">
             <a
@@ -38,6 +64,7 @@ const popup = ref('')
           <div class="checkbox_wrap">
             <input
               id="banner_chk1"
+              v-model="hideBannerToday"
               type="checkbox"
               autocomplete="off"
             />
@@ -46,7 +73,7 @@ const popup = ref('')
           <a
             class="banner_close white"
             href="#"
-            @click.prevent=""
+            @click.prevent="closeBanner"
             ><span class="hidden">이벤트영역 닫기</span></a
           >
         </div>
@@ -95,44 +122,70 @@ const popup = ref('')
             >
               <li
                 id="KR"
-                class="on"
+                :class="{ on: country === 'KR' }"
               >
                 <a
                   href="#KR"
-                  title="선택됨"
+                  :aria-selected="country === 'KR'"
+                  :title="country === 'KR' ? '선택됨' : undefined"
                   style="height: 63px"
+                  @click.prevent="selectCountry('KR')"
                   ><span>한국</span></a
                 >
               </li>
 
-              <li id="NA">
+              <li
+                id="NA"
+                :class="{ on: country === 'NA' }"
+              >
                 <a
                   href="#NA"
+                  :aria-selected="country === 'NA'"
+                  :title="country === 'NA' ? '선택됨' : undefined"
                   style="height: 63px"
+                  @click.prevent="selectCountry('NA')"
                   ><span>동북아시아</span></a
                 >
               </li>
 
-              <li id="EA">
+              <li
+                id="EA"
+                :class="{ on: country === 'EA' }"
+              >
                 <a
                   href="#EA"
+                  :aria-selected="country === 'EA'"
+                  :title="country === 'EA' ? '선택됨' : undefined"
                   style="height: 63px"
+                  @click.prevent="selectCountry('EA')"
                   ><span>동남아시아</span></a
                 >
               </li>
 
-              <li id="US">
+              <li
+                id="US"
+                :class="{ on: country === 'US' }"
+              >
                 <a
                   href="#US"
+                  :aria-selected="country === 'US'"
+                  :title="country === 'US' ? '선택됨' : undefined"
                   style="height: 63px"
+                  @click.prevent="selectCountry('US')"
                   ><span>미주</span></a
                 >
               </li>
 
-              <li id="EU">
+              <li
+                id="EU"
+                :class="{ on: country === 'EU' }"
+              >
                 <a
                   href="#EU"
+                  :aria-selected="country === 'EU'"
+                  :title="country === 'EU' ? '선택됨' : undefined"
                   style="height: 63px"
+                  @click.prevent="selectCountry('EU')"
                   ><span>유럽</span></a
                 >
               </li>
@@ -161,101 +214,126 @@ const popup = ref('')
                           <ul class="_search-job">
                             <li
                               id="ALL"
-                              class="on"
+                              :class="{ on: category === 'ALL' }"
                               data-filter="*"
                             >
                               <a
-                                title="선택됨"
                                 href="#"
-                                @click.prevent=""
+                                :aria-selected="category === 'ALL'"
+                                :title="category === 'ALL' ? '선택됨' : undefined"
+                                @click.prevent="category = 'ALL'"
                                 ><span>전체</span></a
                               >
                             </li>
 
                             <li
                               id="TOUR"
+                              :class="{ on: category === 'TOUR' }"
                               data-filter=".TOUR"
                             >
                               <a
                                 href="#"
-                                @click.prevent=""
+                                :aria-selected="category === 'TOUR'"
+                                :title="category === 'TOUR' ? '선택됨' : undefined"
+                                @click.prevent="category = 'TOUR'"
                                 ><span>관광</span></a
                               >
                             </li>
 
                             <li
                               id="HOTEL"
+                              :class="{ on: category === 'HOTEL' }"
                               data-filter=".HOTEL"
                             >
                               <a
                                 href="#"
-                                @click.prevent=""
+                                :aria-selected="category === 'HOTEL'"
+                                :title="category === 'HOTEL' ? '선택됨' : undefined"
+                                @click.prevent="category = 'HOTEL'"
                                 ><span>호텔</span></a
                               >
                             </li>
 
                             <li
                               id="RESTAURANT"
+                              :class="{ on: category === 'RESTAURANT' }"
                               data-filter=".RESTAURANT"
                             >
                               <a
                                 href="#"
-                                @click.prevent=""
+                                :aria-selected="category === 'RESTAURANT'"
+                                :title="category === 'RESTAURANT' ? '선택됨' : undefined"
+                                @click.prevent="category = 'RESTAURANT'"
                                 ><span>음식점</span></a
                               >
                             </li>
 
                             <li
                               id="TRANSPORATION"
+                              :class="{ on: category === 'TRANSPORATION' }"
                               data-filter=".TRANSPORATION"
                             >
                               <a
                                 href="#"
-                                @click.prevent=""
+                                :aria-selected="category === 'TRANSPORATION'"
+                                :title="category === 'TRANSPORATION' ? '선택됨' : undefined"
+                                @click.prevent="category = 'TRANSPORATION'"
                                 ><span>교통</span></a
                               >
                             </li>
 
                             <li
                               id="SHOPPING"
+                              :class="{ on: category === 'SHOPPING' }"
                               data-filter=".SHOPPING"
                             >
                               <a
                                 href="#"
-                                @click.prevent=""
+                                :aria-selected="category === 'SHOPPING'"
+                                :title="category === 'SHOPPING' ? '선택됨' : undefined"
+                                @click.prevent="category = 'SHOPPING'"
                                 ><span>쇼핑</span></a
                               >
                             </li>
 
                             <li
                               id="THEATER"
+                              :class="{ on: category === 'THEATER' }"
                               data-filter=".THEATER"
                             >
                               <a
                                 href="#"
-                                @click.prevent=""
+                                :aria-selected="category === 'THEATER'"
+                                :title="category === 'THEATER' ? '선택됨' : undefined"
+                                @click.prevent="category = 'THEATER'"
                                 ><span>공연</span></a
                               >
                             </li>
 
                             <li
                               id="EXHIBITION"
+                              :class="{ on: category === 'EXHIBITION' }"
                               data-filter=".EXHIBITION"
                             >
                               <a
                                 href="#"
-                                @click.prevent=""
+                                :aria-selected="category === 'EXHIBITION'"
+                                :title="category === 'EXHIBITION' ? '선택됨' : undefined"
+                                @click.prevent="category = 'EXHIBITION'"
                                 ><span>전시</span></a
                               >
                             </li>
 
                             <li
                               id="ETC"
+                              :class="{ on: category === 'ETC' }"
                               data-filter=".ETC"
                             >
                               <a
                                 href="#"
-                                @click.prevent=""
+                                :aria-selected="category === 'ETC'"
+                                :title="category === 'ETC' ? '선택됨' : undefined"
+                                @click.prevent="category = 'ETC'"
                                 ><span>기타</span></a
                               >
                             </li>
@@ -410,6 +488,7 @@ const popup = ref('')
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
           ><span class="hidden">닫기</span></a
         >
@@ -494,6 +573,7 @@ const popup = ref('')
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
           ><span class="hidden">닫기</span></a
         >
@@ -579,6 +659,7 @@ const popup = ref('')
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
           ><span class="hidden">닫기</span></a
         >
@@ -785,6 +866,7 @@ const popup = ref('')
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
           ><span class="hidden">닫기</span></a
         >
