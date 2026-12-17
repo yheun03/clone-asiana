@@ -5,9 +5,6 @@ defineProps<{ page: GuidePage }>()
 const popup = ref('')
 const route = useRoute()
 const activeTab = computed(() => Math.max(0, Math.min(2, Number(route.query.tab) || 0)))
-function selectTab(index: number) {
-  navigateTo({ path: route.path, query: index ? { tab: index } : {} })
-}
 function go(target: string) {
   const to = sourceRoute(target)
   navigateTo(to, { external: /^https?:/.test(to) })
@@ -33,10 +30,9 @@ function go(target: string) {
           >
             <NuxtLink
               class="loading-open"
-              title="선택됨"
               :aria-selected="activeTab === 0"
               to="/guide/missing-mileage"
-              @click.prevent="selectTab(0)"
+              :title="activeTab === 0 ? '선택됨' : undefined"
               ><span>아시아나항공</span></NuxtLink
             >
           </li>
@@ -49,7 +45,7 @@ function go(target: string) {
               class="loading-open"
               :aria-selected="activeTab === 1"
               to="/guide/missing-mileage?tab=1"
-              @click.prevent="selectTab(1)"
+              :title="activeTab === 1 ? '선택됨' : undefined"
               ><span>대한항공 공동운항</span></NuxtLink
             >
           </li>
@@ -62,7 +58,7 @@ function go(target: string) {
               class="loading-open"
               :aria-selected="activeTab === 2"
               to="/guide/missing-mileage?tab=2"
-              @click.prevent="selectTab(2)"
+              :title="activeTab === 2 ? '선택됨' : undefined"
               ><span>스타얼라이언스/제휴항공사</span></NuxtLink
             >
           </li>
@@ -460,6 +456,7 @@ function go(target: string) {
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
           ><span class="hidden">닫기</span></a
         >
