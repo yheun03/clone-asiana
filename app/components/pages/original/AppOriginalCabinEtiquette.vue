@@ -8,7 +8,7 @@ const selected = ref<Record<string, number>>({
   'faq-2': 0,
   'faq-3': 0,
   'faq-4': 0,
-  'faq-5': 0,
+  'faq-5': 1,
   'faq-6': 0,
 })
 </script>
@@ -44,7 +44,10 @@ const selected = ref<Record<string, number>>({
             href="#"
             :aria-expanded="Boolean(selected['faq-0'])"
             @click.prevent="selected['faq-0'] = selected['faq-0'] ? 0 : 1"
-            >낮은 습도/건조한 기내 <span class="btn_faq_toggle">내용 펼치기</span></a
+            >낮은 습도/건조한 기내
+            <span class="btn_faq_toggle">{{
+              selected['faq-0'] ? '내용 접기' : '내용 펼치기'
+            }}</span></a
           >
         </p>
         <div
@@ -78,7 +81,10 @@ const selected = ref<Record<string, number>>({
             href="#"
             :aria-expanded="Boolean(selected['faq-1'])"
             @click.prevent="selected['faq-1'] = selected['faq-1'] ? 0 : 1"
-            >기압의 변화 <span class="btn_faq_toggle">내용 펼치기</span></a
+            >기압의 변화
+            <span class="btn_faq_toggle">{{
+              selected['faq-1'] ? '내용 접기' : '내용 펼치기'
+            }}</span></a
           >
         </p>
         <div
@@ -152,7 +158,10 @@ const selected = ref<Record<string, number>>({
             href="#"
             :aria-expanded="Boolean(selected['faq-2'])"
             @click.prevent="selected['faq-2'] = selected['faq-2'] ? 0 : 1"
-            >기체 요동/비행멀미 <span class="btn_faq_toggle">내용 펼치기</span></a
+            >기체 요동/비행멀미
+            <span class="btn_faq_toggle">{{
+              selected['faq-2'] ? '내용 접기' : '내용 펼치기'
+            }}</span></a
           >
         </p>
         <div
@@ -199,7 +208,10 @@ const selected = ref<Record<string, number>>({
             href="#"
             :aria-expanded="Boolean(selected['faq-3'])"
             @click.prevent="selected['faq-3'] = selected['faq-3'] ? 0 : 1"
-            >장시간의 부동자세 <span class="btn_faq_toggle">내용 펼치기</span></a
+            >장시간의 부동자세
+            <span class="btn_faq_toggle">{{
+              selected['faq-3'] ? '내용 접기' : '내용 펼치기'
+            }}</span></a
           >
         </p>
         <div
@@ -264,7 +276,10 @@ const selected = ref<Record<string, number>>({
             href="#"
             :aria-expanded="Boolean(selected['faq-4'])"
             @click.prevent="selected['faq-4'] = selected['faq-4'] ? 0 : 1"
-            >우주 방사선 <span class="btn_faq_toggle">내용 펼치기</span></a
+            >우주 방사선
+            <span class="btn_faq_toggle">{{
+              selected['faq-4'] ? '내용 접기' : '내용 펼치기'
+            }}</span></a
           >
         </p>
         <div
@@ -376,7 +391,7 @@ const selected = ref<Record<string, number>>({
         </div>
       </div>
       <div
-        class="faq_wrap on"
+        class="faq_wrap"
         :class="{ on: Boolean(selected['faq-5']) }"
       >
         <p class="acco_tit">
@@ -385,7 +400,10 @@ const selected = ref<Record<string, number>>({
             href="#"
             :aria-expanded="Boolean(selected['faq-5'])"
             @click.prevent="selected['faq-5'] = selected['faq-5'] ? 0 : 1"
-            >기내 에티켓 <span class="btn_faq_toggle">내용 펼치기</span></a
+            >기내 에티켓
+            <span class="btn_faq_toggle">{{
+              selected['faq-5'] ? '내용 접기' : '내용 펼치기'
+            }}</span></a
           >
         </p>
         <div
@@ -434,7 +452,10 @@ const selected = ref<Record<string, number>>({
             href="#"
             :aria-expanded="Boolean(selected['faq-6'])"
             @click.prevent="selected['faq-6'] = selected['faq-6'] ? 0 : 1"
-            >휴대용 전자기기 사용안내 <span class="btn_faq_toggle">내용 펼치기</span></a
+            >휴대용 전자기기 사용안내
+            <span class="btn_faq_toggle">{{
+              selected['faq-6'] ? '내용 접기' : '내용 펼치기'
+            }}</span></a
           >
         </p>
         <div
