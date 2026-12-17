@@ -5,12 +5,15 @@ import { sourceRoute } from '~/utils/source-route'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
 const selected = ref<Record<string, number>>({
-  'faq-0': 0,
+  'modal-before': 0,
+  'modal-use': 0,
+  'modal-password': 0,
+  'faq-0': 1,
   'faq-1': 0,
   'faq-2': 0,
   'faq-3': 0,
   'faq-4': 0,
-  'faq-5': 0,
+  'faq-5': 1,
   'faq-6': 0,
   'faq-7': 0,
   'faq-8': 0,
@@ -221,24 +224,31 @@ function showNotice() {
           <h4>마일리지 사용몰 이용방법</h4>
           <div class="tab_wrap3">
             <ul class="tab_head t2">
-              <li class="on">
+              <li :class="{ on: selected['modal-before'] === 0 }">
                 <a
-                  title="선택됨"
                   href="#"
-                  @click.prevent=""
+                  :aria-selected="selected['modal-before'] === 0"
+                  :title="selected['modal-before'] === 0 ? '선택됨' : undefined"
+                  @click.prevent="selected['modal-before'] = 0"
                   ><span>유의사항</span></a
                 >
               </li>
-              <li>
+              <li :class="{ on: selected['modal-before'] === 1 }">
                 <a
                   href="#"
-                  @click.prevent=""
+                  :aria-selected="selected['modal-before'] === 1"
+                  :title="selected['modal-before'] === 1 ? '선택됨' : undefined"
+                  @click.prevent="selected['modal-before'] = 1"
                   ><span>자주 찾으시는 질문(FAQ)</span></a
                 >
               </li>
             </ul>
             <div class="tab_content">
-              <div class="tab_cont on">
+              <div
+                v-show="selected['modal-before'] === 0"
+                class="tab_cont"
+                :class="{ on: selected['modal-before'] === 0 }"
+              >
                 <div
                   class="inner scroll_cont2"
                   tabindex="0"
@@ -342,11 +352,15 @@ function showNotice() {
                   </table>
                 </div>
               </div>
-              <div class="tab_cont">
+              <div
+                v-show="selected['modal-before'] === 1"
+                class="tab_cont"
+                :class="{ on: selected['modal-before'] === 1 }"
+              >
                 <div class="inner scroll_cont2">
                   <div class="faq_acco_wrap">
                     <div
-                      class="faq_wrap on"
+                      class="faq_wrap"
                       :class="{ on: Boolean(selected['faq-0']) }"
                     >
                       <p class="acco_tit">
@@ -357,7 +371,9 @@ function showNotice() {
                         >
                           <span class="txt_ques">Q</span>
                           적립한 아시아나 마일리지는 항공권을 제외하고는 어떻게 사용 할 수 있나요?
-                          <span class="btn_faq_toggle">내용 접기</span>
+                          <span class="btn_faq_toggle">{{
+                            selected['faq-0'] ? '내용 접기' : '내용 펼치기'
+                          }}</span>
                         </a>
                       </p>
                       <div
@@ -387,7 +403,9 @@ function showNotice() {
                         >
                           <span class="txt_ques">Q</span>
                           마일리지 사용몰에서 가족 마일리지를 합산하여 사용 할 수 있나요?
-                          <span class="btn_faq_toggle">내용 펼치기</span>
+                          <span class="btn_faq_toggle">{{
+                            selected['faq-1'] ? '내용 접기' : '내용 펼치기'
+                          }}</span>
                         </a>
                       </p>
                       <div
@@ -414,7 +432,9 @@ function showNotice() {
                         >
                           <span class="txt_ques">Q</span>
                           마일리지 사용한 결제(예약)내역은 어디서 확인하나요?
-                          <span class="btn_faq_toggle">내용 펼치기</span>
+                          <span class="btn_faq_toggle">{{
+                            selected['faq-2'] ? '내용 접기' : '내용 펼치기'
+                          }}</span>
                         </a>
                       </p>
                       <div
@@ -441,7 +461,9 @@ function showNotice() {
                         >
                           <span class="txt_ques">Q</span>
                           마일리지 사용몰 이용 후 취소했는데 어디서 확인 할 수 있나요?
-                          <span class="btn_faq_toggle">내용 펼치기</span>
+                          <span class="btn_faq_toggle">{{
+                            selected['faq-3'] ? '내용 접기' : '내용 펼치기'
+                          }}</span>
                         </a>
                       </p>
                       <div
@@ -468,7 +490,9 @@ function showNotice() {
                           <span class="txt_ques">Q</span>
                           마일리지 사용몰 내에서 마일지지가 부족한 경우 현금 또는 카드사용이
                           가능한가요 ?
-                          <span class="btn_faq_toggle">내용 펼치기</span>
+                          <span class="btn_faq_toggle">{{
+                            selected['faq-4'] ? '내용 접기' : '내용 펼치기'
+                          }}</span>
                         </a>
                       </p>
                       <div
@@ -491,6 +515,7 @@ function showNotice() {
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
           ><span class="hidden">닫기</span></a
         >
@@ -517,24 +542,31 @@ function showNotice() {
           <h4>마일리지 사용몰 이용방법</h4>
           <div class="tab_wrap3">
             <ul class="tab_head t2">
-              <li class="on">
+              <li :class="{ on: selected['modal-use'] === 0 }">
                 <a
-                  title="선택됨"
                   href="#"
-                  @click.prevent=""
+                  :aria-selected="selected['modal-use'] === 0"
+                  :title="selected['modal-use'] === 0 ? '선택됨' : undefined"
+                  @click.prevent="selected['modal-use'] = 0"
                   ><span>유의사항</span></a
                 >
               </li>
-              <li>
+              <li :class="{ on: selected['modal-use'] === 1 }">
                 <a
                   href="#"
-                  @click.prevent=""
+                  :aria-selected="selected['modal-use'] === 1"
+                  :title="selected['modal-use'] === 1 ? '선택됨' : undefined"
+                  @click.prevent="selected['modal-use'] = 1"
                   ><span>자주 찾으시는 질문(FAQ)</span></a
                 >
               </li>
             </ul>
             <div class="tab_content">
-              <div class="tab_cont on">
+              <div
+                v-show="selected['modal-use'] === 0"
+                class="tab_cont"
+                :class="{ on: selected['modal-use'] === 0 }"
+              >
                 <div
                   class="inner scroll_cont2"
                   tabindex="0"
@@ -625,11 +657,15 @@ function showNotice() {
                   </table>
                 </div>
               </div>
-              <div class="tab_cont">
+              <div
+                v-show="selected['modal-use'] === 1"
+                class="tab_cont"
+                :class="{ on: selected['modal-use'] === 1 }"
+              >
                 <div class="inner scroll_cont2">
                   <div class="faq_acco_wrap">
                     <div
-                      class="faq_wrap on"
+                      class="faq_wrap"
                       :class="{ on: Boolean(selected['faq-5']) }"
                     >
                       <p class="acco_tit">
@@ -640,7 +676,9 @@ function showNotice() {
                         >
                           <span class="txt_ques">Q</span>
                           적립한 아시아나 마일리지는 항공권을 제외하고는 어떻게 사용하나요?
-                          <span class="btn_faq_toggle">내용 접기</span>
+                          <span class="btn_faq_toggle">{{
+                            selected['faq-5'] ? '내용 접기' : '내용 펼치기'
+                          }}</span>
                         </a>
                       </p>
                       <div
@@ -668,7 +706,9 @@ function showNotice() {
                         >
                           <span class="txt_ques">Q</span>
                           마일리지 사용몰에서 가족 마일리지를 합산하여 사용할 수 있나요?
-                          <span class="btn_faq_toggle">내용 펼치기</span>
+                          <span class="btn_faq_toggle">{{
+                            selected['faq-6'] ? '내용 접기' : '내용 펼치기'
+                          }}</span>
                         </a>
                       </p>
                       <div
@@ -695,7 +735,9 @@ function showNotice() {
                         >
                           <span class="txt_ques">Q</span>
                           마일리지 사용하여 결제(예약)한 내역은 어디서 확인하나요?
-                          <span class="btn_faq_toggle">내용 펼치기</span>
+                          <span class="btn_faq_toggle">{{
+                            selected['faq-7'] ? '내용 접기' : '내용 펼치기'
+                          }}</span>
                         </a>
                       </p>
                       <div
@@ -722,7 +764,9 @@ function showNotice() {
                         >
                           <span class="txt_ques">Q</span>
                           마일리지 사용몰 이용 후 취소했는데 어디서 확인하나요?
-                          <span class="btn_faq_toggle">내용 펼치기</span>
+                          <span class="btn_faq_toggle">{{
+                            selected['faq-8'] ? '내용 접기' : '내용 펼치기'
+                          }}</span>
                         </a>
                       </p>
                       <div
@@ -749,7 +793,9 @@ function showNotice() {
                           <span class="txt_ques">Q</span>
                           마일리지 사용몰 내에서 마일리지가 부족한 경우 현금 또는 카드로 사용할 수
                           있나요?
-                          <span class="btn_faq_toggle">내용 펼치기</span>
+                          <span class="btn_faq_toggle">{{
+                            selected['faq-9'] ? '내용 접기' : '내용 펼치기'
+                          }}</span>
                         </a>
                       </p>
                       <div
@@ -775,7 +821,9 @@ function showNotice() {
                         >
                           <span class="txt_ques">Q</span>
                           마일리지 사용몰에서 동일 상품을 몇 개까지 구매할 수 있나요?
-                          <span class="btn_faq_toggle">내용 펼치기</span>
+                          <span class="btn_faq_toggle">{{
+                            selected['faq-10'] ? '내용 접기' : '내용 펼치기'
+                          }}</span>
                         </a>
                       </p>
                       <div
@@ -804,7 +852,9 @@ function showNotice() {
                             >마일리지 사용몰 개편 전, 아시아나항공 제휴사를 통해 주문한 주문(또는
                             예약) 변경 및 취소는 어디로 문의해야 하나요?</span
                           >
-                          <span class="btn_faq_toggle">내용 펼치기</span>
+                          <span class="btn_faq_toggle">{{
+                            selected['faq-11'] ? '내용 접기' : '내용 펼치기'
+                          }}</span>
                         </a>
                       </p>
                       <div
@@ -878,6 +928,7 @@ function showNotice() {
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
           ><span class="hidden">닫기</span></a
         >
@@ -913,27 +964,34 @@ function showNotice() {
             <div class="tab_wrap5">
               <div class="tab_head">
                 <ul>
-                  <li class="on">
+                  <li :class="{ on: selected['modal-password'] === 0 }">
                     <a
-                      title="선택됨"
                       style="height: 44px"
                       href="#"
-                      @click.prevent=""
+                      :aria-selected="selected['modal-password'] === 0"
+                      :title="selected['modal-password'] === 0 ? '선택됨' : undefined"
+                      @click.prevent="selected['modal-password'] = 0"
                       >PC</a
                     >
                   </li>
-                  <li>
+                  <li :class="{ on: selected['modal-password'] === 1 }">
                     <a
                       style="height: 44px"
                       href="#"
-                      @click.prevent=""
+                      :aria-selected="selected['modal-password'] === 1"
+                      :title="selected['modal-password'] === 1 ? '선택됨' : undefined"
+                      @click.prevent="selected['modal-password'] = 1"
                       >MOBILE</a
                     >
                   </li>
                 </ul>
               </div>
               <div class="tab_content">
-                <div class="tab_cont on">
+                <div
+                  v-show="selected['modal-password'] === 0"
+                  class="tab_cont"
+                  :class="{ on: selected['modal-password'] === 0 }"
+                >
                   <div class="inner">
                     <h4 class="hidden">PC</h4>
                     <div class="icon_row type01 bor_gray">
@@ -1043,7 +1101,11 @@ function showNotice() {
                     </div>
                   </div>
                 </div>
-                <div class="tab_cont">
+                <div
+                  v-show="selected['modal-password'] === 1"
+                  class="tab_cont"
+                  :class="{ on: selected['modal-password'] === 1 }"
+                >
                   <div class="inner">
                     <h4 class="hidden">MOBILE</h4>
                     <div class="icon_row type01 bor_gray">
@@ -1144,6 +1206,7 @@ function showNotice() {
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
           ><span class="hidden">닫기</span></a
         >
@@ -1335,6 +1398,7 @@ function showNotice() {
         <a
           class="dim_close"
           href="#"
+          aria-label="닫기"
           @click.prevent="popup = ''"
           ><span class="hidden">닫기</span></a
         >
