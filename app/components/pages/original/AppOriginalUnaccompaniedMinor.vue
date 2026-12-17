@@ -5,9 +5,6 @@ defineProps<{ page: GuidePage }>()
 const popup = ref('')
 const route = useRoute()
 const activeTab = computed(() => Math.max(0, Math.min(1, Number(route.query.tab) || 0)))
-function selectTab(index: number) {
-  navigateTo({ path: route.path, query: index ? { tab: index } : {} })
-}
 const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
 function go(target: string) {
   const to = sourceRoute(target)
@@ -34,11 +31,10 @@ function go(target: string) {
           >
             <NuxtLink
               class="loading-open"
-              title="선택됨"
               style="height: 63px"
               :aria-selected="activeTab === 0"
               to="/guide/unaccompanied-minor"
-              @click.prevent="selectTab(0)"
+              :title="activeTab === 0 ? '선택됨' : undefined"
               ><span>혼자 여행하는 어린이</span></NuxtLink
             >
           </li>
@@ -52,7 +48,7 @@ function go(target: string) {
               style="height: 63px"
               :aria-selected="activeTab === 1"
               to="/guide/unaccompanied-minor?tab=1"
-              @click.prevent="selectTab(1)"
+              :title="activeTab === 1 ? '선택됨' : undefined"
               ><span>혼자 여행하는 청소년</span></NuxtLink
             >
           </li>
@@ -146,10 +142,10 @@ function go(target: string) {
                   :class="{ on: selected['tab-0'] === 0 }"
                 >
                   <a
-                    title="선택됨"
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 0"
+                    :title="selected['tab-0'] === 0 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 0"
                     >서비스 신청방법 및 절차</a
                   >
@@ -162,6 +158,7 @@ function go(target: string) {
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 1"
+                    :title="selected['tab-0'] === 1 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 1"
                     >필리핀 UM 규정</a
                   >
@@ -174,6 +171,7 @@ function go(target: string) {
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 2"
+                    :title="selected['tab-0'] === 2 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 2"
                     >베트남 UM 규정</a
                   >
@@ -186,6 +184,7 @@ function go(target: string) {
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-0'] === 3"
+                    :title="selected['tab-0'] === 3 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-0'] = 3"
                     >몽골 UM 규정</a
                   >
@@ -515,10 +514,10 @@ function go(target: string) {
                   :class="{ on: selected['tab-1'] === 0 }"
                 >
                   <a
-                    title="선택됨"
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-1'] === 0"
+                    :title="selected['tab-1'] === 0 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-1'] = 0"
                     >서비스 신청방법 및 절차</a
                   >
@@ -531,6 +530,7 @@ function go(target: string) {
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-1'] === 1"
+                    :title="selected['tab-1'] === 1 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-1'] = 1"
                     >필리핀 규정</a
                   >
@@ -543,6 +543,7 @@ function go(target: string) {
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-1'] === 2"
+                    :title="selected['tab-1'] === 2 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-1'] = 2"
                     >베트남 규정</a
                   >
@@ -555,6 +556,7 @@ function go(target: string) {
                     style="height: 47px"
                     href="#"
                     :aria-selected="selected['tab-1'] === 3"
+                    :title="selected['tab-1'] === 3 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-1'] = 3"
                     >몽골 규정</a
                   >
