@@ -78,9 +78,9 @@ function go(target: string) {
             :class="{ on: selected['tab-0'] === 0 }"
           >
             <a
-              title="선택됨"
               href="#"
               :aria-selected="selected['tab-0'] === 0"
+              :title="selected['tab-0'] === 0 ? '선택됨' : undefined"
               @click.prevent="selected['tab-0'] = 0"
               >2026년 12월 16일 이전 출발하는 <br />
               항공편 구매 안내</a
@@ -94,6 +94,7 @@ function go(target: string) {
             <a
               href="#"
               :aria-selected="selected['tab-0'] === 1"
+              :title="selected['tab-0'] === 1 ? '선택됨' : undefined"
               @click.prevent="selected['tab-0'] = 1"
               >2026년 12월 17일부터 출발하는 <br />
               항공편 구매 안내</a
@@ -122,9 +123,9 @@ function go(target: string) {
                   :class="{ on: selected['tab-1'] === 0 }"
                 >
                   <a
-                    title="선택됨"
                     href="#"
                     :aria-selected="selected['tab-1'] === 0"
+                    :title="selected['tab-1'] === 0 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-1'] = 0"
                     >온라인 사전 구매 가격 (5% 할인)</a
                   >
@@ -137,6 +138,7 @@ function go(target: string) {
                   <a
                     href="#"
                     :aria-selected="selected['tab-1'] === 1"
+                    :title="selected['tab-1'] === 1 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-1'] = 1"
                     >기본가격</a
                   >
@@ -430,9 +432,9 @@ function go(target: string) {
                   :class="{ on: selected['tab-2'] === 0 }"
                 >
                   <a
-                    title="선택됨"
                     href="#"
                     :aria-selected="selected['tab-2'] === 0"
+                    :title="selected['tab-2'] === 0 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-2'] = 0"
                     >온라인 사전 구매 가격 (5% 할인)</a
                   >
@@ -445,6 +447,7 @@ function go(target: string) {
                   <a
                     href="#"
                     :aria-selected="selected['tab-2'] === 1"
+                    :title="selected['tab-2'] === 1 ? '선택됨' : undefined"
                     @click.prevent="selected['tab-2'] = 1"
                     >기본가격</a
                   >
