@@ -6,7 +6,7 @@ defineProps<{ page: GuidePage }>()
 const popup = ref('')
 const route = useRoute()
 const activeTab = computed(() => Math.max(0, Math.min(5, Number(route.query.tab) || 0)))
-const selected = ref<Record<string, number>>({ 'tab-0': 0 })
+const selected = ref<Record<string, number>>({ 'controls-0': 0, 'tab-0': 0 })
 function go(target: string) {
   const to = sourceRoute(target)
   navigateTo(to, { external: /^https?:/.test(to) })
@@ -136,12 +136,14 @@ function go(target: string) {
             </li>
           </ul>
           <div class="mar_to20 mar_b50">
-            <button
+            <a
               class="btn_down"
-              type="button"
+              href="https://flyasiana.com/C/KR/KO/common/file/download-static-file/files/club/membership_system/member_information/membership_system_subscription/KO/pdf/ACguide_kr"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               회원안내서 다운로드
-            </button>
+            </a>
             <button
               id="btn_asiana_rule"
               class="btn_popup"
@@ -2761,12 +2763,14 @@ function go(target: string) {
           <ul class="list_type10">
             <li class="li_btn_type">
               <span class="num">1)</span> <span>가족 마일리지 합산 제도 등록 신청서</span>
-              <button
+              <a
                 class="btn_down common_hideen1618 white mar_le15"
-                type="button"
+                href="https://flyasiana.com/C/KR/KO/common/file/download-url/9f86728b995649a2a41863bb0d380d80/1"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 양식 다운로드
-              </button>
+              </a>
             </li>
             <li><span class="num">2)</span> <span>가족관계 증빙서류</span></li>
           </ul>
@@ -2833,12 +2837,14 @@ function go(target: string) {
                   가족 마일리지 합산 제도<br />
                   등록 신청서 작성
                 </p>
-                <button
+                <a
                   class="btn_down common_hideen1618 mar_to15"
-                  type="button"
+                  href="https://flyasiana.com/C/KR/KO/common/file/download-url/9f86728b995649a2a41863bb0d380d80/1"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   양식 다운로드
-                </button>
+                </a>
               </li>
               <li>
                 <span class="label">02</span> <span class="icoset_m asianaclub ico_appl_02"></span>
@@ -2922,12 +2928,14 @@ function go(target: string) {
           <ul class="list_type10">
             <li class="li_btn_type">
               <span class="num">1)</span> <span>마일리지 항공권 양도 위임장</span>
-              <button
+              <a
                 class="btn_down common_hideen1618 white mar_le15"
-                type="button"
+                href="https://flyasiana.com/C/KR/KO/common/file/download-url/e4b40d17dae14596b1e11f684f5fd5a8/1"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 양식 다운로드
-              </button>
+              </a>
             </li>
             <li><span class="num">2)</span> <span>가족관계 증빙서류</span></li>
           </ul>
@@ -3170,25 +3178,49 @@ function go(target: string) {
           <h4>FAX/우편접수 안내</h4>
           <div class="tab_wrap3">
             <ul class="tab_head t4">
-              <li class="on">
+              <li :class="{ on: selected['controls-0'] === 0 }">
                 <a
-                  title="선택됨"
                   href="#"
+                  :aria-selected="selected['controls-0'] === 0"
+                  :title="selected['controls-0'] === 0 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-0'] = 0"
                   ><span>한국 지역</span></a
                 >
               </li>
-              <li>
-                <a href="#"><span>미주 지역</span></a>
+              <li :class="{ on: selected['controls-0'] === 1 }">
+                <a
+                  href="#"
+                  :aria-selected="selected['controls-0'] === 1"
+                  :title="selected['controls-0'] === 1 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-0'] = 1"
+                  ><span>미주 지역</span></a
+                >
               </li>
-              <li>
-                <a href="#"><span>일본 지역</span></a>
+              <li :class="{ on: selected['controls-0'] === 2 }">
+                <a
+                  href="#"
+                  :aria-selected="selected['controls-0'] === 2"
+                  :title="selected['controls-0'] === 2 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-0'] = 2"
+                  ><span>일본 지역</span></a
+                >
               </li>
-              <li>
-                <a href="#"><span>중국 지역</span></a>
+              <li :class="{ on: selected['controls-0'] === 3 }">
+                <a
+                  href="#"
+                  :aria-selected="selected['controls-0'] === 3"
+                  :title="selected['controls-0'] === 3 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-0'] = 3"
+                  ><span>중국 지역</span></a
+                >
               </li>
             </ul>
             <div class="tab_content">
-              <div class="tab_cont on">
+              <div
+                v-show="selected['controls-0'] === 0"
+                class="tab_cont"
+                :class="{ on: selected['controls-0'] === 0 }"
+              >
                 <div class="inner">
                   <p style="padding: 2% 0px">* 2026년 12월 16일(수) 18시 접수 완료 건까지</p>
                   <h4 class="hidden">한국 지역 (아시아나클럽 서비스 센터)</h4>
@@ -3231,7 +3263,11 @@ function go(target: string) {
                   </div>
                 </div>
               </div>
-              <div class="tab_cont">
+              <div
+                v-show="selected['controls-0'] === 1"
+                class="tab_cont"
+                :class="{ on: selected['controls-0'] === 1 }"
+              >
                 <div class="inner">
                   <p style="padding: 2% 0px">
                     * 2026년 12월 15일(화) 18시 접수 완료 건까지 (미주 서부 시간 기준)
@@ -3264,7 +3300,11 @@ function go(target: string) {
                   </div>
                 </div>
               </div>
-              <div class="tab_cont">
+              <div
+                v-show="selected['controls-0'] === 2"
+                class="tab_cont"
+                :class="{ on: selected['controls-0'] === 2 }"
+              >
                 <div class="inner">
                   <p style="padding: 2% 0px">* 2026년 12월 16일(수) 17시 접수 완료 건까지</p>
                   <h4 class="hidden">일본 지역 (아시아나클럽 서비스 센터)</h4>
@@ -3308,7 +3348,11 @@ function go(target: string) {
                   </div>
                 </div>
               </div>
-              <div class="tab_cont">
+              <div
+                v-show="selected['controls-0'] === 3"
+                class="tab_cont"
+                :class="{ on: selected['controls-0'] === 3 }"
+              >
                 <div class="inner">
                   <p style="padding: 2% 0px">
                     * 2026년 12월 16일(수) 17시 접수 완료 건까지 (중국 베이징 시간 기준)
