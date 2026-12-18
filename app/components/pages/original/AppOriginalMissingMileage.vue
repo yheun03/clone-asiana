@@ -3,6 +3,7 @@ import type { GuidePage } from '~/types/guide'
 import { sourceRoute } from '~/utils/source-route'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
+const selected = ref<Record<string, number>>({ 'controls-0': 0 })
 const route = useRoute()
 const activeTab = computed(() => Math.max(0, Math.min(2, Number(route.query.tab) || 0)))
 function go(target: string) {
@@ -260,25 +261,49 @@ function go(target: string) {
           <h4>FAX/우편접수 안내</h4>
           <div class="tab_wrap3">
             <ul class="tab_head t4">
-              <li class="on">
+              <li :class="{ on: selected['controls-0'] === 0 }">
                 <a
-                  title="선택됨"
                   href="#"
+                  :aria-selected="selected['controls-0'] === 0"
+                  :title="selected['controls-0'] === 0 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-0'] = 0"
                   ><span>한국 지역</span></a
                 >
               </li>
-              <li>
-                <a href="#"><span>미주 지역</span></a>
+              <li :class="{ on: selected['controls-0'] === 1 }">
+                <a
+                  href="#"
+                  :aria-selected="selected['controls-0'] === 1"
+                  :title="selected['controls-0'] === 1 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-0'] = 1"
+                  ><span>미주 지역</span></a
+                >
               </li>
-              <li>
-                <a href="#"><span>일본 지역</span></a>
+              <li :class="{ on: selected['controls-0'] === 2 }">
+                <a
+                  href="#"
+                  :aria-selected="selected['controls-0'] === 2"
+                  :title="selected['controls-0'] === 2 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-0'] = 2"
+                  ><span>일본 지역</span></a
+                >
               </li>
-              <li>
-                <a href="#"><span>중국 지역</span></a>
+              <li :class="{ on: selected['controls-0'] === 3 }">
+                <a
+                  href="#"
+                  :aria-selected="selected['controls-0'] === 3"
+                  :title="selected['controls-0'] === 3 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-0'] = 3"
+                  ><span>중국 지역</span></a
+                >
               </li>
             </ul>
             <div class="tab_content">
-              <div class="tab_cont on">
+              <div
+                v-show="selected['controls-0'] === 0"
+                class="tab_cont"
+                :class="{ on: selected['controls-0'] === 0 }"
+              >
                 <div class="inner">
                   <p style="padding: 2% 0px">* 2026년 12월 16일(수) 18시 접수 완료 건까지</p>
                   <h4 class="hidden">한국 지역&nbsp;(아시아나클럽 서비스 센터)</h4>
@@ -338,7 +363,11 @@ function go(target: string) {
                   </div>
                 </div>
               </div>
-              <div class="tab_cont">
+              <div
+                v-show="selected['controls-0'] === 1"
+                class="tab_cont"
+                :class="{ on: selected['controls-0'] === 1 }"
+              >
                 <div class="inner">
                   <p style="padding: 2% 0px">
                     * 2026년 12월 15일(화) 18시 접수 완료 건까지 (미주 서부 시간 기준)
@@ -371,7 +400,11 @@ function go(target: string) {
                   </div>
                 </div>
               </div>
-              <div class="tab_cont">
+              <div
+                v-show="selected['controls-0'] === 2"
+                class="tab_cont"
+                :class="{ on: selected['controls-0'] === 2 }"
+              >
                 <div class="inner">
                   <p style="padding: 2% 0px">* 2026년 12월 16일(수) 17시 접수 완료 건까지</p>
                   <h4 class="hidden">일본 지역&nbsp;(아시아나클럽 서비스 센터)</h4>
@@ -411,7 +444,11 @@ function go(target: string) {
                   </div>
                 </div>
               </div>
-              <div class="tab_cont">
+              <div
+                v-show="selected['controls-0'] === 3"
+                class="tab_cont"
+                :class="{ on: selected['controls-0'] === 3 }"
+              >
                 <div class="inner">
                   <p style="padding: 2% 0px">
                     * 2026년 12월 16일(수) 17시 접수 완료 건까지 (중국 베이징 시간 기준)
