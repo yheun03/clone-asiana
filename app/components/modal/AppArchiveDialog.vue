@@ -1,5 +1,10 @@
 <script setup lang="ts">
 const title = useState<string>('archive-dialog', () => '')
+const externalLink = useState<{ url: string; message: string } | null>(
+  'archive-external-link',
+  () => null,
+)
+const external = computed(() => (title.value === '외부 홈페이지 이동' ? externalLink.value : null))
 const element = ref<HTMLDialogElement>()
 let previousFocus: HTMLElement | null = null
 let previousOverflow = ''
@@ -10,7 +15,7 @@ const heading = computed(() =>
     ? '쿠폰 할인가를 조회하시려면\n여정을 선택해주세요.'
     : couponLogin.value
       ? '쿠폰을 다운로드 하시려면 로그인을\n하셔야 합니다. 로그인하시겠습니까?'
-      : title.value,
+      : (external.value?.message ?? title.value),
 )
 watch(title, async (value, previous) => {
   if (!import.meta.client) return
@@ -26,6 +31,7 @@ watch(title, async (value, previous) => {
     element.value?.close()
     document.body.style.overflow = previousOverflow
     previousFocus?.focus()
+    externalLink.value = null
   }
 })
 function login() {
@@ -54,6 +60,9 @@ function login() {
         있습니다.
       </p>
       <p v-else-if="title === '관심노선 안내'">마이아시아나에서 관심노선을 설정하실 수 있습니다.</p>
+      <p v-else-if="!external">
+        이 기능의 상세 화면이나 조회 결과는 보존 자료에 포함되어 있지 않습니다.
+      </p>
     </div>
     <div class="archive-modal__actions">
       <button
@@ -63,12 +72,22 @@ function login() {
         쿠폰함 가기
       </button>
       <button
-        v-else-if="couponLogin"
+        v-else-if="couponLogin || external"
         @click="title = ''"
       >
         취소
       </button>
+      <a
+        v-if="external"
+        :href="external.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="archive-modal__confirm"
+        @click="title = ''"
+        >확인</a
+      >
       <button
+        v-else
         class="archive-modal__confirm"
         @click="couponLogin ? login() : (title = '')"
       >
