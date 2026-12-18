@@ -416,8 +416,9 @@ function go(target: string) {
                       >
                       <a
                         class="btn_arrow mar_le10"
-                        href="#"
-                        @click.prevent=""
+                        href="https://flyasiana.com/C/KR/KO/common/file/download-static/files/ready/help_wanted_customer/philippine_um.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         >UM을 위한 필리핀 입국절차 안내서 다운</a
                       >
                     </li>
@@ -662,12 +663,14 @@ function go(target: string) {
                   </li>
                   <li>규정을 위반할 경우 입국이 불허할 수 있으니 이점 유의하시기 바랍니다</li>
                 </ul>
-                <button
+                <a
                   class="btn_down mar_to10"
-                  type="button"
+                  href="https://flyasiana.com/C/KR/KO/common/file/download-static/files/ready/help_wanted_customer/philippine_um.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   Optional UM을 위한 필리핀 입국절차 안내서 다운로드
-                </button>
+                </a>
               </div>
               <div
                 v-show="selected['tab-1'] === 2"
