@@ -6,7 +6,13 @@ defineProps<{ page: GuidePage }>()
 const popup = ref('')
 const route = useRoute()
 const activeTab = computed(() => Math.max(0, Math.min(4, Number(route.query.tab) || 0)))
-const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0, 'tab-2': 0, 'tab-3': 0 })
+const selected = ref<Record<string, number>>({
+  'controls-0': 0,
+  'tab-0': 0,
+  'tab-1': 0,
+  'tab-2': 0,
+  'tab-3': 0,
+})
 function go(target: string) {
   const to = sourceRoute(target)
   navigateTo(to, { external: /^https?:/.test(to) })
@@ -1390,42 +1396,240 @@ function go(target: string) {
           <div class="tab_wrap3 mar_b20">
             <h4>마일리지항공권 성수기 기간</h4>
             <ul class="tab_head t2">
-              <li class="on">
+              <li :class="{ on: selected['controls-0'] === 0 }">
                 <a
-                  title="선택됨"
                   href="#"
-                  @click.prevent=""
+                  :aria-selected="selected['controls-0'] === 0"
+                  :title="selected['controls-0'] === 0 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-0'] = 0"
                   ><span
                     name="servletMillTicket0"
                     data-replace="true"
-                    >$text$년</span
+                    >2026년</span
                   ></a
                 >
               </li>
-              <li>
+              <li :class="{ on: selected['controls-0'] === 1 }">
                 <a
                   href="#"
-                  @click.prevent=""
+                  :aria-selected="selected['controls-0'] === 1"
+                  :title="selected['controls-0'] === 1 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-0'] = 1"
                   ><span
                     name="servletMillTicket1"
                     data-replace="true"
-                    >$text$년</span
+                    >2027년</span
                   ></a
                 >
               </li>
             </ul>
             <div class="tab_content">
-              <div class="tab_cont on">
+              <div
+                v-show="selected['controls-0'] === 0"
+                class="tab_cont"
+                :class="{ on: selected['controls-0'] === 0 }"
+              >
                 <div
                   class="inner"
                   name="servletMillTicket2"
-                ></div>
+                >
+                  <h4 class="hidden">2026년</h4>
+                  <table class="table_list">
+                    <caption>
+                      <strong>2026년 성수기기간 표</strong>
+                      <p>
+                        구분,기간,국제선 (미주지역 출발 시),국제선(미주지역 이외 출발 시),국내선로
+                        구성된 표입니다.
+                      </p>
+                    </caption>
+                    <colgroup>
+                      <col style="width: 35%" />
+                      <col style="width: auto" />
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th
+                          scope="col"
+                          class="NamoSE_border_show"
+                        >
+                          구분
+                        </th>
+                        <th
+                          scope="col"
+                          class="NamoSE_border_show"
+                        >
+                          기간
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th
+                          scope="row"
+                          class="NamoSE_border_show"
+                        >
+                          국제선 <br />
+                          (미주지역 출발 시)
+                        </th>
+                        <td class="taL">
+                          2026.2.20~2026.2.21<br />
+                          2026.5.14 ~ 2026.5.31<br />
+                          2026.6.1~2026.6.27<br />
+                          2026.7.31~2026.8.1<br />
+                          2026.8.7~2026.8.8<br />
+                          2026.9.26~2026.9.27<br />
+                          2026.10.3~2026.10.4<br />
+                          2026.12.10~2026.12.26
+                        </td>
+                      </tr>
+                      <tr>
+                        <th
+                          scope="row"
+                          class="NamoSE_border_show"
+                        >
+                          국제선 <br />
+                          (미주지역 이외 출발 시)
+                        </th>
+                        <td class="taL">
+                          2026.1.1 ~ 2026.1.4<br />
+                          2026.2.13 ~ 2026.2.22<br />
+                          2026.2.27 ~ 2026.3.2<br />
+                          2026.5.1 ~ 2026.5.5<br />
+                          2026.7.24 ~ 2026.7.31<br />
+                          2026.8.1~2026.8.16<br />
+                          2026.9.23 ~ 2026.9.27<br />
+                          2026.10.2 ~ 2026.10.5<br />
+                          2026.10.8 ~ 2026.10.11<br />
+                          2026.12.25 ~ 2026.12.27
+                        </td>
+                      </tr>
+                      <tr>
+                        <th
+                          scope="row"
+                          class="NamoSE_border_show"
+                        >
+                          국내선
+                        </th>
+                        <td class="taL">
+                          2026.1.1<br />
+                          2026.2.14 ~ 2026.2.19 <br />
+                          2026.2.23 ~ 2026.3.2<br />
+                          2026.4.30 ~ 2026.5.6<br />
+                          2026.5.25 ~ 2026.5.26<br />
+                          2026.7.26 ~ 2026.8.22<br />
+                          2026.9.23 ~ 2026.9.28<br />
+                          2026.10.5 ~ 2026.10.6<br />
+                          2026.10.8<br />
+                          2026.10.12<br />
+                          2026.12.24 ~ 2026.12.25<br />
+                          2026.12.31
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
-              <div class="tab_cont">
+              <div
+                v-show="selected['controls-0'] === 1"
+                class="tab_cont"
+                :class="{ on: selected['controls-0'] === 1 }"
+              >
                 <div
                   class="inner"
                   name="servletMillTicket3"
-                ></div>
+                >
+                  <h4 class="hidden">2027년</h4>
+                  <table class="table_list">
+                    <caption>
+                      <strong>2027년 성수기기간 표</strong>
+                      <p>
+                        구분,기간,국제선 (미주지역 출발 시),국제선(미주지역 이외 출발 시),국내선로
+                        구성된 표입니다.
+                      </p>
+                    </caption>
+                    <colgroup>
+                      <col style="width: 35%" />
+                      <col style="width: auto" />
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th
+                          scope="col"
+                          class="NamoSE_border_show"
+                        >
+                          구분
+                        </th>
+                        <th
+                          scope="col"
+                          class="NamoSE_border_show"
+                        >
+                          기간
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th
+                          scope="row"
+                          class="NamoSE_border_show"
+                        >
+                          국제선 <br />
+                          (미주지역 출발 시)
+                        </th>
+                        <td class="taL">
+                          2027.2.12 ~ 2027.2.13<br />
+                          2027.5.7 ~ 2027.5.8<br />
+                          2027.5.13 ~ 2027.6.26<br />
+                          2027.7.30~ 2027.7.31<br />
+                          2027.8.6 ~ 2027.8.7<br />
+                          2027.9.17 ~ 2027.9.18<br />
+                          2027.12.9 ~ 2027.12.25
+                        </td>
+                      </tr>
+                      <tr>
+                        <th
+                          scope="row"
+                          class="NamoSE_border_show"
+                        >
+                          국제선 <br />
+                          (미주지역 이외 출발 시)
+                        </th>
+                        <td class="taL">
+                          2027.1.2 ~ 2027.1.11<br />
+                          2027.2.5 ~ 2027.2.9<br />
+                          2027.4.30 ~ 2027.5.5<br />
+                          2027.5.13 ~ 2027.5.16<br />
+                          2027.7.24 ~ 2027.8.18<br />
+                          2027.9.10 ~ 2027.9.19<br />
+                          2027.10.1 ~ 2027.10.4<br />
+                          2027.10.8 ~ 2027.10.11
+                        </td>
+                      </tr>
+                      <tr>
+                        <th
+                          scope="row"
+                          class="NamoSE_border_show"
+                        >
+                          국내선
+                        </th>
+                        <td class="taL">
+                          2027.1.1<br />
+                          2027.1.4<br />
+                          2027.2.6 ~ 2027.2.10<br />
+                          2027.2.25 ~ 2027.3.1<br />
+                          2027.5.5<br />
+                          2027.5.13 ~ 2027.5.17<br />
+                          2027.7.25 ~ 2027.8.19<br />
+                          2027.9.11 ~ 2027.9.18<br />
+                          2027.9.20<br />
+                          2027.10.2 ~ 2027.10.5<br />
+                          2027.10.9 ~ 2027.10.12<br />
+                          2027.12.25 ~ 2027.12.28
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
           </div>
