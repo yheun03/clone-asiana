@@ -16,7 +16,11 @@
     "check": "npm run test:unit && npm run typecheck && npm run lint && npm run build",
     "test:unit": "vitest run",
     "generate:pages": "node scripts/deploy.ts --build-only",
-    "deploy": "node scripts/deploy.ts"
+    "deploy": "node scripts/deploy.ts",
+    "seo:generate": "node scripts/generate-seo.ts",
+    "predev": "npm run seo:generate",
+    "prebuild": "npm run seo:generate",
+    "pregenerate": "npm run seo:generate"
   },
   "dependencies": {
     "@pinia/nuxt": "^0.11.0",

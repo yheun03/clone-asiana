@@ -16,10 +16,6 @@ const original = computed(() => {
   return load ? defineAsyncComponent(load) : null
 })
 if (!page.value) throw createError({ statusCode: 404, statusMessage: '페이지를 찾을 수 없습니다.' })
-useSeoMeta({
-  title: () => `${page.value?.title}│아시아나항공`,
-  description: () => page.value?.intro,
-})
 </script>
 
 <template>

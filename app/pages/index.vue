@@ -26,7 +26,6 @@ const archive = (title: string | undefined) => {
 }
 let timer: ReturnType<typeof setInterval> | undefined
 
-useSeoMeta({ title: '아시아나항공 | 항공권 예약' })
 onMounted(() => {
   noticeVisible.value =
     hiddenNoticeDay.value !== new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' })

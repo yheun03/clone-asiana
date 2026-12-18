@@ -1,4 +1,5 @@
 import navigation from './app/data/navigation.json'
+import { siteUrl, getSitemapPages } from './shared/seo'
 
 const isGithubPages = process.env.NITRO_PRESET === 'github_pages'
 
@@ -9,7 +10,14 @@ export default defineNuxtConfig({
   modules: ['@pinia/nuxt', '@nuxt/eslint'],
   css: ['~/assets/styles/main.scss'],
   components: [{ path: '~/components', pathPrefix: false }],
-  runtimeConfig: { public: { siteUrl: 'https://yheun03.github.io/cloneAsiana/' } },
+  runtimeConfig: {
+    public: {
+      siteUrl,
+      googleSiteVerification: '',
+      bingSiteVerification: '',
+      naverSiteVerification: '',
+    },
+  },
   typescript: {
     strict: true,
     nodeTsConfig: { include: ['../scripts/**/*.ts'], compilerOptions: { types: ['node'] } },
@@ -26,6 +34,7 @@ export default defineNuxtConfig({
             '/booking/complete',
             '/my-asiana',
             '/login',
+            ...getSitemapPages().map((page) => page.path),
             ...navigation
               .filter((item) => item.path.startsWith('/guide/'))
               .map((item) => item.path),
@@ -36,7 +45,6 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'ko' },
-      meta: [{ name: 'robots', content: 'noindex,nofollow' }],
     },
   },
 })

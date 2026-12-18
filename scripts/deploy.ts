@@ -36,6 +36,10 @@ function readPages() {
 async function deploy() {
   // 인증 문제는 빌드 전에 확인하고, 빌드 전용 실행은 원격 저장소에 접근하지 않습니다.
   const pages = buildOnly ? null : readPages()
+  execFileSync(process.execPath, ['scripts/generate-seo.ts'], {
+    cwd: projectRoot,
+    stdio: 'inherit',
+  })
   execFileSync(
     process.execPath,
     ['node_modules/nuxt/bin/nuxt.mjs', 'generate', '--preset', 'github_pages'],
