@@ -6,7 +6,12 @@ defineProps<{ page: GuidePage }>()
 const popup = ref('')
 const route = useRoute()
 const activeTab = computed(() => Math.max(0, Math.min(2, Number(route.query.tab) || 0)))
-const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
+const selected = ref<Record<string, number>>({
+  'controls-0': 0,
+  'controls-1': 0,
+  'tab-0': 0,
+  'tab-1': 0,
+})
 function go(target: string) {
   const to = sourceRoute(target)
   navigateTo(to, { external: /^https?:/.test(to) })
@@ -1806,11 +1811,12 @@ function go(target: string) {
           <div class="tab_wrap3 mar_b20">
             <h4>마일리지항공권 성수기 기간</h4>
             <ul class="tab_head t2">
-              <li class="on">
+              <li :class="{ on: selected['controls-0'] === 0 }">
                 <a
-                  title="선택됨"
                   href="#"
-                  @click.prevent=""
+                  :aria-selected="selected['controls-0'] === 0"
+                  :title="selected['controls-0'] === 0 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-0'] = 0"
                   ><span
                     name="servletMillTicket0"
                     data-replace="true"
@@ -1818,10 +1824,12 @@ function go(target: string) {
                   ></a
                 >
               </li>
-              <li>
+              <li :class="{ on: selected['controls-0'] === 1 }">
                 <a
                   href="#"
-                  @click.prevent=""
+                  :aria-selected="selected['controls-0'] === 1"
+                  :title="selected['controls-0'] === 1 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-0'] = 1"
                   ><span
                     name="servletMillTicket1"
                     data-replace="true"
@@ -1831,7 +1839,11 @@ function go(target: string) {
               </li>
             </ul>
             <div class="tab_content">
-              <div class="tab_cont on">
+              <div
+                v-show="selected['controls-0'] === 0"
+                class="tab_cont"
+                :class="{ on: selected['controls-0'] === 0 }"
+              >
                 <div
                   class="inner"
                   name="servletMillTicket2"
@@ -1932,7 +1944,11 @@ function go(target: string) {
                   </table>
                 </div>
               </div>
-              <div class="tab_cont">
+              <div
+                v-show="selected['controls-0'] === 1"
+                class="tab_cont"
+                :class="{ on: selected['controls-0'] === 1 }"
+              >
                 <div
                   class="inner"
                   name="servletMillTicket3"
@@ -2088,25 +2104,49 @@ function go(target: string) {
           <h4>FAX/우편접수 안내</h4>
           <div class="tab_wrap3">
             <ul class="tab_head t4">
-              <li class="on">
+              <li :class="{ on: selected['controls-1'] === 0 }">
                 <a
-                  title="선택됨"
                   href="#"
+                  :aria-selected="selected['controls-1'] === 0"
+                  :title="selected['controls-1'] === 0 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-1'] = 0"
                   ><span>한국 지역</span></a
                 >
               </li>
-              <li>
-                <a href="#"><span>미주 지역</span></a>
+              <li :class="{ on: selected['controls-1'] === 1 }">
+                <a
+                  href="#"
+                  :aria-selected="selected['controls-1'] === 1"
+                  :title="selected['controls-1'] === 1 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-1'] = 1"
+                  ><span>미주 지역</span></a
+                >
               </li>
-              <li>
-                <a href="#"><span>일본 지역</span></a>
+              <li :class="{ on: selected['controls-1'] === 2 }">
+                <a
+                  href="#"
+                  :aria-selected="selected['controls-1'] === 2"
+                  :title="selected['controls-1'] === 2 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-1'] = 2"
+                  ><span>일본 지역</span></a
+                >
               </li>
-              <li>
-                <a href="#"><span>중국 지역</span></a>
+              <li :class="{ on: selected['controls-1'] === 3 }">
+                <a
+                  href="#"
+                  :aria-selected="selected['controls-1'] === 3"
+                  :title="selected['controls-1'] === 3 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-1'] = 3"
+                  ><span>중국 지역</span></a
+                >
               </li>
             </ul>
             <div class="tab_content">
-              <div class="tab_cont on">
+              <div
+                v-show="selected['controls-1'] === 0"
+                class="tab_cont"
+                :class="{ on: selected['controls-1'] === 0 }"
+              >
                 <div class="inner">
                   <p style="padding: 2% 0px">* 2026년 12월 16일(수) 18시 접수 완료 건까지</p>
                   <h4 class="hidden">한국 지역 (아시아나클럽 서비스 센터)</h4>
@@ -2149,7 +2189,11 @@ function go(target: string) {
                   </div>
                 </div>
               </div>
-              <div class="tab_cont">
+              <div
+                v-show="selected['controls-1'] === 1"
+                class="tab_cont"
+                :class="{ on: selected['controls-1'] === 1 }"
+              >
                 <div class="inner">
                   <p style="padding: 2% 0px">
                     * 2026년 12월 15일(화) 18시 접수 완료 건까지 (미주 서부 시간 기준)
@@ -2182,7 +2226,11 @@ function go(target: string) {
                   </div>
                 </div>
               </div>
-              <div class="tab_cont">
+              <div
+                v-show="selected['controls-1'] === 2"
+                class="tab_cont"
+                :class="{ on: selected['controls-1'] === 2 }"
+              >
                 <div class="inner">
                   <p style="padding: 2% 0px">* 2026년 12월 16일(수) 17시 접수 완료 건까지</p>
                   <h4 class="hidden">일본 지역 (아시아나클럽 서비스 센터)</h4>
@@ -2222,7 +2270,11 @@ function go(target: string) {
                   </div>
                 </div>
               </div>
-              <div class="tab_cont">
+              <div
+                v-show="selected['controls-1'] === 3"
+                class="tab_cont"
+                :class="{ on: selected['controls-1'] === 3 }"
+              >
                 <div class="inner">
                   <p style="padding: 2% 0px">
                     * 2026년 12월 16일(수) 17시 접수 완료 건까지 (중국 베이징 시간 기준)
