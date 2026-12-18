@@ -1548,11 +1548,15 @@ function changeAircraft(event: Event) {
               <a
                 class="swiper-button-prev"
                 href="#"
+                aria-disabled="true"
+                tabindex="-1"
                 @click.prevent=""
                 ><span class="hidden">이전 슬라이드</span></a
               ><a
                 class="swiper-button-next"
                 href="#"
+                aria-disabled="true"
+                tabindex="-1"
                 @click.prevent=""
                 ><span class="hidden">다음 슬라이드</span></a
               >
@@ -2300,11 +2304,15 @@ function changeAircraft(event: Event) {
               <a
                 class="swiper-button-prev"
                 href="#"
+                aria-disabled="true"
+                tabindex="-1"
                 @click.prevent=""
                 ><span class="hidden">이전 슬라이드</span></a
               ><a
                 class="swiper-button-next"
                 href="#"
+                aria-disabled="true"
+                tabindex="-1"
                 @click.prevent=""
                 ><span class="hidden">다음 슬라이드</span></a
               >
@@ -3037,11 +3045,15 @@ function changeAircraft(event: Event) {
               <a
                 class="swiper-button-prev"
                 href="#"
+                aria-disabled="true"
+                tabindex="-1"
                 @click.prevent=""
                 ><span class="hidden">이전 슬라이드</span></a
               ><a
                 class="swiper-button-next"
                 href="#"
+                aria-disabled="true"
+                tabindex="-1"
                 @click.prevent=""
                 ><span class="hidden">다음 슬라이드</span></a
               >
@@ -3789,11 +3801,15 @@ function changeAircraft(event: Event) {
               <a
                 class="swiper-button-prev"
                 href="#"
+                aria-disabled="true"
+                tabindex="-1"
                 @click.prevent=""
                 ><span class="hidden">이전 슬라이드</span></a
               ><a
                 class="swiper-button-next"
                 href="#"
+                aria-disabled="true"
+                tabindex="-1"
                 @click.prevent=""
                 ><span class="hidden">다음 슬라이드</span></a
               >
