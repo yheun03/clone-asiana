@@ -26,7 +26,18 @@ const selected = ref<Record<string, number>>({
   'faq-16': 0,
   'faq-17': 0,
   'slide-18': 0,
+  'booking-method': 0,
 })
+const playing = ref(false)
+let slideTimer: ReturnType<typeof setInterval> | undefined
+watch(playing, (value) => {
+  clearInterval(slideTimer)
+  if (value)
+    slideTimer = setInterval(() => {
+      selected.value['slide-18'] = ((selected.value['slide-18'] ?? 0) + 1) % 3
+    }, 5000)
+})
+onBeforeUnmount(() => clearInterval(slideTimer))
 function go(target: string) {
   const to = sourceRoute(target)
   navigateTo(to, { external: /^https?:/.test(to) })
@@ -746,29 +757,35 @@ function go(target: string) {
             <div class="swiper_control">
               <div class="swiper-pagination swiper-pagination-clickable swiper-pagination-bullets">
                 <a
-                  class="swiper-pagination-bullet swiper-pagination-bullet-active"
-                  title="현재 메뉴 선택됨"
+                  class="swiper-pagination-bullet"
+                  :class="{ 'swiper-pagination-bullet-active': selected['slide-18'] === 0 }"
+                  :aria-current="selected['slide-18'] === 0 ? 'true' : undefined"
                   href="#"
-                  @click.prevent=""
+                  @click.prevent="selected['slide-18'] = 0"
                   ><span class="hidden">1번째 슬라이드</span></a
                 ><a
                   class="swiper-pagination-bullet"
+                  :class="{ 'swiper-pagination-bullet-active': selected['slide-18'] === 1 }"
+                  :aria-current="selected['slide-18'] === 1 ? 'true' : undefined"
                   href="#"
-                  @click.prevent=""
+                  @click.prevent="selected['slide-18'] = 1"
                   ><span class="hidden">2번째 슬라이드</span></a
                 ><a
                   class="swiper-pagination-bullet"
+                  :class="{ 'swiper-pagination-bullet-active': selected['slide-18'] === 2 }"
+                  :aria-current="selected['slide-18'] === 2 ? 'true' : undefined"
                   href="#"
-                  @click.prevent=""
+                  @click.prevent="selected['slide-18'] = 2"
                   ><span class="hidden">3번째 슬라이드</span></a
                 >
               </div>
               <a
-                class="btn_play"
+                :class="playing ? 'btn_stop' : 'btn_play'"
                 href="#"
-                @click.prevent=""
+                :aria-label="playing ? '정지' : '재생'"
+                @click.prevent="playing = !playing"
               >
-                <span class="hidden">재생</span>
+                <span class="hidden">{{ playing ? '정지' : '재생' }}</span>
               </a>
             </div>
           </div>
@@ -904,35 +921,41 @@ function go(target: string) {
                 <div class="tab_area pc_type03">
                   <div class="tab_indicator">
                     <ul>
-                      <li class="on">
+                      <li :class="{ on: selected['booking-method'] === 0 }">
                         <a
-                          title="선택됨"
                           style="height: 21px"
                           href="#"
-                          @click.prevent=""
+                          :aria-selected="selected['booking-method'] === 0"
+                          @click.prevent="selected['booking-method'] = 0"
                           >국제선</a
                         >
                       </li>
-                      <li>
+                      <li :class="{ on: selected['booking-method'] === 1 }">
                         <a
                           style="height: 21px"
                           href="#"
-                          @click.prevent=""
+                          :aria-selected="selected['booking-method'] === 1"
+                          @click.prevent="selected['booking-method'] = 1"
                           >한국 국내선</a
                         >
                       </li>
-                      <li>
+                      <li :class="{ on: selected['booking-method'] === 2 }">
                         <a
                           style="height: 21px"
                           href="#"
-                          @click.prevent=""
+                          :aria-selected="selected['booking-method'] === 2"
+                          @click.prevent="selected['booking-method'] = 2"
                           >온라인 결제</a
                         >
                       </li>
                     </ul>
                   </div>
                   <div class="tab_container">
-                    <div class="tab_cate on">
+                    <div
+                      v-show="selected['booking-method'] === 0"
+                      class="tab_cate"
+                      :class="{ on: selected['booking-method'] === 0 }"
+                    >
                       <h4 class="hidden">국제선</h4>
                       <div class="line_row_wrap">
                         <dl class="line_row">
@@ -1201,7 +1224,11 @@ function go(target: string) {
                         </div>
                       </div>
                     </div>
-                    <div class="tab_cate">
+                    <div
+                      v-show="selected['booking-method'] === 1"
+                      class="tab_cate"
+                      :class="{ on: selected['booking-method'] === 1 }"
+                    >
                       <h4 class="hidden">한국 국내선</h4>
                       <div class="line_row_wrap">
                         <dl class="line_row">
@@ -1411,7 +1438,11 @@ function go(target: string) {
                         </div>
                       </div>
                     </div>
-                    <div class="tab_cate">
+                    <div
+                      v-show="selected['booking-method'] === 2"
+                      class="tab_cate"
+                      :class="{ on: selected['booking-method'] === 2 }"
+                    >
                       <h4 class="hidden">온라인 결제</h4>
                       <div class="line_row_wrap">
                         <dl class="line_row">
@@ -2034,7 +2065,11 @@ function go(target: string) {
                         </div>
                       </div>
                     </div>
-                    <div class="tab_cate">
+                    <div
+                      v-show="selected['booking-method'] === 3"
+                      class="tab_cate"
+                      :class="{ on: selected['booking-method'] === 3 }"
+                    >
                       <h4 class="hidden">모바일웹 결제방식</h4>
                       <div class="line_row_wrap">
                         <dl class="line_row">
@@ -2387,7 +2422,11 @@ function go(target: string) {
                         </div>
                       </div>
                     </div>
-                    <div class="tab_cate">
+                    <div
+                      v-show="selected['booking-method'] === 4"
+                      class="tab_cate"
+                      :class="{ on: selected['booking-method'] === 4 }"
+                    >
                       <h4 class="hidden">태블릿 결제방식</h4>
                       <div class="line_row_wrap">
                         <dl class="line_row">
@@ -6539,11 +6578,7 @@ function go(target: string) {
                   type="button"
                   @click.prevent="go('/C/JP/KO/customer/notice/detail?id=CM202411010002522817')"
                 >
-                  <a
-                    class="btn-link"
-                    href="#"
-                    >[자세히 보기]</a
-                  >
+                  <span class="btn-link">[자세히 보기]</span>
                 </button>
               </li>
             </ul>
