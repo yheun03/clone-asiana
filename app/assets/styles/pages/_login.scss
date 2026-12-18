@@ -126,21 +126,16 @@
     button {
       display: flex;
       align-items: center;
-      gap: 13px;
       height: 72px;
-      padding: 12px 15px;
+      padding: 16px 10px 16px 66px;
       border: 1px solid #ddd;
       color: #222;
       background: white;
+      background-repeat: no-repeat;
+      background-position: left center;
       text-align: left;
       font-size: 15px;
       line-height: 19px;
-    }
-    img {
-      width: 30px;
-      height: 30px;
-      object-fit: contain;
-      flex-shrink: 0;
     }
   }
   &__guest {

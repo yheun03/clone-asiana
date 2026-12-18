@@ -245,7 +245,7 @@
   }
   &__fields {
     display: grid;
-    grid-template-columns: 184px 24px repeat(4, 184px) minmax(150px, 1fr);
+    grid-template-columns: minmax(0, 1fr) 24px repeat(4, minmax(0, 1fr)) 150px;
     gap: 16px;
     align-items: center;
   }

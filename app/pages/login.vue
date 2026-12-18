@@ -148,12 +148,9 @@ function submitGuest() {
               :key="name"
               type="button"
               :aria-label="`${name} 간편로그인`"
+              :style="{ backgroundImage: `url(${image(`btn_sns_${icon}.png`)})` }"
               @click="dialog = `${name} 간편로그인`"
             >
-              <img
-                :src="image(`btn_sns_${icon}.png`)"
-                alt=""
-              />
               <span
                 ><strong>{{ name }}</strong
                 ><br />간편로그인</span
