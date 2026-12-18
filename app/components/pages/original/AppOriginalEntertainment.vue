@@ -63,12 +63,14 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
                   Video on Demand <br />
                   (비디오 프로그램)
                 </p>
-                <button
+                <a
                   class="btn_down"
-                  type="button"
+                  href="https://flyasiana.com/C/KR/KO/common/file/download-static/files/travel/on_board/n2026_11_Ent_ONDEMAND.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   상영 목록
-                </button>
+                </a>
               </div>
             </div>
             <div class="program_list common_monitor">
@@ -77,12 +79,14 @@ const selected = ref<Record<string, number>>({ 'tab-0': 0, 'tab-1': 0 })
                   Audio on Demand <br />
                   (오디오 프로그램)
                 </p>
-                <button
+                <a
                   class="btn_down"
-                  type="button"
+                  href="https://flyasiana.com/C/KR/KO/common/file/download-static/files/travel/on_board/n2026_11_Ent_MUSIC.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   상영 목록
-                </button>
+                </a>
               </div>
             </div>
           </div>
