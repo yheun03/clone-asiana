@@ -2,10 +2,9 @@
 import type { GuidePage } from '~/types/guide'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
+const archiveDialog = useState<string>('archive-dialog', () => '')
 function showNotice() {
-  window.alert(
-    '현재 시스템 점검으로 항공권 예매 서비스가 중단되었습니다. 잠시 후 이용해 주시기 바랍니다.',
-  )
+  archiveDialog.value = '조회 안내'
 }
 </script>
 
@@ -46,7 +45,7 @@ function showNotice() {
                 <a
                   class="btn_airport type2 calendar_focus"
                   href="#"
-                  @click.prevent=""
+                  @click.prevent="archiveDialog = '시작일 선택 달력보기'"
                   ><span class="hidden">시작일 선택 달력보기</span></a
                 >
               </div>
@@ -66,13 +65,13 @@ function showNotice() {
                 <a
                   class="cal_reset"
                   href="#"
-                  @click.prevent=""
+                  @click.prevent="archiveDialog = '달력 새로고침'"
                   ><span class="hidden">달력 새로고침</span></a
                 >
                 <a
                   class="btn_cal_close"
                   href="#"
-                  @click.prevent=""
+                  @click.prevent="archiveDialog = '닫기'"
                   ><span class="hidden">닫기</span></a
                 >
               </div>
@@ -96,7 +95,7 @@ function showNotice() {
                 <a
                   class="btn_airport type2 calendar_focus"
                   href="#"
-                  @click.prevent=""
+                  @click.prevent="archiveDialog = '종료일 선택 달력보기'"
                   ><span class="hidden">종료일 선택 달력보기</span></a
                 >
               </div>
@@ -116,13 +115,13 @@ function showNotice() {
                 <a
                   class="cal_reset"
                   href="#"
-                  @click.prevent=""
+                  @click.prevent="archiveDialog = '달력 새로고침'"
                   ><span class="hidden">달력 새로고침</span></a
                 >
                 <a
                   class="btn_cal_close"
                   href="#"
-                  @click.prevent=""
+                  @click.prevent="archiveDialog = '닫기'"
                   ><span class="hidden">닫기</span></a
                 >
               </div>
@@ -194,6 +193,7 @@ function showNotice() {
             <button
               class="btn_M red _search"
               type="button"
+              @click.prevent="archiveDialog = '조회하기'"
             >
               조회하기
             </button>
