@@ -4,6 +4,19 @@ import { image } from '~/constants/assets'
 import { sourceRoute } from '~/utils/source-route'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
+const archiveDialog = useState<string>('archive-dialog', () => '')
+const externalLink = useState<{ url: string; message: string } | null>(
+  'archive-external-link',
+  () => null,
+)
+function confirmExternal(url: string) {
+  externalLink.value = {
+    url,
+    message:
+      '해당 서비스를 이용하시려면 제휴사 홈페이지로 이동해야 합니다.\n동의하시면 [확인] 버튼을 눌러 주세요.',
+  }
+  archiveDialog.value = '외부 홈페이지 이동'
+}
 const selected = ref<Record<string, number>>({
   'modal-before': 0,
   'modal-use': 0,
@@ -26,9 +39,7 @@ function go(target: string) {
   navigateTo(to, { external: /^https?:/.test(to) })
 }
 function showNotice() {
-  window.alert(
-    '현재 시스템 점검으로 항공권 예매 서비스가 중단되었습니다. 잠시 후 이용해 주시기 바랍니다.',
-  )
+  archiveDialog.value = '조회 안내'
 }
 </script>
 
@@ -49,7 +60,14 @@ function showNotice() {
         <div class="usemall_aff">
           <ul class="aff_list box_col3">
             <li class="logoshop">
-              <a href="#">
+              <a
+                href="#"
+                @click.prevent="
+                  confirmExternal(
+                    'https://dutyfree.flyasiana.com/lo/product/logoShopProductPageView.do',
+                  )
+                "
+              >
                 <div class="txt_wrap">
                   <div class="logo">
                     <img
@@ -63,7 +81,14 @@ function showNotice() {
               </a>
             </li>
             <li class="dutyfree">
-              <a href="#">
+              <a
+                href="#"
+                @click.prevent="
+                  confirmExternal(
+                    'https://dutyfree.flyasiana.com/mi/product/mileageShopProductPageView.do',
+                  )
+                "
+              >
                 <div class="txt_wrap">
                   <div class="logo">
                     <img
@@ -83,6 +108,7 @@ function showNotice() {
                 class="flow-action-outlink"
                 url="https://ozmileshop.flyasiana.com"
                 message="해당 서비스를 이용하시려면 제휴사 홈페이지로 이동해야 합니다.&lt;br/&gt;동의하시면 [확인] 버튼을 눌러 주세요."
+                @click.prevent="confirmExternal('https://ozmileshop.flyasiana.com')"
               >
                 <div class="txt_wrap">
                   <div class="logo">
@@ -115,6 +141,7 @@ function showNotice() {
                 <a
                   href="#"
                   class="flow-action-history"
+                  @click.prevent="navigateTo('/login?return=/guide/mileage-mall')"
                 >
                   <p class="txt">마일리지 사용몰 <br />구매내역</p>
                   <span class="guide_ico ico_03"></span>
@@ -152,7 +179,9 @@ function showNotice() {
                 <span class="txt_notice">공지</span>
 
                 <a
-                  href="#CM202612110002531246"
+                  href="https://flyasiana.com/C/KR/KO/customer/notice/detail?id=CM202612110002531246"
+                  target="_blank"
+                  rel="noopener"
                   class="ellipsis"
                 >
                   아시아나항공 OZ마일샵 종료 및 아시아나 마일리지 쇼핑 오픈 안내</a
@@ -164,7 +193,9 @@ function showNotice() {
                 <span class="txt_notice">공지</span>
 
                 <a
-                  href="#CM202611190002531102"
+                  href="https://flyasiana.com/C/KR/KO/customer/notice/detail?id=CM202611190002531102"
+                  target="_blank"
+                  rel="noopener"
                   class="ellipsis"
                 >
                   OZ마일샵 시스템 점검 안내 11/22 (일), 00:00~07:00 (한국시간 기준)</a
@@ -176,7 +207,9 @@ function showNotice() {
                 <span class="txt_notice">공지</span>
 
                 <a
-                  href="#CM202610300002530940"
+                  href="https://flyasiana.com/C/KR/KO/customer/notice/detail?id=CM202610300002530940"
+                  target="_blank"
+                  rel="noopener"
                   class="ellipsis"
                 >
                   아시아나 마일리지사용몰 운영 종료 안내</a
@@ -188,6 +221,7 @@ function showNotice() {
               id="noti_more"
               href="#notice"
               class="btn_more"
+              @click.prevent="archiveDialog = '공지사항 더보기'"
               ><span class="hidden">공지사항 더보기</span></a
             >
           </div>
@@ -1262,6 +1296,11 @@ function showNotice() {
                     message="해당 서비스를 이용하시려면 제휴사 홈페이지로 이동해야 합니다.&lt;br/&gt;동의하시면 [확인] 버튼을 눌러 주세요."
                     logid="PUM_0000000000000183"
                     title="새창"
+                    @click.prevent="
+                      confirmExternal(
+                        'https://dutyfree.flyasiana.com/lo/product/logoShopProductPageView.do',
+                      )
+                    "
                   >
                     <img
                       style="left: -100px; width: 178px"
@@ -1294,6 +1333,11 @@ function showNotice() {
                     message="해당 서비스를 이용하시려면 제휴사 홈페이지로 이동해야 합니다.&lt;br/&gt;동의하시면 [확인] 버튼을 눌러 주세요."
                     logid="PUM_0000000000000099"
                     title="새창"
+                    @click.prevent="
+                      confirmExternal(
+                        'https://dutyfree.flyasiana.com/mi/product/mileageShopProductPageView.do',
+                      )
+                    "
                   >
                     <img
                       style="left: -100px; width: 178px"
@@ -1390,6 +1434,7 @@ function showNotice() {
                   url=""
                   message="해당 서비스를 이용하시려면 제휴사 홈페이지로 이동해야 합니다.&lt;br/&gt;동의하시면 [확인] 버튼을 눌러 주세요."
                   logid=""
+                  @click.prevent="archiveDialog = '상세 안내'"
                 />
               </map>
             </div>
