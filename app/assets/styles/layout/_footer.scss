@@ -247,7 +247,8 @@
     font-weight: bold;
     color: white;
   }
-  .foot_menuwrap dl dt a {
+  .foot_menuwrap dl dt a,
+  .foot_menuwrap dl dt > span {
     color: white;
   }
   .foot_menuwrap dl dd {
@@ -625,7 +626,8 @@
   .inner {
     width: 1280px;
   }
-  .foot_menuwrap dl dt a {
+  .foot_menuwrap dl dt a,
+  .foot_menuwrap dl dt > span {
     font-weight: 800;
     color: #454b52;
   }

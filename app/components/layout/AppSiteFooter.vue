@@ -13,11 +13,7 @@ function go(target: string) {
       <div class="foot_menuwrap">
         <dl>
           <dt>
-            <a
-              href="#"
-              @click.prevent=""
-              >회사소개</a
-            >
+            <span>회사소개</span>
           </dt>
           <dd>
             <ul>
@@ -78,11 +74,7 @@ function go(target: string) {
         </dl>
         <dl>
           <dt>
-            <a
-              href="#"
-              @click.prevent=""
-              >약관 및 규정</a
-            >
+            <span>약관 및 규정</span>
           </dt>
           <dd>
             <ul>
@@ -183,11 +175,7 @@ function go(target: string) {
         </dl>
         <dl>
           <dt>
-            <a
-              href="#"
-              @click.prevent=""
-              >기타안내</a
-            >
+            <span>기타안내</span>
           </dt>
           <dd>
             <ul>
