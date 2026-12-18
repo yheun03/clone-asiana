@@ -26,7 +26,7 @@ function openMenu(title: string) {
   <header class="site-header">
     <div class="site-header__utility page-width">
       <div>
-        <button @click="archive('기내 면세점')">기내 면세점</button><span>|</span
+        <button @click="navigateTo('/guide/duty-free')">기내 면세점</button><span>|</span
         ><button
           class="site-header__corporate"
           @click="archive('기업우대')"
