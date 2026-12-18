@@ -34,12 +34,15 @@ watch(
   },
 )
 onMounted(() => {
+  const origin = route.query.origin
   const destination = route.query.destination
   if (
-    typeof destination === 'string' &&
-    fixture.airports.some((item) => item.code === destination)
+    (typeof origin === 'string' && /^[A-Z]{3}$/.test(origin)) ||
+    (typeof destination === 'string' && /^[A-Z]{3}$/.test(destination))
   ) {
-    booking.destination = destination
+    if (typeof origin === 'string' && /^[A-Z]{3}$/.test(origin)) booking.origin = origin
+    if (typeof destination === 'string' && /^[A-Z]{3}$/.test(destination))
+      booking.destination = destination
     booking.clearSelection()
     showSearch.value = true
   }
