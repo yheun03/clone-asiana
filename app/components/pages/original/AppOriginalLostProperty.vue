@@ -3,8 +3,95 @@ import type { GuidePage } from '~/types/guide'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
 const archiveDialog = useState<string>('archive-dialog', () => '')
+const today = new Date().toISOString().slice(0, 10)
+const dates = ref({ start: '', end: '' })
+const calendar = ref<'start' | 'end' | ''>('')
+const month = ref(today.slice(0, 7))
+const calendarOffset = ref(0)
+let dateTrigger: HTMLElement | null = null
+const months = computed(() =>
+  Array.from({ length: 2 }, (_, offset) => {
+    const [year = 2026, currentMonth = 1] = month.value.split('-').map(Number)
+    const date = new Date(Date.UTC(year, currentMonth - 1 + offset, 1))
+    const y = date.getUTCFullYear()
+    const m = date.getUTCMonth()
+    const first = date.getUTCDay()
+    const length = new Date(Date.UTC(y, m + 1, 0)).getUTCDate()
+    const days = Array.from({ length: 42 }, (_, index) => {
+      const day = index - first + 1
+      return day < 1 || day > length
+        ? null
+        : {
+            day,
+            value: `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
+          }
+    })
+    return {
+      title: `${y}.${String(m + 1).padStart(2, '0')}`,
+      weeks: Array.from({ length: 6 }, (_, index) => days.slice(index * 7, index * 7 + 7)),
+    }
+  }),
+)
+const monthOptions = computed(() => {
+  const [year = 2026, currentMonth = 1] = month.value.split('-').map(Number)
+  return Array.from({ length: 121 }, (_, index) => {
+    const date = new Date(Date.UTC(year, currentMonth - 1 + index - 60, 1))
+    return date.toISOString().slice(0, 7)
+  })
+})
+function openCalendar(field: 'start' | 'end', event: MouseEvent) {
+  dateTrigger = event.currentTarget instanceof HTMLElement ? event.currentTarget : null
+  const fieldBox = dateTrigger?.closest('.relative_calendar')?.getBoundingClientRect()
+  const searchBox = dateTrigger?.closest('.search_box')?.getBoundingClientRect()
+  calendarOffset.value = fieldBox && searchBox ? searchBox.left - fieldBox.left : 0
+  calendar.value = field
+  const value = dates.value[field].replaceAll('.', '-')
+  month.value = /^\d{4}-\d{2}-\d{2}$/.test(value) ? value.slice(0, 7) : today.slice(0, 7)
+}
+function closeCalendar() {
+  if (!calendar.value) return
+  calendar.value = ''
+  dateTrigger?.focus()
+}
+watch(popup, (value) => {
+  if (value) calendar.value = ''
+})
+function moveMonth(offset: number) {
+  const date = new Date(`${month.value}-01T12:00:00Z`)
+  date.setUTCMonth(date.getUTCMonth() + offset)
+  month.value = date.toISOString().slice(0, 7)
+}
+function canSelect(value: string) {
+  return (
+    value <= today &&
+    (calendar.value !== 'end' ||
+      !dates.value.start ||
+      value >= dates.value.start.replaceAll('.', '-'))
+  )
+}
+function chooseDate(value: string) {
+  if (!calendar.value || !canSelect(value)) return
+  dates.value[calendar.value] = value.replaceAll('-', '.')
+  if (calendar.value === 'start' && dates.value.end && dates.value.end < dates.value.start)
+    dates.value.end = ''
+  closeCalendar()
+}
+function resetDate(field: 'start' | 'end') {
+  dates.value[field] = ''
+  month.value = today.slice(0, 7)
+}
 function showNotice() {
-  archiveDialog.value = '조회 안내'
+  const start = dates.value.start.replaceAll('.', '-')
+  const end = dates.value.end.replaceAll('.', '-')
+  if (!start || !end) return window.alert('조회 시작일과 종료일을 선택해 주세요.')
+  const validDates = [start, end].every((value) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
+    const date = new Date(`${value}T12:00:00Z`)
+    return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
+  })
+  if (!validDates) return window.alert('날짜를 확인해 주세요.')
+  if (start > end || end > today) return window.alert('조회 기간을 확인해 주세요.')
+  archiveDialog.value = '유실물 조회 안내'
 }
 </script>
 
@@ -14,6 +101,7 @@ function showNotice() {
     container-class="container apply"
     :popup="popup"
     @close="popup = ''"
+    @keydown.esc="closeCalendar"
   >
     <h3>기내 유실물 조회</h3>
 
@@ -31,6 +119,7 @@ function showNotice() {
               <div class="calendar_wrap">
                 <input
                   id="sCalendar02"
+                  v-model="dates.start"
                   name="fromdate"
                   type="text"
                   class="mar_ri0 datepicker calr white"
@@ -45,33 +134,124 @@ function showNotice() {
                 <a
                   class="btn_airport type2 calendar_focus"
                   href="#"
-                  @click.prevent="archiveDialog = '시작일 선택 달력보기'"
+                  :aria-expanded="calendar === 'start'"
+                  @click.prevent="openCalendar('start', $event)"
                   ><span class="hidden">시작일 선택 달력보기</span></a
                 >
               </div>
 
-              <div class="calendar_layer">
+              <div
+                v-if="calendar === 'start'"
+                class="calendar_layer"
+                :style="{ left: `${calendarOffset}px` }"
+                role="dialog"
+                aria-label="시작일 선택"
+              >
                 <h4 class="hidden">달력</h4>
                 <div class="calendar_top">
                   <select
+                    v-model="month"
                     class="white"
-                    title="탑승연도및 월"
+                    title="시작일 연도 및 월"
                   >
-                    <option value="">2017.08</option>
+                    <option
+                      v-for="value in monthOptions"
+                      :key="value"
+                      :value="value"
+                    >
+                      {{ value.replace('-', '.') }}
+                    </option>
                   </select>
                 </div>
-                <div class="compareCalendar"></div>
+                <div class="compareCalendar">
+                  <div class="ui-datepicker-inline ui-datepicker-multi ui-datepicker-multi-2">
+                    <div
+                      v-for="(item, index) in months"
+                      :key="item.title"
+                      class="ui-datepicker-group"
+                      :class="
+                        index === 0 ? 'ui-datepicker-group-first' : 'ui-datepicker-group-last'
+                      "
+                    >
+                      <a
+                        v-if="index === 0"
+                        href="#"
+                        class="ui-datepicker-prev"
+                        aria-label="이전 달"
+                        @click.prevent="moveMonth(-1)"
+                        >이전 달</a
+                      >
+                      <a
+                        v-else
+                        href="#"
+                        class="ui-datepicker-next"
+                        aria-label="다음 달"
+                        @click.prevent="moveMonth(1)"
+                        >다음 달</a
+                      >
+                      <div
+                        class="ui-datepicker-title"
+                        aria-live="polite"
+                      >
+                        {{ item.title }}
+                      </div>
+                      <table class="ui-datepicker-calendar">
+                        <caption>
+                          {{
+                            item.title
+                          }}
+                          시작일 선택
+                        </caption>
+                        <thead>
+                          <tr>
+                            <th
+                              v-for="day in ['일', '월', '화', '수', '목', '금', '토']"
+                              :key="day"
+                              scope="col"
+                            >
+                              {{ day }}
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr
+                            v-for="(week, weekIndex) in item.weeks"
+                            :key="weekIndex"
+                          >
+                            <td
+                              v-for="(date, dayIndex) in week"
+                              :key="dayIndex"
+                              :class="{
+                                'ui-state-disabled': date && !canSelect(date.value),
+                                startDay: date && dates.start === date.value.replaceAll('-', '.'),
+                              }"
+                            >
+                              <a
+                                v-if="date"
+                                href="#"
+                                :aria-label="`${date.value} ${['일', '월', '화', '수', '목', '금', '토'][dayIndex]}요일`"
+                                :aria-disabled="!canSelect(date.value)"
+                                :tabindex="canSelect(date.value) ? 0 : -1"
+                                @click.prevent="chooseDate(date.value)"
+                                >{{ date.day }}</a><span v-else>&nbsp;</span>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
                 <span class="cal_status02">시작일</span>
                 <a
                   class="cal_reset"
                   href="#"
-                  @click.prevent="archiveDialog = '달력 새로고침'"
+                  @click.prevent="resetDate('start')"
                   ><span class="hidden">달력 새로고침</span></a
                 >
                 <a
                   class="btn_cal_close"
                   href="#"
-                  @click.prevent="archiveDialog = '닫기'"
+                  @click.prevent="closeCalendar"
                   ><span class="hidden">닫기</span></a
                 >
               </div>
@@ -81,6 +261,7 @@ function showNotice() {
               <div class="calendar_wrap">
                 <input
                   id="sCalendar03"
+                  v-model="dates.end"
                   name="todate"
                   type="text"
                   class="mar_ri0 datepicker calr white"
@@ -95,33 +276,124 @@ function showNotice() {
                 <a
                   class="btn_airport type2 calendar_focus"
                   href="#"
-                  @click.prevent="archiveDialog = '종료일 선택 달력보기'"
+                  :aria-expanded="calendar === 'end'"
+                  @click.prevent="openCalendar('end', $event)"
                   ><span class="hidden">종료일 선택 달력보기</span></a
                 >
               </div>
 
-              <div class="calendar_layer">
+              <div
+                v-if="calendar === 'end'"
+                class="calendar_layer"
+                :style="{ left: `${calendarOffset}px` }"
+                role="dialog"
+                aria-label="종료일 선택"
+              >
                 <h4 class="hidden">달력</h4>
                 <div class="calendar_top">
                   <select
+                    v-model="month"
                     class="white"
-                    title="탑승 종료일"
+                    title="종료일 연도 및 월"
                   >
-                    <option value="">2017.08</option>
+                    <option
+                      v-for="value in monthOptions"
+                      :key="value"
+                      :value="value"
+                    >
+                      {{ value.replace('-', '.') }}
+                    </option>
                   </select>
                 </div>
-                <div class="compareCalendar"></div>
+                <div class="compareCalendar">
+                  <div class="ui-datepicker-inline ui-datepicker-multi ui-datepicker-multi-2">
+                    <div
+                      v-for="(item, index) in months"
+                      :key="item.title"
+                      class="ui-datepicker-group"
+                      :class="
+                        index === 0 ? 'ui-datepicker-group-first' : 'ui-datepicker-group-last'
+                      "
+                    >
+                      <a
+                        v-if="index === 0"
+                        href="#"
+                        class="ui-datepicker-prev"
+                        aria-label="이전 달"
+                        @click.prevent="moveMonth(-1)"
+                        >이전 달</a
+                      >
+                      <a
+                        v-else
+                        href="#"
+                        class="ui-datepicker-next"
+                        aria-label="다음 달"
+                        @click.prevent="moveMonth(1)"
+                        >다음 달</a
+                      >
+                      <div
+                        class="ui-datepicker-title"
+                        aria-live="polite"
+                      >
+                        {{ item.title }}
+                      </div>
+                      <table class="ui-datepicker-calendar">
+                        <caption>
+                          {{
+                            item.title
+                          }}
+                          종료일 선택
+                        </caption>
+                        <thead>
+                          <tr>
+                            <th
+                              v-for="day in ['일', '월', '화', '수', '목', '금', '토']"
+                              :key="day"
+                              scope="col"
+                            >
+                              {{ day }}
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr
+                            v-for="(week, weekIndex) in item.weeks"
+                            :key="weekIndex"
+                          >
+                            <td
+                              v-for="(date, dayIndex) in week"
+                              :key="dayIndex"
+                              :class="{
+                                'ui-state-disabled': date && !canSelect(date.value),
+                                startDay: date && dates.end === date.value.replaceAll('-', '.'),
+                              }"
+                            >
+                              <a
+                                v-if="date"
+                                href="#"
+                                :aria-label="`${date.value} ${['일', '월', '화', '수', '목', '금', '토'][dayIndex]}요일`"
+                                :aria-disabled="!canSelect(date.value)"
+                                :tabindex="canSelect(date.value) ? 0 : -1"
+                                @click.prevent="chooseDate(date.value)"
+                                >{{ date.day }}</a><span v-else>&nbsp;</span>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
                 <span class="cal_status02">종료일</span>
                 <a
                   class="cal_reset"
                   href="#"
-                  @click.prevent="archiveDialog = '달력 새로고침'"
+                  @click.prevent="resetDate('end')"
                   ><span class="hidden">달력 새로고침</span></a
                 >
                 <a
                   class="btn_cal_close"
                   href="#"
-                  @click.prevent="archiveDialog = '닫기'"
+                  @click.prevent="closeCalendar"
                   ><span class="hidden">닫기</span></a
                 >
               </div>
@@ -193,7 +465,7 @@ function showNotice() {
             <button
               class="btn_M red _search"
               type="button"
-              @click.prevent="archiveDialog = '조회하기'"
+              @click.prevent="showNotice"
             >
               조회하기
             </button>

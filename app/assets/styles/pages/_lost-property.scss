@@ -1,0 +1,158 @@
+// reference/calendar.scss에 보존된 달력의 폭, 간격과 이미지 규격을 사용합니다.
+.original-page--lost-property .original-guide {
+  .search_box {
+    position: relative;
+  }
+
+  .relative_calendar {
+    display: inline-block;
+    position: relative;
+  }
+
+  .calendar_layer {
+    position: absolute;
+    top: 45px;
+    left: 0;
+    z-index: 300;
+    width: 1180px;
+    border: 1px solid #ccc;
+    background: #fff;
+    box-shadow: rgba(0, 0, 0, 0.05) 5px 5px 3px;
+    box-sizing: border-box;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 1px;
+      height: 100%;
+      background: #eee;
+    }
+
+    .calendar_top {
+      position: relative;
+      z-index: 2;
+      height: 57px;
+      padding: 7px 25px;
+      border-bottom: 1px solid #eee;
+      background: #fff;
+      box-sizing: border-box;
+
+      select {
+        padding-right: 28px;
+        border: 0;
+        font-size: 18px;
+      }
+    }
+
+    .cal_status02 {
+      position: absolute;
+      top: 11px;
+      right: 551px;
+      z-index: 3;
+      font-size: 24px;
+    }
+
+    .cal_reset,
+    .btn_cal_close {
+      position: absolute;
+      top: 20px;
+      z-index: 3;
+      width: 22px;
+      height: 22px;
+      background: center no-repeat;
+    }
+
+    .cal_reset {
+      right: 65px;
+      width: 19px;
+      height: 19px;
+      background-image: url('/assets/original/a46210091f8a0f613fa9.png');
+    }
+
+    .btn_cal_close {
+      right: 25px;
+      background-image: url('/assets/original/e38965b80793a37dcf12.png');
+    }
+  }
+
+  .compareCalendar {
+    position: relative;
+    display: flow-root;
+
+    .ui-datepicker-group {
+      float: left;
+      width: 50%;
+      padding: 30px 40px 46px;
+      box-sizing: border-box;
+    }
+
+    .ui-datepicker-title {
+      margin-bottom: 25px;
+      font-size: 24px;
+      text-align: center;
+    }
+
+    .ui-datepicker-prev,
+    .ui-datepicker-next {
+      position: absolute;
+      top: 180px;
+      width: 15px;
+      height: 27px;
+      background: center no-repeat;
+      text-indent: -9999px;
+    }
+
+    .ui-datepicker-prev {
+      left: 14px;
+      background-image: url('/assets/original/95bd19e8966f3e247fa1.png');
+    }
+
+    .ui-datepicker-next {
+      right: 14px;
+      background-image: url('/assets/original/5cad827a4cf0cdc41fdf.png');
+    }
+
+    .ui-datepicker-calendar {
+      width: 100%;
+      table-layout: fixed;
+
+      th,
+      td {
+        height: 42px;
+        padding: 0;
+        border: 0;
+        background: #fff;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 400;
+      }
+
+      a {
+        display: block;
+        line-height: 42px;
+      }
+
+      th:first-child,
+      td:first-child a {
+        color: #d60815;
+      }
+
+      th:last-child,
+      td:last-child a {
+        color: #283890;
+      }
+
+      .ui-state-disabled a {
+        color: #999;
+        pointer-events: none;
+      }
+
+      .startDay a {
+        color: #fff;
+        background: #d60815;
+      }
+    }
+  }
+}
