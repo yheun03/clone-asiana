@@ -3,10 +3,9 @@ import type { GuidePage } from '~/types/guide'
 import { image } from '~/constants/assets'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
+const archiveDialog = useState<string>('archive-dialog', () => '')
 function showNotice() {
-  window.alert(
-    '현재 시스템 점검으로 항공권 예매 서비스가 중단되었습니다. 잠시 후 이용해 주시기 바랍니다.',
-  )
+  archiveDialog.value = '조회 안내'
 }
 </script>
 
@@ -101,6 +100,7 @@ function showNotice() {
           <button
             class="test_btn_a btn_S red mar_le10"
             type="button"
+            @click.prevent="archiveDialog = '조회하기'"
           >
             조회하기
           </button>
@@ -112,35 +112,76 @@ function showNotice() {
         <a
           href="#"
           class="btn_first"
+          @click.prevent="archiveDialog = '처음'"
           ><span class="hidden">처음</span></a
         >
         <a
           href="#"
           class="btn_prev"
+          @click.prevent="archiveDialog = '이전'"
           ><span class="hidden">이전</span></a
         >
         <a
           href="#"
           class="on"
+          @click.prevent="archiveDialog = '1'"
           >1</a
         >
-        <a href="#">2</a>
-        <a href="#">3</a>
-        <a href="#">4</a>
-        <a href="#">5</a>
-        <a href="#">6</a>
-        <a href="#">7</a>
-        <a href="#">8</a>
-        <a href="#">9</a>
-        <a href="#">10</a>
+        <a
+          href="#"
+          @click.prevent="archiveDialog = '2'"
+          >2</a
+        >
+        <a
+          href="#"
+          @click.prevent="archiveDialog = '3'"
+          >3</a
+        >
+        <a
+          href="#"
+          @click.prevent="archiveDialog = '4'"
+          >4</a
+        >
+        <a
+          href="#"
+          @click.prevent="archiveDialog = '5'"
+          >5</a
+        >
+        <a
+          href="#"
+          @click.prevent="archiveDialog = '6'"
+          >6</a
+        >
+        <a
+          href="#"
+          @click.prevent="archiveDialog = '7'"
+          >7</a
+        >
+        <a
+          href="#"
+          @click.prevent="archiveDialog = '8'"
+          >8</a
+        >
+        <a
+          href="#"
+          @click.prevent="archiveDialog = '9'"
+          >9</a
+        >
+        <a
+          href="#"
+          @click.prevent="archiveDialog = '10'"
+          >10</a
+        >
         <a
           href="#"
           class="btn_next"
+          @click.prevent="archiveDialog = '다음'"
           ><span class="hidden">다음</span></a
         >
         <a
           href="#"
           class="btn_last"
+          @click.prevent="archiveDialog = '맨끝'"
           ><span class="hidden">맨끝</span></a
         >
       </div>
@@ -182,6 +223,7 @@ function showNotice() {
                   <button
                     class="recommend"
                     type="button"
+                    @click.prevent="archiveDialog = '추천 0'"
                   >
                     <span class="hidden">추천</span><span class="recommend_cnt _layer-data">0</span>
                   </button>
@@ -197,7 +239,7 @@ function showNotice() {
                 id="voteScrapLink"
                 class="bg-like recommend"
                 href="#"
-                @click.prevent=""
+                @click.prevent="archiveDialog = '현재 추천수 0'"
               >
                 <span class="hidden">현재 추천수</span
                 ><span
