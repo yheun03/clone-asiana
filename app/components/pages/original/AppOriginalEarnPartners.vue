@@ -4,8 +4,13 @@ import { image } from '~/constants/assets'
 import { sourceRoute } from '~/utils/source-route'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
+const archiveDialog = useState<string>('archive-dialog', () => '')
 const activeCategory = ref('HOME')
+const customerService = ref(0)
 const selected = ref<Record<string, number>>({
+  'controls-0': 0,
+  'controls-1': 0,
+  'controls-2': 0,
   'faq-0': 0,
   'faq-1': 0,
   'faq-2': 0,
@@ -15,14 +20,16 @@ const selected = ref<Record<string, number>>({
   'faq-6': 0,
   'faq-7': 0,
 })
+function openLegalNotice() {
+  selected.value['controls-0'] = 2
+  popup.value = 'layerNotice'
+}
 function go(target: string) {
   const to = sourceRoute(target)
   navigateTo(to, { external: /^https?:/.test(to) })
 }
 function showNotice() {
-  window.alert(
-    '현재 시스템 점검으로 항공권 예매 서비스가 중단되었습니다. 잠시 후 이용해 주시기 바랍니다.',
-  )
+  archiveDialog.value = '조회 안내'
 }
 </script>
 
@@ -89,6 +96,8 @@ function showNotice() {
                           <a
                             class="swiper-pagination-bullet swiper-pagination-bullet-active"
                             href="#"
+                            aria-disabled="true"
+                            tabindex="-1"
                             @click.prevent=""
                             ><span class="hidden">1번째 슬라이드</span></a
                           >
@@ -96,6 +105,8 @@ function showNotice() {
                         <a
                           class="btn_stop"
                           href="#"
+                          aria-disabled="true"
+                          tabindex="-1"
                           @click.prevent=""
                           ><span class="hidden">정지</span></a
                         >
@@ -119,6 +130,7 @@ function showNotice() {
                       <button
                         class="btn_bookmark"
                         type="button"
+                        @click.prevent="navigateTo('/login?return=/guide/earn-partners')"
                       >
                         즐겨찾는 제휴사 보기 <span>활성</span>
                       </button>
@@ -230,6 +242,7 @@ function showNotice() {
                                   class="btn_first"
                                   type="button"
                                   :disabled="true"
+                                  @click.prevent="archiveDialog = '처음'"
                                 >
                                   <span class="hidden">처음</span>
                                 </button>
@@ -238,6 +251,7 @@ function showNotice() {
                                   class="btn_prev"
                                   type="button"
                                   :disabled="true"
+                                  @click.prevent="archiveDialog = '이전'"
                                 >
                                   <span class="hidden">이전</span>
                                 </button>
@@ -245,22 +259,22 @@ function showNotice() {
                                   ><a
                                     class="_pagerNo on"
                                     href="#"
-                                    @click.prevent=""
+                                    @click.prevent="archiveDialog = '1'"
                                     >1</a
                                   ><a
                                     class="_pagerNo"
                                     href="#"
-                                    @click.prevent=""
+                                    @click.prevent="archiveDialog = '2'"
                                     >2</a
                                   ><a
                                     class="_pagerNo"
                                     href="#"
-                                    @click.prevent=""
+                                    @click.prevent="archiveDialog = '3'"
                                     >3</a
                                   ><a
                                     class="_pagerNo"
                                     href="#"
-                                    @click.prevent=""
+                                    @click.prevent="archiveDialog = '4'"
                                     >4</a
                                   ></span
                                 >
@@ -268,6 +282,7 @@ function showNotice() {
                                   id="nextPage"
                                   class="btn_next"
                                   type="button"
+                                  @click.prevent="archiveDialog = '다음'"
                                 >
                                   <span class="hidden">다음</span>
                                 </button>
@@ -275,6 +290,7 @@ function showNotice() {
                                   id="lastPage"
                                   class="btn_last"
                                   type="button"
+                                  @click.prevent="archiveDialog = '맨끝'"
                                 >
                                   <span class="hidden">맨끝</span>
                                 </button>
@@ -304,6 +320,7 @@ function showNotice() {
                       <button
                         class="btn_popup"
                         type="button"
+                        @click="openLegalNotice"
                       >
                         책임의 한계와 법적 고지
                       </button>
@@ -347,7 +364,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000019"
                             href="#"
-                            @click.prevent=""
+                            @click.prevent="archiveDialog = 'KB국민카드 1,500원당 2~3마일'"
                           >
                             <div class="alliance_logo">
                               <img
@@ -370,7 +387,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000034"
                             href="#"
-                            @click.prevent=""
+                            @click.prevent="archiveDialog = '광주은행 1,000원당 1마일'"
                           >
                             <div class="alliance_logo">
                               <img
@@ -393,7 +410,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000035"
                             href="#"
-                            @click.prevent=""
+                            @click.prevent="archiveDialog = 'NH농협카드 1,000원당 최대 3마일'"
                           >
                             <div class="alliance_logo">
                               <img
@@ -416,7 +433,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000032"
                             href="#"
-                            @click.prevent=""
+                            @click.prevent="archiveDialog = '롯데카드 1,000원당 최대 2마일'"
                           >
                             <div class="alliance_logo">
                               <img
@@ -439,7 +456,10 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000028"
                             href="#"
-                            @click.prevent=""
+                            @click.prevent="
+                              archiveDialog =
+                                '비씨카드 바로카드, 우리은행, IBK기업은행, 제주은행, 부산/경남은행, SC제일은행'
+                            "
                           >
                             <div class="alliance_logo">
                               <img
@@ -465,7 +485,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000030"
                             href="#"
-                            @click.prevent=""
+                            @click.prevent="archiveDialog = '삼성카드'"
                           >
                             <div class="alliance_logo">
                               <img
@@ -488,7 +508,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000021"
                             href="#"
-                            @click.prevent=""
+                            @click.prevent="archiveDialog = '신한카드'"
                           >
                             <div class="alliance_logo">
                               <img
@@ -511,7 +531,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000037"
                             href="#"
-                            @click.prevent=""
+                            @click.prevent="archiveDialog = 'JB전북은행 1,000원당 최대 5마일'"
                           >
                             <div class="alliance_logo">
                               <img
@@ -534,7 +554,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000031"
                             href="#"
-                            @click.prevent=""
+                            @click.prevent="archiveDialog = '하나카드 1,000원당 최대 5마일'"
                           >
                             <div class="alliance_logo">
                               <img
@@ -557,7 +577,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000027"
                             href="#"
-                            @click.prevent=""
+                            @click.prevent="archiveDialog = '한국씨티은행 1,500원당 1마일'"
                           >
                             <div class="alliance_logo">
                               <img
@@ -580,7 +600,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000029"
                             href="#"
-                            @click.prevent=""
+                            @click.prevent="archiveDialog = '현대카드 1,000원당 0.8~1마일'"
                           >
                             <div class="alliance_logo">
                               <img
@@ -603,7 +623,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_CM201907300001143704"
                             href="#"
-                            @click.prevent=""
+                            @click.prevent="archiveDialog = '우체국체크카드 2,500원당 1마일'"
                           >
                             <div class="alliance_logo">
                               <img
@@ -669,6 +689,7 @@ function showNotice() {
                       <button
                         class="btn_bookmark"
                         type="button"
+                        @click.prevent="navigateTo('/login?return=/guide/earn-partners')"
                       >
                         즐겨찾는 제휴사 보기 <span>비활성</span>
                       </button>
@@ -685,6 +706,7 @@ function showNotice() {
                     class="btn_mare_view"
                     style="display: none"
                     type="button"
+                    @click.prevent="archiveDialog = '더보기'"
                   >
                     더보기
                   </button>
@@ -704,6 +726,7 @@ function showNotice() {
                       <button
                         class="btn_popup"
                         type="button"
+                        @click="openLegalNotice"
                       >
                         책임의 한계와 법적 고지
                       </button>
@@ -764,6 +787,7 @@ function showNotice() {
                             id="searchBtn"
                             href="#"
                             class="btn_search"
+                            @click.prevent="archiveDialog = '검색'"
                             ><span class="hidden">검색</span></a
                           >
                         </div>
@@ -775,6 +799,7 @@ function showNotice() {
                       id="BTN_ALL_BOOKMARK"
                       class="btn_bookmark"
                       type="button"
+                      @click.prevent="navigateTo('/login?return=/guide/earn-partners')"
                     >
                       즐겨찾는 제휴사 보기 <span>선택 안됨</span>
                     </button>
@@ -798,14 +823,14 @@ function showNotice() {
                       id="searchOrder1"
                       class="on"
                       href="#"
-                      @click.prevent=""
+                      @click.prevent="archiveDialog = '가나다순'"
                       >가나다순</a
                     >
                     <a
                       id="searchOrder2"
                       class=""
                       href="#"
-                      @click.prevent=""
+                      @click.prevent="archiveDialog = 'ABC순'"
                       >ABC순</a
                     >
                   </div>
@@ -975,30 +1000,40 @@ function showNotice() {
         <div class="pop_cont">
           <div class="tab_wrap3 mar_to30">
             <ul class="tab_head t3">
-              <li>
+              <li :class="{ on: selected['controls-0'] === 0 }">
                 <a
                   href="#"
-                  @click.prevent=""
+                  :aria-selected="selected['controls-0'] === 0"
+                  :title="selected['controls-0'] === 0 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-0'] = 0"
                   ><span>이용안내</span></a
                 >
               </li>
-              <li>
+              <li :class="{ on: selected['controls-0'] === 1 }">
                 <a
                   href="#"
-                  @click.prevent=""
+                  :aria-selected="selected['controls-0'] === 1"
+                  :title="selected['controls-0'] === 1 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-0'] = 1"
                   ><span>유의사항</span></a
                 >
               </li>
-              <li>
+              <li :class="{ on: selected['controls-0'] === 2 }">
                 <a
                   href="#"
-                  @click.prevent=""
+                  :aria-selected="selected['controls-0'] === 2"
+                  :title="selected['controls-0'] === 2 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-0'] = 2"
                   ><span>책임의 한계와 법적 고지</span></a
                 >
               </li>
             </ul>
             <div class="tab_content">
-              <div class="tab_cont _tab">
+              <div
+                v-show="selected['controls-0'] === 0"
+                class="tab_cont _tab"
+                :class="{ on: selected['controls-0'] === 0 }"
+              >
                 <div class="inner">
                   <h4 class="hidden">이용안내</h4>
                   <div
@@ -1015,27 +1050,34 @@ function showNotice() {
                     <div class="tab_wrap5">
                       <div class="tab_head">
                         <ul>
-                          <li class="on">
+                          <li :class="{ on: selected['controls-1'] === 0 }">
                             <a
-                              title="선택됨"
                               style="height: 44px"
                               href="#"
-                              @click.prevent=""
+                              :aria-selected="selected['controls-1'] === 0"
+                              :title="selected['controls-1'] === 0 ? '선택됨' : undefined"
+                              @click.prevent="selected['controls-1'] = 0"
                               >PC</a
                             >
                           </li>
-                          <li>
+                          <li :class="{ on: selected['controls-1'] === 1 }">
                             <a
                               style="height: 44px"
                               href="#"
-                              @click.prevent=""
+                              :aria-selected="selected['controls-1'] === 1"
+                              :title="selected['controls-1'] === 1 ? '선택됨' : undefined"
+                              @click.prevent="selected['controls-1'] = 1"
                               >MOBILE</a
                             >
                           </li>
                         </ul>
                       </div>
                       <div class="tab_content">
-                        <div class="tab_cont on">
+                        <div
+                          v-show="selected['controls-1'] === 0"
+                          class="tab_cont"
+                          :class="{ on: selected['controls-1'] === 0 }"
+                        >
                           <div class="inner">
                             <h4 class="hidden">PC</h4>
                             <div class="icon_row type01 bor_gray">
@@ -1169,7 +1211,11 @@ function showNotice() {
                             </p>
                           </div>
                         </div>
-                        <div class="tab_cont">
+                        <div
+                          v-show="selected['controls-1'] === 1"
+                          class="tab_cont"
+                          :class="{ on: selected['controls-1'] === 1 }"
+                        >
                           <div class="inner">
                             <h4 class="hidden">MOBILE</h4>
                             <div class="icon_row type01 bor_gray">
@@ -1290,7 +1336,11 @@ function showNotice() {
                 </div>
               </div>
 
-              <div class="tab_cont _tab">
+              <div
+                v-show="selected['controls-0'] === 1"
+                class="tab_cont _tab"
+                :class="{ on: selected['controls-0'] === 1 }"
+              >
                 <div class="inner">
                   <h4>유의사항</h4>
                   <h4 class="hidden">유의사항</h4>
@@ -1425,7 +1475,11 @@ function showNotice() {
                 </div>
               </div>
 
-              <div class="tab_cont _tab">
+              <div
+                v-show="selected['controls-0'] === 2"
+                class="tab_cont _tab"
+                :class="{ on: selected['controls-0'] === 2 }"
+              >
                 <div class="inner">
                   <h4 class="hidden">3번째 탭</h4>
                   <h4>책임의 한계와 법적 고지</h4>
@@ -1492,33 +1546,42 @@ function showNotice() {
           <h4>적립불가상품</h4>
           <div class="tab_wrap3">
             <ul class="tab_head t3">
-              <li class="on">
+              <li :class="{ on: selected['controls-2'] === 0 }">
                 <a
-                  title="선택됨"
                   href="#"
-                  @click.prevent=""
+                  :aria-selected="selected['controls-2'] === 0"
+                  :title="selected['controls-2'] === 0 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-2'] = 0"
                   ><span>쇼핑</span></a
                 >
               </li>
 
-              <li>
+              <li :class="{ on: selected['controls-2'] === 1 }">
                 <a
                   href="#"
-                  @click.prevent=""
+                  :aria-selected="selected['controls-2'] === 1"
+                  :title="selected['controls-2'] === 1 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-2'] = 1"
                   ><span>여행</span></a
                 >
               </li>
 
-              <li>
+              <li :class="{ on: selected['controls-2'] === 2 }">
                 <a
                   href="#"
-                  @click.prevent=""
+                  :aria-selected="selected['controls-2'] === 2"
+                  :title="selected['controls-2'] === 2 ? '선택됨' : undefined"
+                  @click.prevent="selected['controls-2'] = 2"
                   ><span>라이프</span></a
                 >
               </li>
             </ul>
             <div class="tab_content">
-              <div class="tab_cont on">
+              <div
+                v-show="selected['controls-2'] === 0"
+                class="tab_cont"
+                :class="{ on: selected['controls-2'] === 0 }"
+              >
                 <div class="inner">
                   <div
                     class="scroll_cont2"
@@ -2144,7 +2207,11 @@ function showNotice() {
                 </div>
               </div>
 
-              <div class="tab_cont">
+              <div
+                v-show="selected['controls-2'] === 1"
+                class="tab_cont"
+                :class="{ on: selected['controls-2'] === 1 }"
+              >
                 <div class="inner">
                   <div
                     class="scroll_cont2"
@@ -2274,7 +2341,11 @@ function showNotice() {
                 </div>
               </div>
 
-              <div class="tab_cont">
+              <div
+                v-show="selected['controls-2'] === 2"
+                class="tab_cont"
+                :class="{ on: selected['controls-2'] === 2 }"
+              >
                 <div class="inner">
                   <div
                     class="scroll_cont2"
@@ -2375,24 +2446,29 @@ function showNotice() {
           <div class="scroll_cont">
             <div class="tab_wrap3">
               <ul class="tab_head t3">
-                <li class="on">
+                <li :class="{ on: customerService === 0 }">
                   <a
-                    title="선택됨"
                     href="#"
-                    @click.prevent=""
+                    :aria-selected="customerService === 0"
+                    @click.prevent="customerService = 0"
                     ><span>쇼핑</span></a
                   >
                 </li>
-                <li>
+                <li :class="{ on: customerService === 1 }">
                   <a
                     href="#"
-                    @click.prevent=""
+                    :aria-selected="customerService === 1"
+                    @click.prevent="customerService = 1"
                     ><span>여행/라이프</span></a
                   >
                 </li>
               </ul>
               <div class="tab_content">
-                <div class="tab_cont on">
+                <div
+                  v-show="customerService === 0"
+                  class="tab_cont"
+                  :class="{ on: customerService === 0 }"
+                >
                   <div class="inner">
                     <h4 class="hidden">쇼핑</h4>
 
@@ -2878,7 +2954,11 @@ function showNotice() {
                   </div>
                 </div>
 
-                <div class="tab_cont">
+                <div
+                  v-show="customerService === 1"
+                  class="tab_cont"
+                  :class="{ on: customerService === 1 }"
+                >
                   <div class="inner">
                     <h4 class="hidden">여행</h4>
 
@@ -3080,7 +3160,11 @@ function showNotice() {
                   </div>
                 </div>
 
-                <div class="tab_cont">
+                <div
+                  v-show="customerService === 1"
+                  class="tab_cont"
+                  :class="{ on: customerService === 1 }"
+                >
                   <div class="inner">
                     <h4 class="hidden">라이프</h4>
 
@@ -3165,7 +3249,11 @@ function showNotice() {
                   </div>
                 </div>
 
-                <div class="tab_cont">
+                <div
+                  v-show="customerService === 2"
+                  class="tab_cont"
+                  :class="{ on: customerService === 2 }"
+                >
                   <div class="inner">
                     <h4 class="hidden">포인트 전환</h4>
 
