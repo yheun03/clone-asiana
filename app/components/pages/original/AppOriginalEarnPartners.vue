@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { GuidePage } from '~/types/guide'
+import cards from '~/data/preserved-card-partners.json'
 import { image } from '~/constants/assets'
 import { sourceRoute } from '~/utils/source-route'
 defineProps<{ page: GuidePage }>()
@@ -7,6 +8,13 @@ const popup = ref('')
 const archiveDialog = useState<string>('archive-dialog', () => '')
 const activeCategory = ref('HOME')
 const customerService = ref(0)
+const selectedCard = ref('')
+const card = computed(() => cards.find((item) => item.id === selectedCard.value))
+function openCard(id: string) {
+  if (!cards.some((item) => item.id === id)) return
+  selectedCard.value = id
+  popup.value = 'layerPopup'
+}
 const selected = ref<Record<string, number>>({
   'controls-0': 0,
   'controls-1': 0,
@@ -364,7 +372,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000019"
                             href="#"
-                            @click.prevent="archiveDialog = 'KB국민카드 1,500원당 2~3마일'"
+                            @click.prevent="openCard('PEA_0000000000000019')"
                           >
                             <div class="alliance_logo">
                               <img
@@ -387,7 +395,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000034"
                             href="#"
-                            @click.prevent="archiveDialog = '광주은행 1,000원당 1마일'"
+                            @click.prevent="openCard('PEA_0000000000000034')"
                           >
                             <div class="alliance_logo">
                               <img
@@ -410,7 +418,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000035"
                             href="#"
-                            @click.prevent="archiveDialog = 'NH농협카드 1,000원당 최대 3마일'"
+                            @click.prevent="openCard('PEA_0000000000000035')"
                           >
                             <div class="alliance_logo">
                               <img
@@ -433,7 +441,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000032"
                             href="#"
-                            @click.prevent="archiveDialog = '롯데카드 1,000원당 최대 2마일'"
+                            @click.prevent="openCard('PEA_0000000000000032')"
                           >
                             <div class="alliance_logo">
                               <img
@@ -456,10 +464,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000028"
                             href="#"
-                            @click.prevent="
-                              archiveDialog =
-                                '비씨카드 바로카드, 우리은행, IBK기업은행, 제주은행, 부산/경남은행, SC제일은행'
-                            "
+                            @click.prevent="openCard('PEA_0000000000000028')"
                           >
                             <div class="alliance_logo">
                               <img
@@ -485,7 +490,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000030"
                             href="#"
-                            @click.prevent="archiveDialog = '삼성카드'"
+                            @click.prevent="openCard('PEA_0000000000000030')"
                           >
                             <div class="alliance_logo">
                               <img
@@ -508,7 +513,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000021"
                             href="#"
-                            @click.prevent="archiveDialog = '신한카드'"
+                            @click.prevent="openCard('PEA_0000000000000021')"
                           >
                             <div class="alliance_logo">
                               <img
@@ -531,7 +536,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000037"
                             href="#"
-                            @click.prevent="archiveDialog = 'JB전북은행 1,000원당 최대 5마일'"
+                            @click.prevent="openCard('PEA_0000000000000037')"
                           >
                             <div class="alliance_logo">
                               <img
@@ -554,7 +559,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000031"
                             href="#"
-                            @click.prevent="archiveDialog = '하나카드 1,000원당 최대 5마일'"
+                            @click.prevent="openCard('PEA_0000000000000031')"
                           >
                             <div class="alliance_logo">
                               <img
@@ -577,7 +582,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000027"
                             href="#"
-                            @click.prevent="archiveDialog = '한국씨티은행 1,500원당 1마일'"
+                            @click.prevent="openCard('PEA_0000000000000027')"
                           >
                             <div class="alliance_logo">
                               <img
@@ -600,7 +605,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_PEA_0000000000000029"
                             href="#"
-                            @click.prevent="archiveDialog = '현대카드 1,000원당 0.8~1마일'"
+                            @click.prevent="openCard('PEA_0000000000000029')"
                           >
                             <div class="alliance_logo">
                               <img
@@ -623,7 +628,7 @@ function showNotice() {
                           <a
                             id="btn_layerPopup_CM201907300001143704"
                             href="#"
-                            @click.prevent="archiveDialog = '우체국체크카드 2,500원당 1마일'"
+                            @click.prevent="openCard('CM201907300001143704')"
                           >
                             <div class="alliance_logo">
                               <img
@@ -3373,13 +3378,13 @@ function showNotice() {
       </div>
     </div>
     <div
-      v-if="popup === 'layerPopup'"
+      v-if="popup === 'layerPopup' && card"
       id="layerPopup"
       class="layer_wrap cardlistPopup"
       style="display: block"
       role="dialog"
       aria-modal="true"
-      aria-label=""
+      :aria-label="card.name"
     >
       <div
         class="dim_layer"
@@ -3392,17 +3397,24 @@ function showNotice() {
         <div class="aff_topbox">
           <div class="inner">
             <div class="text_wrap">
-              <h4 id="_partner_name"></h4>
+              <h4 id="_partner_name">{{ card.name }}</h4>
               <p
                 id="_partner_introduce"
                 class="desc"
-              ></p>
+              >
+                {{ card.description }}
+              </p>
             </div>
             <div class="logobox">
               <div
                 id="_alliance_logo"
                 class="alliance_logo"
-              ></div>
+              >
+                <img
+                  :src="image(card.logo)"
+                  :alt="card.name"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -3411,7 +3423,41 @@ function showNotice() {
             id="_partner_info"
             class="scroll_cont2"
             tabindex="0"
-          ></div>
+          >
+            <p class="original-guide__unavailable">
+              카드별 상세 혜택과 약관은 보존되지 않았습니다.
+            </p>
+            <table
+              v-if="card.contact"
+              class="table_list mar_to20"
+            >
+              <caption>
+                {{
+                  card.contact.name
+                }}
+                고객센터
+              </caption>
+              <tbody>
+                <tr>
+                  <th scope="row">홈페이지</th>
+                  <td>
+                    <a
+                      :href="card.contact.homepage"
+                      class="link_popup"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >{{ card.contact.homepage }}<span class="hidden"> 새창</span></a
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">전화번호</th>
+                  <td>{{ card.contact.phone }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="mar_to20">자세한 내용은 신용카드사 고객센터로 문의 바랍니다.</p>
+          </div>
         </div>
         <a
           class="dim_close white"

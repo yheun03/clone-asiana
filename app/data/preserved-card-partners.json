@@ -1,0 +1,122 @@
+[
+  {
+    "id": "PEA_0000000000000019",
+    "name": "KB국민카드",
+    "description": "1,500원당 2~3마일",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20180330/5cb50453-8066-4115-801b-54a9a8426e99.jpeg",
+    "contact": {
+      "name": "국민카드",
+      "homepage": "http://www.kbcard.com",
+      "phone": "1588-1688"
+    }
+  },
+  {
+    "id": "PEA_0000000000000034",
+    "name": "광주은행",
+    "description": "1,000원당 1마일",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20180416/a439174a-a5f0-42ec-86e3-808eeaf3510b.jpeg",
+    "contact": null
+  },
+  {
+    "id": "PEA_0000000000000035",
+    "name": "NH농협카드",
+    "description": "1,000원당 최대 3마일",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20180330/c85db59b-501a-4039-a34a-885af328a8a1.jpeg",
+    "contact": {
+      "name": "NH농협카드",
+      "homepage": "http://card.nonghyup.com",
+      "phone": "1588-2100"
+    }
+  },
+  {
+    "id": "PEA_0000000000000032",
+    "name": "롯데카드",
+    "description": "1,000원당 최대 2마일",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20220722/2ab7e82e-43a5-4b09-8d50-ec73b707e64f.jpeg",
+    "contact": {
+      "name": "롯데카드",
+      "homepage": "http://www.lottecard.co.kr",
+      "phone": "1588-8100"
+    }
+  },
+  {
+    "id": "PEA_0000000000000028",
+    "name": "비씨카드",
+    "description": "바로카드, 우리은행, IBK기업은행, 제주은행, 부산/경남은행, SC제일은행",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20180330/4c4c71ec-1ce5-4e3a-a9a1-cce3022f1e64.jpeg",
+    "contact": {
+      "name": "비씨카드",
+      "homepage": "http://www.bccard.com",
+      "phone": "1588-4000"
+    }
+  },
+  {
+    "id": "PEA_0000000000000030",
+    "name": "삼성카드",
+    "description": "",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20220623/d06eabc1-1071-4300-95e4-db050bc52ad0.png",
+    "contact": {
+      "name": "삼성카드",
+      "homepage": "http://www.samsungcard.com",
+      "phone": "1588-8700"
+    }
+  },
+  {
+    "id": "PEA_0000000000000021",
+    "name": "신한카드",
+    "description": "",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20220722/41d73dfb-976d-4dac-b698-1564471a0127.jpeg",
+    "contact": {
+      "name": "신한카드",
+      "homepage": "http://www.shinhancard.com",
+      "phone": "1544-7000"
+    }
+  },
+  {
+    "id": "PEA_0000000000000037",
+    "name": "JB전북은행",
+    "description": "1,000원당 최대 5마일",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20180416/0f032e65-1c2c-4861-9089-41064eb291ae.jpeg",
+    "contact": null
+  },
+  {
+    "id": "PEA_0000000000000031",
+    "name": "하나카드",
+    "description": "1,000원당 최대 5마일",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20180330/45b586d0-512f-456e-8ab9-3f8cc6cbca45.jpeg",
+    "contact": {
+      "name": "하나카드",
+      "homepage": "http://www.hanaskcard.com",
+      "phone": "1599-1155"
+    }
+  },
+  {
+    "id": "PEA_0000000000000027",
+    "name": "한국씨티은행",
+    "description": "1,500원당 1마일",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20180330/b11d26aa-342c-4669-9dbe-d656eeab9983.jpeg",
+    "contact": {
+      "name": "씨티카드",
+      "homepage": "http://www.citibank.co.kr",
+      "phone": "1566-1000"
+    }
+  },
+  {
+    "id": "PEA_0000000000000029",
+    "name": "현대카드",
+    "description": "1,000원당 0.8~1마일",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20180330/056523fe-787e-4e17-8025-375b487b4c86.jpeg",
+    "contact": {
+      "name": "현대카드",
+      "homepage": "http://www.hyundaicard.com",
+      "phone": "1577-6000"
+    }
+  },
+  {
+    "id": "CM201907300001143704",
+    "name": "우체국체크카드",
+    "description": "2,500원당 1마일",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20190930/536468ab-543f-49ff-b8ad-450b2c8125ab.png",
+    "contact": null
+  }
+]
