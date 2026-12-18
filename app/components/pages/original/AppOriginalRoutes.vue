@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import type { GuidePage } from '~/types/guide'
-import { sourceRoute } from '~/utils/source-route'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
-function go(target: string) {
-  const to = sourceRoute(target)
-  navigateTo(to, { external: /^https?:/.test(to) })
+const origin = ref({ code: 'ICN', name: '서울(인천)' })
+const openRoute = ref('')
+const tooltipOpen = ref(false)
+function chooseOrigin(airport: { code: string; name: string }) {
+  origin.value = airport
+  openRoute.value = ''
+  popup.value = ''
 }
 function showNotice() {
   window.alert(
@@ -45,18 +48,13 @@ function showNotice() {
             <div class="tab_cabin">
               <ul>
                 <li>
-                  <a
-                    href="#"
-                    @click.prevent=""
-                    >여행 정보</a
-                  >
+                  <NuxtLink to="/guide/destinations">여행 정보</NuxtLink>
                 </li>
                 <li class="on">
-                  <a
+                  <NuxtLink
                     title="선택됨"
-                    href="#"
-                    @click.prevent=""
-                    >운항 노선</a
+                    to="/guide/routes"
+                    >운항 노선</NuxtLink
                   >
                 </li>
               </ul>
@@ -71,7 +69,7 @@ function showNotice() {
               class="btn_airport02"
               href="#"
               @click.prevent="popup = 'allAirport'"
-              >서울(인천)(ICN)</a
+              >{{ origin.name }}({{ origin.code }})</a
             >
           </div>
         </div>
@@ -79,9 +77,20 @@ function showNotice() {
 
       <div class="inner_container">
         <div class="box_navigqtion_route">
-          <h4><span class="col_red">서울(인천)(ICN)</span> 출발 운항 노선입니다.</h4>
+          <p
+            v-if="origin.code !== 'ICN'"
+            class="original-guide__unavailable"
+          >
+            선택하신 출발지의 운항 노선 본문은 보존되지 않았습니다.
+          </p>
+          <h4>
+            <span class="col_red">{{ origin.name }}({{ origin.code }})</span> 출발 운항 노선입니다.
+          </h4>
 
-          <div class="tab_wrap5">
+          <div
+            v-if="origin.code === 'ICN'"
+            class="tab_wrap5"
+          >
             <div class="tab_head">
               <ul>
                 <li class="on">
@@ -133,46 +142,53 @@ function showNotice() {
                         <td>
                           <ul class="navigqtion_route_list">
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'CAN'"
+                                  @click.prevent="openRoute = openRoute === 'CAN' ? '' : 'CAN'"
                                   >광저우(廣州)<span class="letter">CAN</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'CAN' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="CAN"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'CAN' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=CAN',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'CAN' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="CAN"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'CAN' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -181,46 +197,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'NGO'"
+                                  @click.prevent="openRoute = openRoute === 'NGO' ? '' : 'NGO'"
                                   >나고야<span class="letter">NGO</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'NGO' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="NGO"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'NGO' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=NGO',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'NGO' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="NGO"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'NGO' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -229,46 +252,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'NKG'"
+                                  @click.prevent="openRoute = openRoute === 'NKG' ? '' : 'NKG'"
                                   >난징(南京)<span class="letter">NKG</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'NKG' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="NKG"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'NKG' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=NKG',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'NKG' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="NKG"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'NKG' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -277,46 +307,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'DLC'"
+                                  @click.prevent="openRoute = openRoute === 'DLC' ? '' : 'DLC'"
                                   >다롄(大連)<span class="letter">DLC</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'DLC' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="DLC"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'DLC' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=DLC',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'DLC' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="DLC"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'DLC' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -325,46 +362,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'NRT'"
+                                  @click.prevent="openRoute = openRoute === 'NRT' ? '' : 'NRT'"
                                   >도쿄(나리타)<span class="letter">NRT</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'NRT' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="NRT"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'NRT' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=NRT',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'NRT' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="NRT"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'NRT' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -373,46 +417,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'HND'"
+                                  @click.prevent="openRoute = openRoute === 'HND' ? '' : 'HND'"
                                   >도쿄(하네다)<span class="letter">HND</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'HND' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="HND"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'HND' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=HND',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'HND' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="HND"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'HND' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -421,46 +472,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'KMI'"
+                                  @click.prevent="openRoute = openRoute === 'KMI' ? '' : 'KMI'"
                                   >미야자키<span class="letter">KMI</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'KMI' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="KMI"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'KMI' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=KMI',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'KMI' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="KMI"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'KMI' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -469,46 +527,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'PEK'"
+                                  @click.prevent="openRoute = openRoute === 'PEK' ? '' : 'PEK'"
                                   >베이징(北京)<span class="letter">PEK</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'PEK' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="PEK"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'PEK' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=PEK',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'PEK' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="PEK"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'PEK' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -517,46 +582,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'CTS'"
+                                  @click.prevent="openRoute = openRoute === 'CTS' ? '' : 'CTS'"
                                   >삿포로(치토세)<span class="letter">CTS</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'CTS' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="CTS"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'CTS' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=CTS',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'CTS' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="CTS"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'CTS' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -565,46 +637,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'PVG'"
+                                  @click.prevent="openRoute = openRoute === 'PVG' ? '' : 'PVG'"
                                   >상하이(上海)/푸동<span class="letter">PVG</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'PVG' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="PVG"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'PVG' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=PVG',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'PVG' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="PVG"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'PVG' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -613,46 +692,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'SZX'"
+                                  @click.prevent="openRoute = openRoute === 'SZX' ? '' : 'SZX'"
                                   >선전(深圳)<span class="letter">SZX</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'SZX' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="SZX"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'SZX' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=SZX',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'SZX' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="SZX"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'SZX' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -661,46 +747,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'SDJ'"
+                                  @click.prevent="openRoute = openRoute === 'SDJ' ? '' : 'SDJ'"
                                   >센다이<span class="letter">SDJ</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'SDJ' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="SDJ"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'SDJ' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=SDJ',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'SDJ' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="SDJ"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'SDJ' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -709,46 +802,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'XIY'"
+                                  @click.prevent="openRoute = openRoute === 'XIY' ? '' : 'XIY'"
                                   >시안(西安)<span class="letter">XIY</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'XIY' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="XIY"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'XIY' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=XIY',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'XIY' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="XIY"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'XIY' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -757,46 +857,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'YNJ'"
+                                  @click.prevent="openRoute = openRoute === 'YNJ' ? '' : 'YNJ'"
                                   >옌지(延吉)<span class="letter">YNJ</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'YNJ' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="YNJ"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'YNJ' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=YNJ',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'YNJ' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="YNJ"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'YNJ' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -805,46 +912,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'YNZ'"
+                                  @click.prevent="openRoute = openRoute === 'YNZ' ? '' : 'YNZ'"
                                   >옌청(塩城)<span class="letter">YNZ</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'YNZ' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="YNZ"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'YNZ' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=YNZ',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'YNZ' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="YNZ"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'YNZ' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -853,46 +967,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'KIX'"
+                                  @click.prevent="openRoute = openRoute === 'KIX' ? '' : 'KIX'"
                                   >오사카(간사이)<span class="letter">KIX</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'KIX' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="KIX"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'KIX' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=KIX',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'KIX' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="KIX"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'KIX' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -901,46 +1022,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'OKA'"
+                                  @click.prevent="openRoute = openRoute === 'OKA' ? '' : 'OKA'"
                                   >오키나와<span class="letter">OKA</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'OKA' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="OKA"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'OKA' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=OKA',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'OKA' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="OKA"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'OKA' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -949,46 +1077,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'CSX'"
+                                  @click.prevent="openRoute = openRoute === 'CSX' ? '' : 'CSX'"
                                   >창사(長沙)<span class="letter">CSX</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'CSX' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="CSX"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'CSX' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=CSX',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'CSX' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="CSX"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'CSX' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -997,46 +1132,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'CGQ'"
+                                  @click.prevent="openRoute = openRoute === 'CGQ' ? '' : 'CGQ'"
                                   >창춘(長春)<span class="letter">CGQ</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'CGQ' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="CGQ"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'CGQ' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=CGQ',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'CGQ' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="CGQ"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'CGQ' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -1045,46 +1187,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'TFU'"
+                                  @click.prevent="openRoute = openRoute === 'TFU' ? '' : 'TFU'"
                                   >청두(成都)/톈푸<span class="letter">TFU</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'TFU' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="TFU"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'TFU' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=TFU',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'TFU' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="TFU"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'TFU' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -1093,46 +1242,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'TPE'"
+                                  @click.prevent="openRoute = openRoute === 'TPE' ? '' : 'TPE'"
                                   >타이베이<span class="letter">TPE</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'TPE' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="TPE"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'TPE' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=TPE',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'TPE' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="TPE"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'TPE' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -1141,46 +1297,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'TSN'"
+                                  @click.prevent="openRoute = openRoute === 'TSN' ? '' : 'TSN'"
                                   >톈진(天津)<span class="letter">TSN</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'TSN' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="TSN"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'TSN' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=TSN',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'TSN' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="TSN"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'TSN' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -1189,46 +1352,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'HRB'"
+                                  @click.prevent="openRoute = openRoute === 'HRB' ? '' : 'HRB'"
                                   >하얼빈(哈爾濱)<span class="letter">HRB</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'HRB' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="HRB"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'HRB' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=HRB',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'HRB' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="HRB"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'HRB' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -1237,46 +1407,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'HGH'"
+                                  @click.prevent="openRoute = openRoute === 'HGH' ? '' : 'HGH'"
                                   >항저우(杭州)<span class="letter">HGH</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'HGH' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="HGH"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'HGH' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=HGH',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'HGH' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="HGH"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'HGH' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -1285,46 +1462,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'HKG'"
+                                  @click.prevent="openRoute = openRoute === 'HKG' ? '' : 'HKG'"
                                   >홍콩<span class="letter">HKG</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'HKG' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="HKG"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'HKG' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=HKG',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'HKG' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="HKG"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'HKG' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -1333,46 +1517,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'FUK'"
+                                  @click.prevent="openRoute = openRoute === 'FUK' ? '' : 'FUK'"
                                   >후쿠오카<span class="letter">FUK</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'FUK' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="FUK"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'FUK' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=FUK',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'FUK' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="FUK"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'FUK' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -1381,46 +1572,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'UKB'"
+                                  @click.prevent="openRoute = openRoute === 'UKB' ? '' : 'UKB'"
                                   >고베<span class="letter">UKB</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'UKB' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="UKB"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'UKB' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=UKB',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'UKB' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="UKB"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'UKB' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -1436,46 +1634,53 @@ function showNotice() {
                         <td>
                           <ul class="navigqtion_route_list">
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'MNL'"
+                                  @click.prevent="openRoute = openRoute === 'MNL' ? '' : 'MNL'"
                                   >마닐라<span class="letter">MNL</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'MNL' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="MNL"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'MNL' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=MNL',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'MNL' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="MNL"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'MNL' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -1484,46 +1689,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'BKK'"
+                                  @click.prevent="openRoute = openRoute === 'BKK' ? '' : 'BKK'"
                                   >방콕<span class="letter">BKK</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'BKK' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="BKK"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'BKK' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=BKK',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'BKK' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="BKK"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'BKK' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -1532,46 +1744,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'SIN'"
+                                  @click.prevent="openRoute = openRoute === 'SIN' ? '' : 'SIN'"
                                   >싱가포르<span class="letter">SIN</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'SIN' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="SIN"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'SIN' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=SIN',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'SIN' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="SIN"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'SIN' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -1580,46 +1799,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'CGK'"
+                                  @click.prevent="openRoute = openRoute === 'CGK' ? '' : 'CGK'"
                                   >자카르타<span class="letter">CGK</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'CGK' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="CGK"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'CGK' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=CGK',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'CGK' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="CGK"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'CGK' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -1628,46 +1854,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'CRK'"
+                                  @click.prevent="openRoute = openRoute === 'CRK' ? '' : 'CRK'"
                                   >클라크필드<span class="letter">CRK</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'CRK' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="CRK"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'CRK' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=CRK',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'CRK' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="CRK"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'CRK' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -1676,46 +1909,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'HKT'"
+                                  @click.prevent="openRoute = openRoute === 'HKT' ? '' : 'HKT'"
                                   >푸껫<span class="letter">HKT</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'HKT' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="HKT"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'HKT' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=HKT',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'HKT' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="HKT"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'HKT' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -1724,46 +1964,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'KTI'"
+                                  @click.prevent="openRoute = openRoute === 'KTI' ? '' : 'KTI'"
                                   >프놈펜<span class="letter">KTI</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'KTI' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="KTI"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'KTI' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=KTI',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'KTI' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="KTI"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'KTI' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -1772,46 +2019,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'HAN'"
+                                  @click.prevent="openRoute = openRoute === 'HAN' ? '' : 'HAN'"
                                   >하노이<span class="letter">HAN</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'HAN' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="HAN"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'HAN' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=HAN',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'HAN' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="HAN"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'HAN' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -1820,46 +2074,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'SGN'"
+                                  @click.prevent="openRoute = openRoute === 'SGN' ? '' : 'SGN'"
                                   >호찌민<span class="letter">SGN</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'SGN' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="SGN"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'SGN' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=SGN',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'SGN' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="SGN"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'SGN' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -1875,46 +2136,53 @@ function showNotice() {
                         <td>
                           <ul class="navigqtion_route_list">
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'JFK'"
+                                  @click.prevent="openRoute = openRoute === 'JFK' ? '' : 'JFK'"
                                   >뉴욕(JFK)<span class="letter">JFK</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'JFK' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="JFK"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'JFK' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=JFK',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'JFK' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="JFK"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'JFK' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -1923,46 +2191,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'LAX'"
+                                  @click.prevent="openRoute = openRoute === 'LAX' ? '' : 'LAX'"
                                   >로스앤젤레스<span class="letter">LAX</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'LAX' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="LAX"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'LAX' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=LAX',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'LAX' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="LAX"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'LAX' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -1971,46 +2246,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'SFO'"
+                                  @click.prevent="openRoute = openRoute === 'SFO' ? '' : 'SFO'"
                                   >샌프란시스코<span class="letter">SFO</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'SFO' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="SFO"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'SFO' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=SFO',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'SFO' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="SFO"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'SFO' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2026,46 +2308,53 @@ function showNotice() {
                         <td>
                           <ul class="navigqtion_route_list">
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'LHR'"
+                                  @click.prevent="openRoute = openRoute === 'LHR' ? '' : 'LHR'"
                                   >런던(히드로)<span class="letter">LHR</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'LHR' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="LHR"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'LHR' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=LHR',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'LHR' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="LHR"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'LHR' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2074,46 +2363,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'FCO'"
+                                  @click.prevent="openRoute = openRoute === 'FCO' ? '' : 'FCO'"
                                   >로마(다빈치)<span class="letter">FCO</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'FCO' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="FCO"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'FCO' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=FCO',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'FCO' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="FCO"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'FCO' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2122,46 +2418,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'MXP'"
+                                  @click.prevent="openRoute = openRoute === 'MXP' ? '' : 'MXP'"
                                   >밀라노(말펜사)<span class="letter">MXP</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'MXP' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="MXP"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'MXP' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=MXP',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'MXP' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="MXP"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'MXP' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2170,46 +2473,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'BCN'"
+                                  @click.prevent="openRoute = openRoute === 'BCN' ? '' : 'BCN'"
                                   >바르셀로나<span class="letter">BCN</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'BCN' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="BCN"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'BCN' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=BCN',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'BCN' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="BCN"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'BCN' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2218,46 +2528,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'IST'"
+                                  @click.prevent="openRoute = openRoute === 'IST' ? '' : 'IST'"
                                   >이스탄불<span class="letter">IST</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'IST' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="IST"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'IST' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=IST',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'IST' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="IST"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'IST' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2266,46 +2583,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'CDG'"
+                                  @click.prevent="openRoute = openRoute === 'CDG' ? '' : 'CDG'"
                                   >파리(샤를 드골)<span class="letter">CDG</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'CDG' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="CDG"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'CDG' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=CDG',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'CDG' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="CDG"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'CDG' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2314,46 +2638,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'PRG'"
+                                  @click.prevent="openRoute = openRoute === 'PRG' ? '' : 'PRG'"
                                   >프라하<span class="letter">PRG</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'PRG' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="PRG"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'PRG' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=PRG',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'PRG' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="PRG"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'PRG' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2362,46 +2693,53 @@ function showNotice() {
                             </li>
 
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'FRA'"
+                                  @click.prevent="openRoute = openRoute === 'FRA' ? '' : 'FRA'"
                                   >프랑크푸르트<span class="letter">FRA</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'FRA' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="FRA"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'FRA' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=FRA',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'FRA' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="FRA"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'FRA' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2417,46 +2755,53 @@ function showNotice() {
                         <td>
                           <ul class="navigqtion_route_list">
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'SYD'"
+                                  @click.prevent="openRoute = openRoute === 'SYD' ? '' : 'SYD'"
                                   >시드니<span class="letter">SYD</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'SYD' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="SYD"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'SYD' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=SYD',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'SYD' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="SYD"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'SYD' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2472,46 +2817,53 @@ function showNotice() {
                         <td>
                           <ul class="navigqtion_route_list">
                             <li>
-                              <div class="route_wrap">
+                              <div
+                                class="route_wrap"
+                                @keydown.esc="openRoute = ''"
+                              >
                                 <a
                                   class="open_route"
                                   href="#"
-                                  @click.prevent=""
+                                  :aria-expanded="openRoute === 'UBN'"
+                                  @click.prevent="openRoute = openRoute === 'UBN' ? '' : 'UBN'"
                                   >울란바타르<span class="letter">UBN</span>
                                 </a>
-                                <div class="layer_route">
+                                <div
+                                  class="layer_route"
+                                  :style="{ display: openRoute === 'UBN' ? 'block' : 'none' }"
+                                >
                                   <ul>
                                     <li class="schedule">
-                                      <a
+                                      <NuxtLink
                                         id="aSchedule"
                                         data-departureairport="ICN"
                                         data-arrivalairport="UBN"
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'UBN' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href="/guide/airport"
-                                        @click.prevent="
-                                          go(
-                                            'https://flyasiana.com/C/KR/KO/travel/airport?airportCd=UBN',
-                                          )
-                                        "
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'UBN' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
+                                      <NuxtLink
                                         id="aReserve"
                                         data-departureairport="ICN"
                                         data-arrivalairport="UBN"
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'UBN' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2563,24 +2915,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'PUS' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'PUS' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'PUS' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2597,24 +2955,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'TAE' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'TAE' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'TAE' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2638,24 +3002,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'KHH' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'KHH' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'KHH' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2672,24 +3042,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'KMJ' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'KMJ' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'KMJ' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2706,24 +3082,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'NGO' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'NGO' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'NGO' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2740,24 +3122,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'NRT' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'NRT' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'NRT' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2774,24 +3162,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'HND' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'HND' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'HND' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2808,24 +3202,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'CTS' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'CTS' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'CTS' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2842,24 +3242,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'SHE' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'SHE' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'SHE' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2876,24 +3282,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'SZX' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'SZX' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'SZX' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2910,24 +3322,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'KIX' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'KIX' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'KIX' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2944,24 +3362,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'KIX' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'KIX' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'KIX' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -2978,24 +3402,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'OKA' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'OKA' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'OKA' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3012,24 +3442,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'TAO' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'TAO' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'TAO' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3046,24 +3482,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'TAO' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'TAO' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'TAO' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3080,24 +3522,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'TPE' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'TPE' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'TPE' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3114,24 +3562,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'TPE' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'TPE' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'TPE' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3148,24 +3602,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'HKG' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'HKG' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'HKG' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3182,24 +3642,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'FUK' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'FUK' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'FUK' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3216,24 +3682,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'FUK' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'FUK' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'FUK' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3250,24 +3722,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'NGS' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'NGS' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'NGS' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3284,24 +3762,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'MFM' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'MFM' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'MFM' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3318,24 +3802,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'MFM' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'MFM' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'MFM' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3352,24 +3842,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'TNA' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'TNA' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'TNA' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3386,24 +3882,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'WUX' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'WUX' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'WUX' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3420,24 +3922,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'FOC' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'FOC' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'FOC' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3454,24 +3962,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'WUH' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'WUH' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'WUH' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3488,24 +4002,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'HFE' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'HFE' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'HFE' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3522,24 +4042,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'KMG' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'KMG' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'KMG' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3556,24 +4082,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'XMN' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'XMN' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'XMN' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3590,24 +4122,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'CGO' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'CGO' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'CGO' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3624,24 +4162,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'KOJ' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'KOJ' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'KOJ' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3658,24 +4202,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'OKJ' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'OKJ' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'OKJ' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3692,24 +4242,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'AOJ' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'AOJ' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'AOJ' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3726,24 +4282,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'KMQ' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'KMQ' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'KMQ' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3760,24 +4322,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'KIJ' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'KIJ' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'KIJ' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3801,24 +4369,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'CXR' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'CXR' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'CXR' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3835,24 +4409,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'MNL' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'MNL' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'MNL' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3869,24 +4449,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'BKK' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'BKK' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'BKK' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3903,24 +4489,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'BKK' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'BKK' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'BKK' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3937,24 +4529,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'CEB' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'CEB' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'CEB' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -3971,24 +4569,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'SIN' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'SIN' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'SIN' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4005,24 +4609,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'SIN' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'SIN' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'SIN' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4039,24 +4649,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'CGK' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'CGK' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'CGK' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4073,24 +4689,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'DPS' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'DPS' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'DPS' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4107,24 +4729,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'KUL' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'KUL' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'KUL' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4147,24 +4775,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'DEL' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'DEL' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'DEL' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4174,11 +4808,13 @@ function showNotice() {
                                   <a
                                     class="btn_info"
                                     href="#"
-                                    @click.prevent=""
+                                    :aria-expanded="tooltipOpen"
+                                    @click.prevent="tooltipOpen = !tooltipOpen"
                                     >도움말</a
                                   >
                                   <div
                                     class="layer_tooltip left type2"
+                                    :style="{ display: tooltipOpen ? 'block' : 'none' }"
                                     style="width: 290px"
                                   >
                                     <div class="inner">
@@ -4187,7 +4823,7 @@ function showNotice() {
                                     <a
                                       class="tooltip_close"
                                       href="#"
-                                      @click.prevent=""
+                                      @click.prevent="tooltipOpen = false"
                                       ><span class="hidden">닫기</span></a
                                     >
                                   </div>
@@ -4211,24 +4847,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'SFO' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'SFO' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'SFO' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4245,24 +4887,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'YVR' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'YVR' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'YVR' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4279,24 +4927,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'YYZ' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'YYZ' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'YYZ' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4320,24 +4974,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'BUD' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'BUD' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'BUD' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4354,24 +5014,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'IST' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'IST' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'IST' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4388,24 +5054,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'CDG' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'CDG' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'CDG' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4422,24 +5094,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'PRG' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'PRG' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'PRG' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4456,24 +5134,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'LIS' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'LIS' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'LIS' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4490,24 +5174,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'MAD' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'MAD' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'MAD' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4531,24 +5221,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'DOH' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'DOH' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'DOH' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4565,24 +5261,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'ADD' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'ADD' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'ADD' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4599,24 +5301,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'AUH' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'AUH' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'AUH' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4640,24 +5348,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'SYD' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'SYD' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'SYD' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4674,24 +5388,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'AKL' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'AKL' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'AKL' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4708,24 +5428,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'BNE' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'BNE' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'BNE' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4749,24 +5475,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'UBN' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'UBN' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'UBN' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4783,24 +5515,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'ALA' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'ALA' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'ALA' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4817,24 +5555,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'TAS' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'TAS' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'TAS' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4851,24 +5595,30 @@ function showNotice() {
                                 <div class="layer_route">
                                   <ul>
                                     <li class="schedule">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >스케줄 조회하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/schedule',
+                                          query: { origin: origin.code, destination: 'TSE' },
+                                        }"
+                                        >스케줄 조회하기</NuxtLink
                                       >
                                     </li>
                                     <li class="airport">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >공항정보 보기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/guide/airport',
+                                          query: { airportCd: 'TSE' },
+                                        }"
+                                        >공항정보 보기</NuxtLink
                                       >
                                     </li>
                                     <li class="reserve">
-                                      <a
-                                        href="#"
-                                        @click.prevent=""
-                                        >항공권 예약하기</a
+                                      <NuxtLink
+                                        :to="{
+                                          path: '/booking',
+                                          query: { origin: origin.code, destination: 'TSE' },
+                                        }"
+                                        >항공권 예약하기</NuxtLink
                                       >
                                     </li>
                                   </ul>
@@ -4899,8 +5649,9 @@ function showNotice() {
                   항공사별 공동운항 노선은 공동운항 안내에서 확인하실 수 있습니다.&nbsp;<a
                     title="새창"
                     class="btn_arrow"
-                    href="#"
-                    @click.prevent=""
+                    href="https://flyasiana.com/C/KR/KO/menu/id/CM201802220000728499"
+                    target="_blank"
+                    rel="noopener"
                     >공동운항 안내</a
                   >
                 </li>
@@ -4920,1522 +5671,11 @@ function showNotice() {
         </div>
       </div>
     </div>
-    <div
-      v-if="popup === 'allAirport'"
-      id="allAirport"
-      class="layer_wrap"
-      style="display: block"
-      role="dialog"
-      aria-modal="true"
-      aria-label="공항 선택"
-    >
-      <div
-        class="dim_layer"
-        @click.prevent="popup = ''"
-      ></div>
-      <div
-        class="layer_pop select_airport"
-        style="top: 464.5px"
-      >
-        <div class="pop_header">
-          <h3 class="tit">공항 선택</h3>
-        </div>
-        <div class="pop_cont">
-          <div class="flights_list national">
-            <div class="list_nation">
-              <ul>
-                <li class="active">
-                  <a
-                    id="cntnnt"
-                    data-cntnnt="KR"
-                    title="선택됨"
-                    href="#"
-                    @click.prevent=""
-                  >
-                    한국
-                  </a>
-                </li>
-
-                <li>
-                  <a
-                    id="cntnnt"
-                    data-cntnnt="NA"
-                    href="#"
-                    @click.prevent=""
-                  >
-                    동북아시아
-                  </a>
-                </li>
-
-                <li>
-                  <a
-                    id="cntnnt"
-                    data-cntnnt="EA"
-                    href="#"
-                    @click.prevent=""
-                  >
-                    동남아시아
-                  </a>
-                </li>
-
-                <li>
-                  <a
-                    id="cntnnt"
-                    data-cntnnt="US"
-                    href="#"
-                    @click.prevent=""
-                  >
-                    미주
-                  </a>
-                </li>
-
-                <li>
-                  <a
-                    id="cntnnt"
-                    data-cntnnt="EU"
-                    href="#"
-                    @click.prevent=""
-                  >
-                    유럽
-                  </a>
-                </li>
-
-                <li>
-                  <a
-                    id="cntnnt"
-                    data-cntnnt="AF"
-                    href="#"
-                    @click.prevent=""
-                  >
-                    중동/아프리카
-                  </a>
-                </li>
-
-                <li>
-                  <a
-                    id="cntnnt"
-                    data-cntnnt="AU"
-                    href="#"
-                    @click.prevent=""
-                  >
-                    대양주
-                  </a>
-                </li>
-
-                <li>
-                  <a
-                    id="cntnnt"
-                    data-cntnnt="RU"
-                    href="#"
-                    @click.prevent=""
-                  >
-                    몽골/중앙아시아
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div class="list_airport">
-              <div class="national_listbox active">
-                <h6>취항지</h6>
-                <ul class="city_list">
-                  <li class="on">
-                    <a
-                      data-airportnm="서울(인천)"
-                      data-airportcd="ICN"
-                      title="선택됨"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">서울(인천)</span>
-                      <span class="abbr">ICN</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="서울(김포)"
-                      data-airportcd="GMP"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">서울(김포)</span>
-                      <span class="abbr">GMP</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="제주"
-                      data-airportcd="CJU"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">제주</span>
-                      <span class="abbr">CJU</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="청주"
-                      data-airportcd="CJJ"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">청주</span>
-                      <span class="abbr">CJJ</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="광주"
-                      data-airportcd="KWJ"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">광주</span>
-                      <span class="abbr">KWJ</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="대구"
-                      data-airportcd="TAE"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">대구</span>
-                      <span class="abbr">TAE</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="여수"
-                      data-airportcd="RSU"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">여수</span>
-                      <span class="abbr">RSU</span>
-                    </a>
-                  </li>
-                </ul>
-
-                <h6>미취항지</h6>
-                <ul class="city_list">
-                  <li>
-                    <a
-                      data-airportnm="부산"
-                      data-airportcd="PUS"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">부산</span>
-                      <span class="abbr">PUS</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="무안"
-                      data-airportcd="MWX"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">무안</span>
-                      <span class="abbr">MWX</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="진주/사천"
-                      data-airportcd="HIN"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">진주/사천</span>
-                      <span class="abbr">HIN</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="울산"
-                      data-airportcd="USN"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">울산</span>
-                      <span class="abbr">USN</span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="list_airport">
-              <div class="national_listbox">
-                <h6>취항지</h6>
-                <ul class="city_list">
-                  <li>
-                    <a
-                      data-airportnm="광저우(廣州)"
-                      data-airportcd="CAN"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">광저우(廣州)</span>
-                      <span class="abbr">CAN</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="나고야"
-                      data-airportcd="NGO"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">나고야</span>
-                      <span class="abbr">NGO</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="난징(南京)"
-                      data-airportcd="NKG"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">난징(南京)</span>
-                      <span class="abbr">NKG</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="다롄(大連)"
-                      data-airportcd="DLC"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">다롄(大連)</span>
-                      <span class="abbr">DLC</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="도쿄(나리타)"
-                      data-airportcd="NRT"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">도쿄(나리타)</span>
-                      <span class="abbr">NRT</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="도쿄(하네다)"
-                      data-airportcd="HND"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">도쿄(하네다)</span>
-                      <span class="abbr">HND</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="미야자키"
-                      data-airportcd="KMI"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">미야자키</span>
-                      <span class="abbr">KMI</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="베이징(北京)"
-                      data-airportcd="PEK"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">베이징(北京)</span>
-                      <span class="abbr">PEK</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="삿포로(치토세)"
-                      data-airportcd="CTS"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">삿포로(치토세)</span>
-                      <span class="abbr">CTS</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="상하이(上海)/푸동"
-                      data-airportcd="PVG"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">상하이(上海)/푸동</span>
-                      <span class="abbr">PVG</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="상하이(上海)"
-                      data-airportcd="SHA"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">상하이(上海)</span>
-                      <span class="abbr">SHA</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="선전(深圳)"
-                      data-airportcd="SZX"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">선전(深圳)</span>
-                      <span class="abbr">SZX</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="센다이"
-                      data-airportcd="SDJ"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">센다이</span>
-                      <span class="abbr">SDJ</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="시안(西安)"
-                      data-airportcd="XIY"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">시안(西安)</span>
-                      <span class="abbr">XIY</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="옌지(延吉)"
-                      data-airportcd="YNJ"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">옌지(延吉)</span>
-                      <span class="abbr">YNJ</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="옌청(塩城)"
-                      data-airportcd="YNZ"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">옌청(塩城)</span>
-                      <span class="abbr">YNZ</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="오사카(간사이)"
-                      data-airportcd="KIX"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">오사카(간사이)</span>
-                      <span class="abbr">KIX</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="오키나와"
-                      data-airportcd="OKA"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">오키나와</span>
-                      <span class="abbr">OKA</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="창사(長沙)"
-                      data-airportcd="CSX"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">창사(長沙)</span>
-                      <span class="abbr">CSX</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="창춘(長春)"
-                      data-airportcd="CGQ"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">창춘(長春)</span>
-                      <span class="abbr">CGQ</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="청두(成都)/톈푸"
-                      data-airportcd="TFU"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">청두(成都)/톈푸</span>
-                      <span class="abbr">TFU</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="타이베이"
-                      data-airportcd="TPE"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">타이베이</span>
-                      <span class="abbr">TPE</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="톈진(天津)"
-                      data-airportcd="TSN"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">톈진(天津)</span>
-                      <span class="abbr">TSN</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="하얼빈(哈爾濱)"
-                      data-airportcd="HRB"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">하얼빈(哈爾濱)</span>
-                      <span class="abbr">HRB</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="항저우(杭州)"
-                      data-airportcd="HGH"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">항저우(杭州)</span>
-                      <span class="abbr">HGH</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="홍콩"
-                      data-airportcd="HKG"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">홍콩</span>
-                      <span class="abbr">HKG</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="후쿠오카"
-                      data-airportcd="FUK"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">후쿠오카</span>
-                      <span class="abbr">FUK</span>
-                    </a>
-                  </li>
-                </ul>
-
-                <h6>미취항지</h6>
-                <ul class="city_list">
-                  <li>
-                    <a
-                      data-airportnm="가오슝"
-                      data-airportcd="KHH"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">가오슝</span>
-                      <span class="abbr">KHH</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="구마모토"
-                      data-airportcd="KMJ"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">구마모토</span>
-                      <span class="abbr">KMJ</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="선양(瀋陽)"
-                      data-airportcd="SHE"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">선양(瀋陽)</span>
-                      <span class="abbr">SHE</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="아사히카와"
-                      data-airportcd="AKJ"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">아사히카와</span>
-                      <span class="abbr">AKJ</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="옌타이(煙臺)"
-                      data-airportcd="YNT"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">옌타이(煙臺)</span>
-                      <span class="abbr">YNT</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="웨이하이(威海)"
-                      data-airportcd="WEH"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">웨이하이(威海)</span>
-                      <span class="abbr">WEH</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="청두(成都)/톈푸"
-                      data-airportcd="CTU"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">청두(成都)/톈푸</span>
-                      <span class="abbr">CTU</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="충칭(重慶)"
-                      data-airportcd="CKG"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">충칭(重慶)</span>
-                      <span class="abbr">CKG</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="칭다오(靑島)"
-                      data-airportcd="TAO"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">칭다오(靑島)</span>
-                      <span class="abbr">TAO</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="다카마쓰"
-                      data-airportcd="TAK"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">다카마쓰</span>
-                      <span class="abbr">TAK</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="마카우"
-                      data-airportcd="MFM"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">마카우</span>
-                      <span class="abbr">MFM</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="시즈오카"
-                      data-airportcd="FSZ"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">시즈오카</span>
-                      <span class="abbr">FSZ</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="지난(濟南)"
-                      data-airportcd="TNA"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">지난(濟南)</span>
-                      <span class="abbr">TNA</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="히로시마"
-                      data-airportcd="HIJ"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">히로시마</span>
-                      <span class="abbr">HIJ</span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="list_airport">
-              <div class="national_listbox">
-                <h6>취항지</h6>
-                <ul class="city_list">
-                  <li>
-                    <a
-                      data-airportnm="마닐라"
-                      data-airportcd="MNL"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">마닐라</span>
-                      <span class="abbr">MNL</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="방콕"
-                      data-airportcd="BKK"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">방콕</span>
-                      <span class="abbr">BKK</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="싱가포르"
-                      data-airportcd="SIN"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">싱가포르</span>
-                      <span class="abbr">SIN</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="자카르타"
-                      data-airportcd="CGK"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">자카르타</span>
-                      <span class="abbr">CGK</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="치앙마이"
-                      data-airportcd="CNX"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">치앙마이</span>
-                      <span class="abbr">CNX</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="클라크필드"
-                      data-airportcd="CRK"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">클라크필드</span>
-                      <span class="abbr">CRK</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="푸껫"
-                      data-airportcd="HKT"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">푸껫</span>
-                      <span class="abbr">HKT</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="프놈펜"
-                      data-airportcd="KTI"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">프놈펜</span>
-                      <span class="abbr">KTI</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="하노이"
-                      data-airportcd="HAN"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">하노이</span>
-                      <span class="abbr">HAN</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="호찌민"
-                      data-airportcd="SGN"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">호찌민</span>
-                      <span class="abbr">SGN</span>
-                    </a>
-                  </li>
-                </ul>
-
-                <h6>미취항지</h6>
-                <ul class="city_list">
-                  <li>
-                    <a
-                      data-airportnm="나트랑"
-                      data-airportcd="CXR"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">나트랑</span>
-                      <span class="abbr">CXR</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="다낭"
-                      data-airportcd="DAD"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">다낭</span>
-                      <span class="abbr">DAD</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="세부"
-                      data-airportcd="CEB"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">세부</span>
-                      <span class="abbr">CEB</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="푸꾸옥"
-                      data-airportcd="PQC"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">푸꾸옥</span>
-                      <span class="abbr">PQC</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="덴파사르 발리"
-                      data-airportcd="DPS"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">덴파사르 발리</span>
-                      <span class="abbr">DPS</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="보라카이"
-                      data-airportcd="KLO"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">보라카이</span>
-                      <span class="abbr">KLO</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="씨엠립"
-                      data-airportcd="REP"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">씨엠립</span>
-                      <span class="abbr">REP</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="양곤"
-                      data-airportcd="RGN"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">양곤</span>
-                      <span class="abbr">RGN</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="코타키나발루"
-                      data-airportcd="BKI"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">코타키나발루</span>
-                      <span class="abbr">BKI</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="콜롬보"
-                      data-airportcd="CMB"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">콜롬보</span>
-                      <span class="abbr">CMB</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="크라비"
-                      data-airportcd="KBV"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">크라비</span>
-                      <span class="abbr">KBV</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="델리"
-                      data-airportcd="DEL"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">델리</span>
-                      <span class="abbr">DEL</span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="list_airport">
-              <div class="national_listbox">
-                <h6>취항지</h6>
-                <ul class="city_list">
-                  <li>
-                    <a
-                      data-airportnm="뉴욕(JFK)"
-                      data-airportcd="JFK"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">뉴욕(JFK)</span>
-                      <span class="abbr">JFK</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="로스앤젤레스"
-                      data-airportcd="LAX"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">로스앤젤레스</span>
-                      <span class="abbr">LAX</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="샌프란시스코"
-                      data-airportcd="SFO"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">샌프란시스코</span>
-                      <span class="abbr">SFO</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="하와이(호놀룰루)"
-                      data-airportcd="HNL"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">하와이(호놀룰루)</span>
-                      <span class="abbr">HNL</span>
-                    </a>
-                  </li>
-                </ul>
-
-                <h6>미취항지</h6>
-                <ul class="city_list">
-                  <li>
-                    <a
-                      data-airportnm="시애틀"
-                      data-airportcd="SEA"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">시애틀</span>
-                      <span class="abbr">SEA</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="시카고(오헤어)"
-                      data-airportcd="ORD"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">시카고(오헤어)</span>
-                      <span class="abbr">ORD</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="괌"
-                      data-airportcd="GUM"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">괌</span>
-                      <span class="abbr">GUM</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="그린베이"
-                      data-airportcd="GRB"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">그린베이</span>
-                      <span class="abbr">GRB</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="내쉬빌"
-                      data-airportcd="BNA"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">내쉬빌</span>
-                      <span class="abbr">BNA</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="뉴올리언스"
-                      data-airportcd="MSY"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">뉴올리언스</span>
-                      <span class="abbr">MSY</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="뉴욕(뉴어크)"
-                      data-airportcd="EWR"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">뉴욕(뉴어크)</span>
-                      <span class="abbr">EWR</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="뉴욕(라가디아)"
-                      data-airportcd="LGA"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">뉴욕(라가디아)</span>
-                      <span class="abbr">LGA</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="댈러스"
-                      data-airportcd="DFW"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">댈러스</span>
-                      <span class="abbr">DFW</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="덴버"
-                      data-airportcd="DEN"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">덴버</span>
-                      <span class="abbr">DEN</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="디모인"
-                      data-airportcd="DSM"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">디모인</span>
-                      <span class="abbr">DSM</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="디트로이트"
-                      data-airportcd="DTW"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">디트로이트</span>
-                      <span class="abbr">DTW</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="라스베이거스"
-                      data-airportcd="LAS"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">라스베이거스</span>
-                      <span class="abbr">LAS</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="롤리더럼"
-                      data-airportcd="RDU"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">롤리더럼</span>
-                      <span class="abbr">RDU</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="루이빌"
-                      data-airportcd="SDF"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">루이빌</span>
-                      <span class="abbr">SDF</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="리노"
-                      data-airportcd="RNO"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">리노</span>
-                      <span class="abbr">RNO</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="매디슨"
-                      data-airportcd="MSN"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">매디슨</span>
-                      <span class="abbr">MSN</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="멤피스"
-                      data-airportcd="MEM"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">멤피스</span>
-                      <span class="abbr">MEM</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="미니애폴리스"
-                      data-airportcd="MSP"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">미니애폴리스</span>
-                      <span class="abbr">MSP</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="벤쿠버"
-                      data-airportcd="YVR"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">벤쿠버</span>
-                      <span class="abbr">YVR</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="보스톤"
-                      data-airportcd="BOS"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">보스톤</span>
-                      <span class="abbr">BOS</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="새너제이"
-                      data-airportcd="SJC"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">새너제이</span>
-                      <span class="abbr">SJC</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="샌디에이고"
-                      data-airportcd="SAN"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">샌디에이고</span>
-                      <span class="abbr">SAN</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="샬럿"
-                      data-airportcd="CLT"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">샬럿</span>
-                      <span class="abbr">CLT</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="세인트루이스"
-                      data-airportcd="STL"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">세인트루이스</span>
-                      <span class="abbr">STL</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="솔트레이크시티"
-                      data-airportcd="SLC"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">솔트레이크시티</span>
-                      <span class="abbr">SLC</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="스포칸"
-                      data-airportcd="GEG"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">스포칸</span>
-                      <span class="abbr">GEG</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="신시내티"
-                      data-airportcd="CVG"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">신시내티</span>
-                      <span class="abbr">CVG</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="애틀란타"
-                      data-airportcd="ATL"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">애틀란타</span>
-                      <span class="abbr">ATL</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="앵커리지"
-                      data-airportcd="ANC"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">앵커리지</span>
-                      <span class="abbr">ANC</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="오스틴"
-                      data-airportcd="AUS"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">오스틴</span>
-                      <span class="abbr">AUS</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="올랜도"
-                      data-airportcd="MCO"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">올랜도</span>
-                      <span class="abbr">MCO</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="워싱턴(DCA)"
-                      data-airportcd="DCA"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">워싱턴(DCA)</span>
-                      <span class="abbr">DCA</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="워싱턴(IAD)"
-                      data-airportcd="IAD"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">워싱턴(IAD)</span>
-                      <span class="abbr">IAD</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      data-airportnm="유진"
-                      data-airportcd="EUG"
-                      href="#"
-                      @click.prevent=""
-                    >
-                      <span class="cname">유진</span>
-                      <span class="abbr">EUG</span>
-                    </a>
-                  </li>
-
-                  <li></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <AppOriginalAirportDialog
+      :open="popup === 'allAirport'"
+      :selected-code="origin.code"
+      @close="popup = ''"
+      @select="chooseOrigin"
+    />
   </AppOriginalGuide>
 </template>
