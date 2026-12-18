@@ -225,11 +225,7 @@ function go(target: string) {
                 >
               </li>
               <li>
-                <NuxtLink
-                  :to="sourceRoute('/C/KR/KO/etc/sitemap')"
-                  @click.prevent="go('/C/KR/KO/etc/sitemap')"
-                  >사이트 맵</NuxtLink
-                >
+                <NuxtLink to="/sitemap">사이트 맵</NuxtLink>
               </li>
             </ul>
           </dd>
@@ -261,6 +257,10 @@ function go(target: string) {
         </ul>
         <div class="copy_area">
           <p class="copy">© ASIANA AIRLINES. All rights reserved.</p>
+          <p class="site-footer__archive-note">
+            비공식 홈페이지 아카이브입니다. 실제 예약과 발권은 제공하지 않습니다.
+            <NuxtLink to="/sitemap">프로젝트 안내와 사이트 맵</NuxtLink>
+          </p>
           <button
             class="btn_popup"
             :href="

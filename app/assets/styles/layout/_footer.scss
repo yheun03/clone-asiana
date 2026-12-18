@@ -782,3 +782,14 @@
     right: 0;
   }
 }
+
+.site-footer__archive-note {
+  margin-top: 12px;
+  color: #666;
+  font-size: 12px;
+  line-height: 1.6;
+
+  a {
+    text-decoration: underline;
+  }
+}
