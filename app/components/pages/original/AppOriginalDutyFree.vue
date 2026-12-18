@@ -182,13 +182,15 @@ function go(target: string) {
       기내 면세품 구입 시 마일리지로 결제 가능하며, 주문은 [아시아나클럽 &gt; 마일리지 사용] 에서
       가능합니다.
     </p>
-    <button
+    <a
       class="btn_popup mar_to20"
       title="새 창 열림"
-      type="button"
+      href="https://dutyfree.flyasiana.com/mi/product/mileageShopProductPageView.do"
+      target="_blank"
+      rel="noopener noreferrer"
     >
       바로가기
-    </button>
+    </a>
     <h4>지불방법 및 신용카드 사용 안내</h4>
     <div class="line_row_wrap bor_gray">
       <dl class="line_row">
