@@ -219,9 +219,11 @@ function showNotice() {
             </ul>
             <a
               id="noti_more"
-              href="#notice"
+              href="https://flyasiana.com/C/KR/KO/customer/notice/list"
               class="btn_more"
-              @click.prevent="archiveDialog = '공지사항 더보기'"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="새창"
               ><span class="hidden">공지사항 더보기</span></a
             >
           </div>
