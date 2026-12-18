@@ -1,0 +1,170 @@
+[
+  {
+    "id": "SYS0562",
+    "name": "에게안항공",
+    "code": "A3",
+    "englishName": "Aegean Airlines",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20220927/ee1409b2-768b-45e0-938e-b401dcdf267f.jpeg"
+  },
+  {
+    "id": "SYS0537",
+    "name": "에어캐나다",
+    "code": "AC",
+    "englishName": "Air Canada",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20220927/de36a869-ac42-4251-a438-be0d24195f98.jpeg"
+  },
+  {
+    "id": "SYS0539",
+    "name": "에어인디아",
+    "code": "AI",
+    "englishName": "Air India",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20240111/df1ac963-4e30-4217-8977-b4f64c635042.jpeg"
+  },
+  {
+    "id": "SYS0554",
+    "name": "아비앙카항공",
+    "code": "AV",
+    "englishName": "Avianca",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20231124/ab4de637-fa67-4d46-adad-d24965a75a45.jpeg"
+  },
+  {
+    "id": "SYS0543",
+    "name": "에바항공",
+    "code": "BR",
+    "englishName": "Eva Air",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20220927/5694dc75-9585-4c3d-8e8a-db8da645fa08.jpeg"
+  },
+  {
+    "id": "SYS0536",
+    "name": "에어차이나",
+    "code": "CA",
+    "englishName": "Air China",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20180409/51adfeb7-1272-4dc1-a618-b959a61d1a11.jpeg"
+  },
+  {
+    "id": "SYS0552",
+    "name": "코파항공",
+    "code": "CM",
+    "englishName": "Copa Airlines",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20180409/cc5c308b-6faa-4a04-ac42-205fc30cbdea.jpeg"
+  },
+  {
+    "id": "SYS0551",
+    "name": "에티오피아항공",
+    "code": "ET",
+    "englishName": "Ethiopian Airlines",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20240726/863633cf-b069-4377-93b8-b064b057eb65.jpeg"
+  },
+  {
+    "id": "SYS0560",
+    "name": "루프트한자",
+    "code": "LH",
+    "englishName": "Lufthansa",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20190918/dc16f975-72f1-4935-81f2-d04fc6c7750b.jpeg"
+  },
+  {
+    "id": "SYS0549",
+    "name": "LOT 폴란드항공",
+    "code": "LO",
+    "englishName": "LOT Polish Airlines",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20180410/a0ec4525-b4ce-4836-b49d-a324759d4cb0.jpeg"
+  },
+  {
+    "id": "SYS0559",
+    "name": "스위스항공",
+    "code": "LX",
+    "englishName": "Swiss Airlines",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20180409/84f4e511-b092-442c-962a-8a577c6ad304.jpeg"
+  },
+  {
+    "id": "SYS0545",
+    "name": "이집트에어",
+    "code": "MS",
+    "englishName": "Egypt Air",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20180409/3672f743-51b8-4995-b050-2a3185b2226d.jpeg"
+  },
+  {
+    "id": "SYS0550",
+    "name": "전일본공수",
+    "code": "NH",
+    "englishName": "All Nippon Airways",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20180409/5a3bbe24-83cc-40e2-bc1e-85e51c84d31e.jpeg"
+  },
+  {
+    "id": "SYS0546",
+    "name": "에어뉴질랜드",
+    "code": "NZ",
+    "englishName": "Air New Zealand",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20180409/c5873d09-7256-4661-8283-0ca6cb82da70.jpeg"
+  },
+  {
+    "id": "SYS0553",
+    "name": "오스트리아항공",
+    "code": "OS",
+    "englishName": "Austrian Airlines",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20220927/9216acfe-cc75-4a12-a920-9299ef32b276.jpeg"
+  },
+  {
+    "id": "SYS0538",
+    "name": "크로아티아항공",
+    "code": "OU",
+    "englishName": "Croatia Airlines",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20240726/60c5be61-bee3-45db-aa10-8cf643f14d6e.jpeg"
+  },
+  {
+    "id": "SYS0541",
+    "name": "사우스아프리카항공",
+    "code": "SA",
+    "englishName": "South African Airways",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20220927/a6141a77-173e-4273-9947-6812b8431c13.jpeg"
+  },
+  {
+    "id": "SYS0555",
+    "name": "브뤼셀항공",
+    "code": "SN",
+    "englishName": "Brussels Airlines",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20220927/1ac91c39-8606-40ee-9c4a-bbc513362643.jpeg"
+  },
+  {
+    "id": "SYS0540",
+    "name": "싱가포르항공",
+    "code": "SQ",
+    "englishName": "Singapore Airlines",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20220927/41954671-3ee7-4338-b4c6-1b73eee6a319.jpeg"
+  },
+  {
+    "id": "SYS0548",
+    "name": "타이항공",
+    "code": "TG",
+    "englishName": "Thai Airways",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20180409/c3771101-c645-4baf-a2d9-552086ea5fc1.jpeg"
+  },
+  {
+    "id": "SYS0544",
+    "name": "터키항공",
+    "code": "TK",
+    "englishName": "Turkish Airlines",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20190918/7f597ff1-13de-4a9e-9b25-743b0343bf59.jpeg"
+  },
+  {
+    "id": "SYS0561",
+    "name": "탑포르투칼",
+    "code": "TP",
+    "englishName": "Tap Portugal",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20221026/c84b5607-1e42-4ff8-aab9-7f0d7278cddc.jpeg"
+  },
+  {
+    "id": "SYS0547",
+    "name": "유나이티드항공",
+    "code": "UA",
+    "englishName": "United Airlines",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20180409/bd1842a2-e4c2-43df-a0f3-edffd4118433.jpeg"
+  },
+  {
+    "id": "SYS0542",
+    "name": "심천항공",
+    "code": "ZH",
+    "englishName": "Shenzhen Airlines",
+    "logo": "https://ozimg.flyasiana.com/temp/image/20220927/0b3fdfd2-d82b-42fe-b76c-92e201663c48.jpeg"
+  }
+]
