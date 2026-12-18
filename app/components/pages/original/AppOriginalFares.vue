@@ -3,6 +3,7 @@ import type { GuidePage } from '~/types/guide'
 import { sourceRoute } from '~/utils/source-route'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
+const archiveDialog = useState<string>('archive-dialog', () => '')
 const route = useRoute()
 const activeTab = computed(() => Math.max(0, Math.min(1, Number(route.query.tab) || 0)))
 function go(target: string) {
@@ -69,6 +70,7 @@ function go(target: string) {
                 data-fare="IN"
                 title="국내선_총액운임(요금)표_202305_한글.pdf 다운로드"
                 type="button"
+                @click.prevent="archiveDialog = '일반운임 및 요금표'"
               >
                 일반운임 및 요금표
               </button>
@@ -650,12 +652,14 @@ function go(target: string) {
               >
                 <p class="fsz_17">일본 노선</p>
                 <div>
-                  <button
+                  <a
                     class="btn_down"
-                    type="button"
+                    href="https://flyasiana.com/C/KR/KO/common/file/download-static-file/files/company/regular_fare/ko/pdf/FareTable_JPN_2612(KOR)"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     다운로드
-                  </button>
+                  </a>
                 </div>
               </li>
               <li
@@ -663,12 +667,14 @@ function go(target: string) {
               >
                 <p class="fsz_17">중국 노선</p>
                 <div>
-                  <button
+                  <a
                     class="btn_down"
-                    type="button"
+                    href="https://flyasiana.com/C/KR/KO/common/file/download-static-file/files/company/regular_fare/ko/pdf/FareTable_CHN_2612(KOR)"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     다운로드
-                  </button>
+                  </a>
                 </div>
               </li>
               <li
@@ -676,12 +682,14 @@ function go(target: string) {
               >
                 <p class="fsz_17">미국 노선</p>
                 <div>
-                  <button
+                  <a
                     class="btn_down"
-                    type="button"
+                    href="https://flyasiana.com/C/KR/KO/common/file/download-static-file/files/company/regular_fare/ko/pdf/FareTable_AMR_2612(KOR)"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     다운로드
-                  </button>
+                  </a>
                 </div>
               </li>
               <li
@@ -689,12 +697,14 @@ function go(target: string) {
               >
                 <p class="fsz_17">동남아 노선</p>
                 <div>
-                  <button
+                  <a
                     class="btn_down"
-                    type="button"
+                    href="https://flyasiana.com/C/KR/KO/common/file/download-static-file/files/company/regular_fare/ko/pdf/FareTable_SEA_2612(KOR)"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     다운로드
-                  </button>
+                  </a>
                 </div>
               </li>
               <li
@@ -702,12 +712,14 @@ function go(target: string) {
               >
                 <p class="fsz_17">유럽 노선</p>
                 <div>
-                  <button
+                  <a
                     class="btn_down"
-                    type="button"
+                    href="https://flyasiana.com/C/KR/KO/common/file/download-static-file/files/company/regular_fare/ko/pdf/FareTable_EUR_2612(KOR)"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     다운로드
-                  </button>
+                  </a>
                 </div>
               </li>
               <li
@@ -715,12 +727,14 @@ function go(target: string) {
               >
                 <p class="fsz_17">대양주 노선</p>
                 <div>
-                  <button
+                  <a
                     class="btn_down"
-                    type="button"
+                    href="https://flyasiana.com/C/KR/KO/common/file/download-static-file/files/company/regular_fare/ko/pdf/FareTable_OCN_2612(KOR)"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     다운로드
-                  </button>
+                  </a>
                 </div>
               </li>
               <li
@@ -728,12 +742,14 @@ function go(target: string) {
               >
                 <p class="fsz_17">독립국가연합 (CIS) 노선</p>
                 <div>
-                  <button
+                  <a
                     class="btn_down"
-                    type="button"
+                    href="https://flyasiana.com/C/KR/KO/common/file/download-static-file/files/company/regular_fare/ko/pdf/FareTable_CIS_2612(KOR)"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     다운로드
-                  </button>
+                  </a>
                 </div>
               </li>
             </ul>
@@ -744,12 +760,14 @@ function go(target: string) {
               >
                 <p class="fsz_17">초과 수하물 요금표</p>
                 <div>
-                  <button
+                  <a
                     class="btn_down"
-                    type="button"
+                    href="https://flyasiana.com/C/KR/KO/common/file/download-static-file/files/company/regular_fare/ko/pdf/FareTable_Excess_BAG_2612(KOR)"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     다운로드
-                  </button>
+                  </a>
                 </div>
               </li>
             </ul>
