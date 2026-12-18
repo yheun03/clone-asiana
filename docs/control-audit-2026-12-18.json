@@ -1,0 +1,1557 @@
+{
+  "date": "2026-12-18",
+  "baseline": "26d5e24",
+  "scope": "app/**/*.vue",
+  "vueFiles": 89,
+  "controlTemplateNodes": 1997,
+  "remainingCandidates": [
+    {
+      "file": "app/components/pages/original/AppOriginalA321200.vue",
+      "line": 65,
+      "kind": "empty-handler",
+      "label": "174 석",
+      "attributes": {
+        "title": "선택됨",
+        "style": "height: 33px",
+        "href": "#",
+        "@click.prevent": ""
+      },
+      "classification": "현재 선택된 단일 탭"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalA350900.vue",
+      "line": 65,
+      "kind": "empty-handler",
+      "label": "311 석",
+      "attributes": {
+        "title": "선택됨",
+        "href": "#",
+        "@click.prevent": ""
+      },
+      "classification": "현재 선택된 단일 탭"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalA380800.vue",
+      "line": 69,
+      "kind": "empty-handler",
+      "label": "495 석",
+      "attributes": {
+        "title": "선택됨",
+        "style": "height: 33px",
+        "href": "#",
+        "@click.prevent": ""
+      },
+      "classification": "현재 선택된 단일 탭"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalLounge.vue",
+      "line": 49,
+      "kind": "empty-handler",
+      "label": "국내외 라운지 안내",
+      "attributes": {
+        "title": "선택됨",
+        "style": "height: 63px",
+        "href": "#",
+        "@click.prevent": ""
+      },
+      "classification": "현재 선택된 단일 탭"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalRoutes.vue",
+      "line": 97,
+      "kind": "empty-handler",
+      "label": "아시아나항공",
+      "attributes": {
+        "title": "선택됨",
+        "style": "height: 46px",
+        "href": "#",
+        "@click.prevent": ""
+      },
+      "classification": "현재 선택된 단일 탭"
+    }
+  ],
+  "unavailableActionCount": 96,
+  "unavailableActions": [
+    {
+      "file": "app/components/pages/original/AppOriginalAirport.vue",
+      "line": 159,
+      "label": "지도 보기",
+      "id": "btn_Map",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 100,
+      "label": "조회하기",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 112,
+      "label": "처음",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 118,
+      "label": "이전",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 124,
+      "label": "1",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 130,
+      "label": "2",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 135,
+      "label": "3",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 140,
+      "label": "4",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 145,
+      "label": "5",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 150,
+      "label": "6",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 155,
+      "label": "7",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 160,
+      "label": "8",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 165,
+      "label": "9",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 170,
+      "label": "10",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 175,
+      "label": "다음",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 181,
+      "label": "맨끝",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 223,
+      "label": "추천 0",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 238,
+      "label": "현재 추천수 0",
+      "id": "voteScrapLink",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 305,
+      "label": "다시, 바르셀로나 조회수 14,171",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 323,
+      "label": "싱가포르의 이국적인 거리들 조회수 7,996",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 341,
+      "label": "뉴욕, 거리에서 만나는 예술작품들의 세계 조회수 5,550",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 361,
+      "label": "노스쇼어(North shore)로 떠나는 하루, 하와이 조회수 4,118",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 381,
+      "label": "친숙한 듯 낯선 그 신비로운 매력 속으로, 이스탄불 조회수 3,378",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 401,
+      "label": "로마의 골목 식당 조회수 4,154",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 419,
+      "label": "로맨틱 뉴욕 조회수 3,204",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 437,
+      "label": "24시간 반짝이는 도시 'LA' 조회수 3,795",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 455,
+      "label": "그들이 사랑했던 파리 조회수 3,157",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 509,
+      "label": "추천 0",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 524,
+      "label": "현재 추천수 0",
+      "id": "voteScrapLink",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 240,
+      "label": "처음",
+      "id": "firstPage",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 249,
+      "label": "이전",
+      "id": "prevPage",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 259,
+      "label": "1",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 264,
+      "label": "2",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 269,
+      "label": "3",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 274,
+      "label": "4",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 281,
+      "label": "다음",
+      "id": "nextPage",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 289,
+      "label": "맨끝",
+      "id": "lastPage",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 364,
+      "label": "KB국민카드 1,500원당 2~3마일",
+      "id": "btn_layerPopup_PEA_0000000000000019",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 387,
+      "label": "광주은행 1,000원당 1마일",
+      "id": "btn_layerPopup_PEA_0000000000000034",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 410,
+      "label": "NH농협카드 1,000원당 최대 3마일",
+      "id": "btn_layerPopup_PEA_0000000000000035",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 433,
+      "label": "롯데카드 1,000원당 최대 2마일",
+      "id": "btn_layerPopup_PEA_0000000000000032",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 456,
+      "label": "비씨카드 바로카드, 우리은행, IBK기업은행, 제주은행, 부산/경남은행, SC제일은행",
+      "id": "btn_layerPopup_PEA_0000000000000028",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 485,
+      "label": "삼성카드",
+      "id": "btn_layerPopup_PEA_0000000000000030",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 508,
+      "label": "신한카드",
+      "id": "btn_layerPopup_PEA_0000000000000021",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 531,
+      "label": "JB전북은행 1,000원당 최대 5마일",
+      "id": "btn_layerPopup_PEA_0000000000000037",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 554,
+      "label": "하나카드 1,000원당 최대 5마일",
+      "id": "btn_layerPopup_PEA_0000000000000031",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 577,
+      "label": "한국씨티은행 1,500원당 1마일",
+      "id": "btn_layerPopup_PEA_0000000000000027",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 600,
+      "label": "현대카드 1,000원당 0.8~1마일",
+      "id": "btn_layerPopup_PEA_0000000000000029",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 623,
+      "label": "우체국체크카드 2,500원당 1마일",
+      "id": "btn_layerPopup_CM201907300001143704",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 704,
+      "label": "더보기",
+      "id": "BTN_MORE_LIFE",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 786,
+      "label": "검색",
+      "id": "searchBtn",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 822,
+      "label": "가나다순",
+      "id": "searchOrder1",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 829,
+      "label": "ABC순",
+      "id": "searchOrder2",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalFares.vue",
+      "line": 68,
+      "label": "일반운임 및 요금표",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalLostProperty.vue",
+      "line": 45,
+      "label": "시작일 선택 달력보기",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalLostProperty.vue",
+      "line": 65,
+      "label": "달력 새로고침",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalLostProperty.vue",
+      "line": 71,
+      "label": "닫기",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalLostProperty.vue",
+      "line": 95,
+      "label": "종료일 선택 달력보기",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalLostProperty.vue",
+      "line": 115,
+      "label": "달력 새로고침",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalLostProperty.vue",
+      "line": 121,
+      "label": "닫기",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalLostProperty.vue",
+      "line": 193,
+      "label": "조회하기",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMagicPass.vue",
+      "line": 380,
+      "label": "적용",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMagicPass.vue",
+      "line": 733,
+      "label": "이동",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMagicPass.vue",
+      "line": 811,
+      "label": "접기",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMagicPass.vue",
+      "line": 821,
+      "label": "공유하기",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMagicPass.vue",
+      "line": 831,
+      "label": "facebook공유하기",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMagicPass.vue",
+      "line": 840,
+      "label": "twitter공유하기",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMagicPass.vue",
+      "line": 850,
+      "label": "kakaoTalk공유하기",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMagicPass.vue",
+      "line": 861,
+      "label": "이메일보내기",
+      "id": "_layer-mail",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMileageMall.vue",
+      "line": 220,
+      "label": "공지사항 더보기",
+      "id": "noti_more",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMileageMall.vue",
+      "line": 1427,
+      "label": "",
+      "id": "",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 148,
+      "label": "에게안항공, A3 Aegean Airlines",
+      "id": "btn_layerPopup_SYS0562",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 170,
+      "label": "에어캐나다, AC Air Canada",
+      "id": "btn_layerPopup_SYS0537",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 192,
+      "label": "에어인디아, AI Air India",
+      "id": "btn_layerPopup_SYS0539",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 214,
+      "label": "아비앙카항공, AV Avianca",
+      "id": "btn_layerPopup_SYS0554",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 236,
+      "label": "에바항공, BR Eva Air",
+      "id": "btn_layerPopup_SYS0543",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 257,
+      "label": "에어차이나, CA Air China",
+      "id": "btn_layerPopup_SYS0536",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 279,
+      "label": "코파항공, CM Copa Airlines",
+      "id": "btn_layerPopup_SYS0552",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 301,
+      "label": "에티오피아항공, ET Ethiopian Airlines",
+      "id": "btn_layerPopup_SYS0551",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 323,
+      "label": "루프트한자, LH Lufthansa",
+      "id": "btn_layerPopup_SYS0560",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 345,
+      "label": "LOT 폴란드항공, LO LOT Polish Airlines",
+      "id": "btn_layerPopup_SYS0549",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 367,
+      "label": "스위스항공, LX Swiss Airlines",
+      "id": "btn_layerPopup_SYS0559",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 389,
+      "label": "이집트에어, MS Egypt Air",
+      "id": "btn_layerPopup_SYS0545",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 411,
+      "label": "전일본공수, NH All Nippon Airways",
+      "id": "btn_layerPopup_SYS0550",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 433,
+      "label": "에어뉴질랜드, NZ Air New Zealand",
+      "id": "btn_layerPopup_SYS0546",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 455,
+      "label": "오스트리아항공, OS Austrian Airlines",
+      "id": "btn_layerPopup_SYS0553",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 477,
+      "label": "크로아티아항공, OU Croatia Airlines",
+      "id": "btn_layerPopup_SYS0538",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 499,
+      "label": "사우스아프리카항공, SA South African Airways",
+      "id": "btn_layerPopup_SYS0541",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 521,
+      "label": "브뤼셀항공, SN Brussels Airlines",
+      "id": "btn_layerPopup_SYS0555",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 543,
+      "label": "싱가포르항공, SQ Singapore Airlines",
+      "id": "btn_layerPopup_SYS0540",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 565,
+      "label": "타이항공, TG Thai Airways",
+      "id": "btn_layerPopup_SYS0548",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 587,
+      "label": "터키항공, TK Turkish Airlines",
+      "id": "btn_layerPopup_SYS0544",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 609,
+      "label": "탑포르투칼, TP Tap Portugal",
+      "id": "btn_layerPopup_SYS0561",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 631,
+      "label": "유나이티드항공, UA United Airlines",
+      "id": "btn_layerPopup_SYS0547",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 653,
+      "label": "심천항공, ZH Shenzhen Airlines",
+      "id": "btn_layerPopup_SYS0542",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 769,
+      "label": "홈페이지 바로가기",
+      "id": "airlineHref",
+      "status": "보존되지 않은 상세 또는 서버 응답 안내"
+    }
+  ],
+  "recoveredExternalLinkCount": 90,
+  "recoveredExternalLinks": [
+    {
+      "file": "app/components/pages/original/AppOriginalAirport.vue",
+      "line": 306,
+      "label": "비자정보 안내",
+      "href": "http://www.iatatravelcentre.com/passport-visa-health-travel-document-requirements.htm",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCreditCards.vue",
+      "line": 298,
+      "label": "http://www.kbcard.com",
+      "href": "http://www.kbcard.com/",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCreditCards.vue",
+      "line": 314,
+      "label": "http://www.citibank.co.kr",
+      "href": "http://www.citibank.co.kr/",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCreditCards.vue",
+      "line": 330,
+      "label": "http://www.bccard.com",
+      "href": "http://www.bccard.com/",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCreditCards.vue",
+      "line": 346,
+      "label": "http://www.samsungcard.com",
+      "href": "http://www.samsungcard.com/",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCreditCards.vue",
+      "line": 362,
+      "label": "http://www.lottecard.co.kr",
+      "href": "http://www.lottecard.co.kr/",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCreditCards.vue",
+      "line": 378,
+      "label": "http://card.nonghyup.com",
+      "href": "http://card.nonghyup.com/",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCreditCards.vue",
+      "line": 394,
+      "label": "http://www.hanaskcard.com",
+      "href": "http://www.hanaskcard.com/",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCreditCards.vue",
+      "line": 410,
+      "label": "http://www.hyundaicard.com",
+      "href": "http://www.hyundaicard.com/",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCreditCards.vue",
+      "line": 426,
+      "label": "http://www.shinhancard.com",
+      "href": "http://www.shinhancard.com/",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 675,
+      "label": "부산 PUS",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=PUS",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 687,
+      "label": "서울 SEL",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=SEL",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 699,
+      "label": "제주 CJU",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=CJU",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 721,
+      "label": "광저우(廣州) CAN",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=CAN",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 733,
+      "label": "나고야 NGO",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=NGO",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 745,
+      "label": "난징(南京) NKG",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=NKG",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 757,
+      "label": "다롄(大連) DLC",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=DLC",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 769,
+      "label": "도쿄 TYO",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=TYO",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 781,
+      "label": "미야자키 KMI",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=KMI",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 793,
+      "label": "베이징(北京) PEK",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=PEK",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 805,
+      "label": "삿포로(치토세) CTS",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=CTS",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 817,
+      "label": "상하이(上海) SHA",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=SHA",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 829,
+      "label": "선양(瀋陽) SHE",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=SHE",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 841,
+      "label": "센다이 SDJ",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=SDJ",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 853,
+      "label": "시안(西安) XIY",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=XIY",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 865,
+      "label": "옌지(延吉) YNJ",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=YNJ",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 877,
+      "label": "옌타이(煙臺) YNT",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=YNT",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 889,
+      "label": "오사카 OSA",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=OSA",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 901,
+      "label": "오키나와 OKA",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=OKA",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 913,
+      "label": "웨이하이(威海) WEH",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=WEH",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 925,
+      "label": "창춘(長春) CGQ",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=CGQ",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 937,
+      "label": "청두(成都)/톈푸 TFU",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=TFU",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 949,
+      "label": "칭다오(靑島) TAO",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=TAO",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 961,
+      "label": "타이베이 TPE",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=TPE",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 973,
+      "label": "톈진(天津) TSN",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=TSN",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 985,
+      "label": "하얼빈(哈爾濱) HRB",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=HRB",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 997,
+      "label": "항저우(杭州) HGH",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=HGH",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1009,
+      "label": "홍콩 HKG",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=HKG",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1021,
+      "label": "후쿠오카 FUK",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=FUK",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1043,
+      "label": "다낭 DAD",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=DAD",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1055,
+      "label": "마닐라 MNL",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=MNL",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1067,
+      "label": "방콕 BKK",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=BKK",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1079,
+      "label": "세부 CEB",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=CEB",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1091,
+      "label": "싱가포르 SIN",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=SIN",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1103,
+      "label": "자카르타 CGK",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=CGK",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1115,
+      "label": "클라크필드 CRK",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=CRK",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1127,
+      "label": "푸껫 HKT",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=HKT",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1139,
+      "label": "프놈펜 KTI",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=KTI",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1151,
+      "label": "하노이 HAN",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=HAN",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1163,
+      "label": "호찌민 SGN",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=SGN",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1185,
+      "label": "뉴욕 NYC",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=NYC",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1197,
+      "label": "로스앤젤레스 LAX",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=LAX",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1209,
+      "label": "샌프란시스코 SFO",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=SFO",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1221,
+      "label": "시애틀 SEA",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=SEA",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1243,
+      "label": "런던 LON",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=LON",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1255,
+      "label": "로마 ROM",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=ROM",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1267,
+      "label": "바르셀로나 BCN",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=BCN",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1279,
+      "label": "이스탄불 IST",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=IST",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1291,
+      "label": "파리 PAR",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=PAR",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1303,
+      "label": "프랑크푸르트 FRA",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=FRA",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1325,
+      "label": "시드니 SYD",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=SYD",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1347,
+      "label": "알마티 ALA",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=ALA",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1359,
+      "label": "울란바타르 UBN",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=UBN",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 1371,
+      "label": "타슈켄트 TAS",
+      "href": "https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=TAS",
+      "status": "보존 travel/sub 주소 패턴과 data-travelcd로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDutyFree.vue",
+      "line": 185,
+      "label": "바로가기",
+      "href": "https://dutyfree.flyasiana.com/mi/product/mileageShopProductPageView.do",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEntertainment.vue",
+      "line": 66,
+      "label": "상영 목록",
+      "href": "https://flyasiana.com/C/KR/KO/common/file/download-static/files/travel/on_board/n2026_11_Ent_ONDEMAND.pdf",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEntertainment.vue",
+      "line": 82,
+      "label": "상영 목록",
+      "href": "https://flyasiana.com/C/KR/KO/common/file/download-static/files/travel/on_board/n2026_11_Ent_MUSIC.pdf",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalFares.vue",
+      "line": 655,
+      "label": "다운로드",
+      "href": "https://flyasiana.com/C/KR/KO/common/file/download-static-file/files/company/regular_fare/ko/pdf/FareTable_JPN_2612(KOR)",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalFares.vue",
+      "line": 670,
+      "label": "다운로드",
+      "href": "https://flyasiana.com/C/KR/KO/common/file/download-static-file/files/company/regular_fare/ko/pdf/FareTable_CHN_2612(KOR)",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalFares.vue",
+      "line": 685,
+      "label": "다운로드",
+      "href": "https://flyasiana.com/C/KR/KO/common/file/download-static-file/files/company/regular_fare/ko/pdf/FareTable_AMR_2612(KOR)",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalFares.vue",
+      "line": 700,
+      "label": "다운로드",
+      "href": "https://flyasiana.com/C/KR/KO/common/file/download-static-file/files/company/regular_fare/ko/pdf/FareTable_SEA_2612(KOR)",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalFares.vue",
+      "line": 715,
+      "label": "다운로드",
+      "href": "https://flyasiana.com/C/KR/KO/common/file/download-static-file/files/company/regular_fare/ko/pdf/FareTable_EUR_2612(KOR)",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalFares.vue",
+      "line": 730,
+      "label": "다운로드",
+      "href": "https://flyasiana.com/C/KR/KO/common/file/download-static-file/files/company/regular_fare/ko/pdf/FareTable_OCN_2612(KOR)",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalFares.vue",
+      "line": 745,
+      "label": "다운로드",
+      "href": "https://flyasiana.com/C/KR/KO/common/file/download-static-file/files/company/regular_fare/ko/pdf/FareTable_CIS_2612(KOR)",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalFares.vue",
+      "line": 763,
+      "label": "다운로드",
+      "href": "https://flyasiana.com/C/KR/KO/common/file/download-static-file/files/company/regular_fare/ko/pdf/FareTable_Excess_BAG_2612(KOR)",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalIncheonTransit.vue",
+      "line": 473,
+      "label": "자세히 보기",
+      "href": "https://www.airport.kr/ap_ko/943/subview.do",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalIncheonTransit.vue",
+      "line": 695,
+      "label": "자세히 보기",
+      "href": "https://www.k-stopover.com/#/main",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalIncheonTransit.vue",
+      "line": 980,
+      "label": "자세히 보기",
+      "href": "https://www.airport.kr/ap_ko/1008/subview.do?enc=Zm5jdDF8QEB8JTJGZmFjaWxpdHlJbmZvJTJGYXBfa28lMkYyNSUyRmxpc3QuZG8lM0ZzcmNoVGVybWluYWxJZCUzRFAwMSUyNnNyY2hDb2x1bW4lM0R1c2VyJTI2c3JjaFRyZnN0blluJTNEWSUyNnNyY2hMY2xhcyUzRDElMjZzcmNoTWxzZmMlM0QlMjZzcmNoU2NsYXMlM0QlMjZzcmNoV3JkJTNEJTI2",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalLounge.vue",
+      "line": 105,
+      "label": "스타얼라이언스 라운지",
+      "href": "http://www.staralliance.com/en/web/staralliance/lounge-finder",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMagicPass.vue",
+      "line": 49,
+      "label": "",
+      "href": "https://flyasiana.com/C/KR/KO/customer/notice/detail?id=CM202207150001673497&force=true",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMembership.vue",
+      "line": 139,
+      "label": "회원안내서 다운로드",
+      "href": "https://flyasiana.com/C/KR/KO/common/file/download-static-file/files/club/membership_system/member_information/membership_system_subscription/KO/pdf/ACguide_kr",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMembership.vue",
+      "line": 2766,
+      "label": "양식 다운로드",
+      "href": "https://flyasiana.com/C/KR/KO/common/file/download-url/9f86728b995649a2a41863bb0d380d80/1",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMembership.vue",
+      "line": 2840,
+      "label": "양식 다운로드",
+      "href": "https://flyasiana.com/C/KR/KO/common/file/download-url/9f86728b995649a2a41863bb0d380d80/1",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMembership.vue",
+      "line": 2931,
+      "label": "양식 다운로드",
+      "href": "https://flyasiana.com/C/KR/KO/common/file/download-url/e4b40d17dae14596b1e11f684f5fd5a8/1",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMileageMall.vue",
+      "line": 181,
+      "label": "아시아나항공 OZ마일샵 종료 및 아시아나 마일리지 쇼핑 오픈 안내",
+      "href": "https://flyasiana.com/C/KR/KO/customer/notice/detail?id=CM202612110002531246",
+      "status": "보존 공지 ID와 기존 공지 상세 URL 패턴으로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMileageMall.vue",
+      "line": 195,
+      "label": "OZ마일샵 시스템 점검 안내 11/22 (일), 00:00~07:00 (한국시간 기준)",
+      "href": "https://flyasiana.com/C/KR/KO/customer/notice/detail?id=CM202611190002531102",
+      "status": "보존 공지 ID와 기존 공지 상세 URL 패턴으로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMileageMall.vue",
+      "line": 209,
+      "label": "아시아나 마일리지사용몰 운영 종료 안내",
+      "href": "https://flyasiana.com/C/KR/KO/customer/notice/detail?id=CM202610300002530940",
+      "status": "보존 공지 ID와 기존 공지 상세 URL 패턴으로 연결, 외부 접속 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalRoutes.vue",
+      "line": 5649,
+      "label": "공동운항 안내",
+      "href": "https://flyasiana.com/C/KR/KO/menu/id/CM201802220000728499",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalUnaccompaniedMinor.vue",
+      "line": 417,
+      "label": "UM을 위한 필리핀 입국절차 안내서 다운",
+      "href": "https://flyasiana.com/C/KR/KO/common/file/download-static/files/ready/help_wanted_customer/philippine_um.pdf",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalUnaccompaniedMinor.vue",
+      "line": 666,
+      "label": "Optional UM을 위한 필리핀 입국절차 안내서 다운로드",
+      "href": "https://flyasiana.com/C/KR/KO/common/file/download-static/files/ready/help_wanted_customer/philippine_um.pdf",
+      "status": "원본 주소 연결, 실제 접속과 다운로드 미검증"
+    }
+  ],
+  "limits": [
+    "정적 노드 수는 실제 클릭 또는 성공한 기능 수가 아닙니다.",
+    "Vue 동적 목록과 조건부 모달의 모든 상태를 전수 클릭한 결과가 아닙니다.",
+    "외부 서버의 응답과 PDF 수신은 검증하지 않았습니다.",
+    "서버 처리 미보존 안내는 원본 모달 재현을 의미하지 않습니다."
+  ],
+  "uniqueRecoveredExternalUrls": 88,
+  "implementationCommits": [
+    {
+      "commit": "1164544",
+      "message": "fix: 보존 공항 선택과 공통 링크 및 안내 동작 연결",
+      "files": [
+        "app/components/project/AppOriginalAirportDialog.vue",
+        "app/data/preserved-airports.json",
+        "app/utils/source-route.ts",
+        "tests/unit/source-route.test.ts",
+        "app/components/modal/AppArchiveDialog.vue",
+        "app/assets/styles/layout/_shell.scss"
+      ]
+    },
+    {
+      "commit": "1e12a0a",
+      "message": "fix: 헤더 기내면세점 버튼을 보존 안내로 연결",
+      "files": ["app/components/layout/AppSiteHeader.vue"]
+    },
+    {
+      "commit": "4894049",
+      "message": "fix: 푸터 그룹 제목의 빈 링크 제거",
+      "files": ["app/components/layout/AppSiteFooter.vue", "app/assets/styles/layout/_footer.scss"]
+    },
+    {
+      "commit": "67097d2",
+      "message": "fix: A330 단일 사진 모달의 이동 화살표 비활성화",
+      "files": ["app/components/pages/original/AppOriginalA330300.vue"]
+    },
+    {
+      "commit": "a396fe9",
+      "message": "fix: 사전 좌석 배정 안내 단계와 이미지 전환 연결",
+      "files": ["app/components/pages/original/AppOriginalAdvanceSeats.vue"]
+    },
+    {
+      "commit": "bd5644f",
+      "message": "fix: 공항 선택과 보존 안내 4개 탭 연결",
+      "files": ["app/components/pages/original/AppOriginalAirport.vue"]
+    },
+    {
+      "commit": "f8a91ca",
+      "message": "fix: B777 단일 사진 모달의 이동 화살표 비활성화",
+      "files": ["app/components/pages/original/AppOriginalB777200er.vue"]
+    },
+    {
+      "commit": "0b83e80",
+      "message": "fix: 객실승무원 여행일기 미보존 조회와 상세 안내",
+      "files": ["app/components/pages/original/AppOriginalCabinDiary.vue"]
+    },
+    {
+      "commit": "1d5d08b",
+      "message": "fix: 신용카드 혜택의 원본 카드사 링크 복원",
+      "files": ["app/components/pages/original/AppOriginalCreditCards.vue"]
+    },
+    {
+      "commit": "99e2cb4",
+      "message": "fix: 출입국 신고서 국가 및 서류 필터와 인쇄 연결",
+      "files": ["app/components/pages/original/AppOriginalDeclarations.vue"]
+    },
+    {
+      "commit": "c2f79ec",
+      "message": "fix: 여행 정보 지역 선택과 도시 링크 및 상세 안내 연결",
+      "files": ["app/components/pages/original/AppOriginalDestinations.vue"]
+    },
+    {
+      "commit": "7800abe",
+      "message": "fix: 기내면세 원본 서비스 링크 복원",
+      "files": ["app/components/pages/original/AppOriginalDutyFree.vue"]
+    },
+    {
+      "commit": "b794b46",
+      "message": "fix: 아시아나항공 적립 안내 서비스센터 지역 탭 연결",
+      "files": ["app/components/pages/original/AppOriginalEarnMileage.vue"]
+    },
+    {
+      "commit": "bb74820",
+      "message": "fix: 적립 제휴사 법적 고지와 도움 탭 및 로그인 연결",
+      "files": ["app/components/pages/original/AppOriginalEarnPartners.vue"]
+    },
+    {
+      "commit": "2e29103",
+      "message": "fix: 기내 엔터테인먼트 원본 프로그램 문서 연결",
+      "files": ["app/components/pages/original/AppOriginalEntertainment.vue"]
+    },
+    {
+      "commit": "6a47cc8",
+      "message": "fix: 국제선 운임표 문서와 국내선 미보존 안내 연결",
+      "files": ["app/components/pages/original/AppOriginalFares.vue"]
+    },
+    {
+      "commit": "7226aa1",
+      "message": "fix: 인천공항 환승 프로그램 원본 상세 링크 복원",
+      "files": ["app/components/pages/original/AppOriginalIncheonTransit.vue"]
+    },
+    {
+      "commit": "94a2d9d",
+      "message": "fix: 유실물 조회와 달력의 미보존 상태 안내",
+      "files": ["app/components/pages/original/AppOriginalLostProperty.vue"]
+    },
+    {
+      "commit": "ccd4567",
+      "message": "fix: 라운지 공항 선택과 원본 제휴 라운지 링크 연결",
+      "files": ["app/components/pages/original/AppOriginalLounge.vue"]
+    },
+    {
+      "commit": "0ea96ea",
+      "message": "fix: 매직보딩패스 공지와 미보존 제휴 상세 안내 연결",
+      "files": ["app/components/pages/original/AppOriginalMagicPass.vue"]
+    },
+    {
+      "commit": "365c9cf",
+      "message": "fix: 회원 안내 서식과 서비스센터 지역 탭 연결",
+      "files": ["app/components/pages/original/AppOriginalMembership.vue"]
+    },
+    {
+      "commit": "5cbe674",
+      "message": "fix: 사용몰 외부 이동 확인과 구매내역 로그인 연결",
+      "files": ["app/components/pages/original/AppOriginalMileageMall.vue"]
+    },
+    {
+      "commit": "f561c2a",
+      "message": "fix: 마일리지 항공권 성수기 연도와 지역 탭 연결",
+      "files": ["app/components/pages/original/AppOriginalMileageTickets.vue"]
+    },
+    {
+      "commit": "ec937ae",
+      "message": "fix: 누락 마일리지 접수처 지역 탭 연결",
+      "files": ["app/components/pages/original/AppOriginalMissingMileage.vue"]
+    },
+    {
+      "commit": "633b445",
+      "message": "fix: 온라인 체크인 예약번호와 항공권번호 도움말 연결",
+      "files": ["app/components/pages/original/AppOriginalOnlineCheckIn.vue"]
+    },
+    {
+      "commit": "a875404",
+      "message": "fix: 제휴항공사 성수기 모달의 보존 공통 본문 복원",
+      "files": ["app/components/pages/original/AppOriginalPartnerAwards.vue"]
+    },
+    {
+      "commit": "d53a029",
+      "message": "fix: 제휴항공사 미보존 상세를 명시적 안내로 연결",
+      "files": ["app/components/pages/original/AppOriginalPartnerMileage.vue"]
+    },
+    {
+      "commit": "98defc5",
+      "message": "fix: 운송 제한 물품의 보존 국가 19개 조회 연결",
+      "files": ["app/components/pages/original/AppOriginalRestrictedItems.vue"]
+    },
+    {
+      "commit": "8aa4382",
+      "message": "fix: 운항 노선 도착지 메뉴와 공항 및 예매 연결",
+      "files": ["app/components/pages/original/AppOriginalRoutes.vue"]
+    },
+    {
+      "commit": "f67c5dd",
+      "message": "fix: 예약 안내 배너와 예약 방식 하위 탭 연결",
+      "files": ["app/components/pages/original/AppOriginalTicketInformation.vue"]
+    },
+    {
+      "commit": "f8c8efd",
+      "message": "fix: 혼자 여행하는 어린이 필리핀 서식 링크 복원",
+      "files": ["app/components/pages/original/AppOriginalUnaccompaniedMinor.vue"]
+    },
+    {
+      "commit": "ee8e368",
+      "message": "fix: 예매 화면에서 전달받은 출발지와 도착지 코드 유지",
+      "files": ["app/pages/booking/index.vue"]
+    }
+  ]
+}
