@@ -3,6 +3,7 @@ import type { GuidePage } from '~/types/guide'
 import { image } from '~/constants/assets'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
+const archiveDialog = useState<string>('archive-dialog', () => '')
 const country = ref('KR')
 const category = ref('ALL')
 const bannerVisible = ref(true)
@@ -46,9 +47,9 @@ function selectCountry(value: string) {
         <div class="inner">
           <div class="img_box">
             <a
-              href="#"
-              url="/C/KR/KO/customer/notice/detail?id=CM202207150001673497&amp;force=true"
-              target="_self"
+              href="https://flyasiana.com/C/KR/KO/customer/notice/detail?id=CM202207150001673497&amp;force=true"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <img
                 class="img_box"
@@ -379,6 +380,7 @@ function selectCountry(value: string) {
                       <button
                         class="btn_S white _search-btn"
                         type="button"
+                        @click.prevent="archiveDialog = '적용'"
                       >
                         적용
                       </button>
@@ -731,6 +733,7 @@ function selectCountry(value: string) {
                   <a
                     href="#"
                     class="btn_move"
+                    @click.prevent="archiveDialog = '이동'"
                     ><span class="hidden">이동</span></a
                   >
                 </p>
@@ -808,7 +811,7 @@ function selectCountry(value: string) {
             <a
               class="img_fold"
               href="#"
-              @click.prevent=""
+              @click.prevent="archiveDialog = '접기'"
               ><span class="hidden">접기</span></a
             >
           </div>
@@ -819,7 +822,7 @@ function selectCountry(value: string) {
             class="btn_share42 btn_toggle_event"
             title="SNS 선택 열기"
             href="#"
-            @click.prevent=""
+            @click.prevent="archiveDialog = '공유하기'"
             >공유하기</a
           >
           <div class="box_share_sns">
@@ -829,7 +832,7 @@ function selectCountry(value: string) {
                   title="facebook공유하기_새창"
                   class="btn_facebook42"
                   href="#"
-                  @click.prevent=""
+                  @click.prevent="archiveDialog = 'facebook공유하기'"
                   >facebook공유하기</a
                 >
               </li>
@@ -838,7 +841,7 @@ function selectCountry(value: string) {
                   title="twitter공유하기_새창"
                   class="btn_twitter42"
                   href="#"
-                  @click.prevent=""
+                  @click.prevent="archiveDialog = 'twitter공유하기'"
                   >twitter공유하기</a
                 >
               </li>
@@ -848,7 +851,7 @@ function selectCountry(value: string) {
                   title="kakaostory공유하기_새창"
                   class="btn_kakao42"
                   href="#"
-                  @click.prevent=""
+                  @click.prevent="archiveDialog = 'kakaoTalk공유하기'"
                   >kakaoTalk공유하기</a
                 >
               </li>
@@ -859,7 +862,7 @@ function selectCountry(value: string) {
           id="_layer-mail"
           class="btn_email_white"
           href="#"
-          @click.prevent=""
+          @click.prevent="archiveDialog = '이메일보내기'"
         >
           <span class="hidden">이메일보내기</span></a
         >
