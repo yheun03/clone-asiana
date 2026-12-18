@@ -4,6 +4,8 @@ import { image } from '~/constants/assets'
 import { sourceRoute } from '~/utils/source-route'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
+const country = ref('0')
+const appliedCountry = ref('0')
 function go(target: string) {
   const to = sourceRoute(target)
   navigateTo(to, { external: /^https?:/.test(to) })
@@ -569,33 +571,130 @@ function go(target: string) {
     <div class="search_box">
       <div class="inner alC">
         <select
+          v-model="country"
           style="width: 434px"
           title="국가선택"
           class="sort_select"
         >
-          <option data-option="0">대한민국</option>
-          <option data-option="1">대만</option>
-          <option data-option="2">독일</option>
-          <option data-option="3">말레이시아</option>
-          <option data-option="4">미국</option>
-          <option data-option="5">베트남</option>
-          <option data-option="6">싱가포르</option>
-          <option data-option="7">영국</option>
-          <option data-option="8">우즈베키스탄</option>
-          <option data-option="9">인도</option>
-          <option data-option="10">일본</option>
-          <option data-option="11">중국</option>
-          <option data-option="12">캄보디아</option>
-          <option data-option="13">태국</option>
-          <option data-option="14">터키</option>
-          <option data-option="15">프랑스</option>
-          <option data-option="16">필리핀</option>
-          <option data-option="17">호주</option>
-          <option data-option="18">홍콩</option>
+          <option
+            value="0"
+            data-option="0"
+          >
+            대한민국
+          </option>
+          <option
+            value="1"
+            data-option="1"
+          >
+            대만
+          </option>
+          <option
+            value="2"
+            data-option="2"
+          >
+            독일
+          </option>
+          <option
+            value="3"
+            data-option="3"
+          >
+            말레이시아
+          </option>
+          <option
+            value="4"
+            data-option="4"
+          >
+            미국
+          </option>
+          <option
+            value="5"
+            data-option="5"
+          >
+            베트남
+          </option>
+          <option
+            value="6"
+            data-option="6"
+          >
+            싱가포르
+          </option>
+          <option
+            value="7"
+            data-option="7"
+          >
+            영국
+          </option>
+          <option
+            value="8"
+            data-option="8"
+          >
+            우즈베키스탄
+          </option>
+          <option
+            value="9"
+            data-option="9"
+          >
+            인도
+          </option>
+          <option
+            value="10"
+            data-option="10"
+          >
+            일본
+          </option>
+          <option
+            value="11"
+            data-option="11"
+          >
+            중국
+          </option>
+          <option
+            value="12"
+            data-option="12"
+          >
+            캄보디아
+          </option>
+          <option
+            value="13"
+            data-option="13"
+          >
+            태국
+          </option>
+          <option
+            value="14"
+            data-option="14"
+          >
+            터키
+          </option>
+          <option
+            value="15"
+            data-option="15"
+          >
+            프랑스
+          </option>
+          <option
+            value="16"
+            data-option="16"
+          >
+            필리핀
+          </option>
+          <option
+            value="17"
+            data-option="17"
+          >
+            호주
+          </option>
+          <option
+            value="18"
+            data-option="18"
+          >
+            홍콩
+          </option>
         </select>
         <button
           class="btn_M red btn_loc_search"
           type="button"
+          @click="appliedCountry = country"
         >
           조회
         </button>
@@ -603,8 +702,10 @@ function go(target: string) {
     </div>
     <div class="sort_table_wrap">
       <div
-        class="sort_item_box on"
+        v-show="appliedCountry === '0'"
+        class="sort_item_box"
         data-option="0"
+        :class="{ on: appliedCountry === '0' }"
       >
         <p class="total_search"><span class="col_red">대한민국</span>의 조회 결과입니다.</p>
         <table class="table_list tb_type2">
@@ -682,8 +783,10 @@ function go(target: string) {
         </table>
       </div>
       <div
+        v-show="appliedCountry === '1'"
         class="sort_item_box"
         data-option="1"
+        :class="{ on: appliedCountry === '1' }"
       >
         <p class="total_search"><span class="col_red">대만</span>의 조회 결과입니다.</p>
         <table class="table_list tb_type2">
@@ -750,8 +853,10 @@ function go(target: string) {
         </table>
       </div>
       <div
+        v-show="appliedCountry === '2'"
         class="sort_item_box"
         data-option="2"
+        :class="{ on: appliedCountry === '2' }"
       >
         <p class="total_search"><span class="col_red">독일</span>의 조회 결과입니다.</p>
         <table class="table_list tb_type2">
@@ -826,8 +931,10 @@ function go(target: string) {
         </table>
       </div>
       <div
+        v-show="appliedCountry === '3'"
         class="sort_item_box"
         data-option="3"
+        :class="{ on: appliedCountry === '3' }"
       >
         <p class="total_search"><span class="col_red">말레이시아</span>의 조회 결과입니다.</p>
         <table class="table_list tb_type2">
@@ -886,8 +993,10 @@ function go(target: string) {
         </table>
       </div>
       <div
+        v-show="appliedCountry === '4'"
         class="sort_item_box"
         data-option="4"
+        :class="{ on: appliedCountry === '4' }"
       >
         <p class="total_search"><span class="col_red">미국</span>의 조회 결과입니다.</p>
         <table class="table_list tb_type2">
@@ -965,8 +1074,10 @@ function go(target: string) {
         </table>
       </div>
       <div
+        v-show="appliedCountry === '5'"
         class="sort_item_box"
         data-option="5"
+        :class="{ on: appliedCountry === '5' }"
       >
         <p class="total_search"><span class="col_red">베트남</span>의 조회 결과입니다.</p>
         <table class="table_list tb_type2">
@@ -1025,8 +1136,10 @@ function go(target: string) {
         </table>
       </div>
       <div
+        v-show="appliedCountry === '6'"
         class="sort_item_box"
         data-option="6"
+        :class="{ on: appliedCountry === '6' }"
       >
         <p class="total_search"><span class="col_red">싱가포르</span>의 조회 결과입니다.</p>
         <table class="table_list tb_type2">
@@ -1085,8 +1198,10 @@ function go(target: string) {
         </table>
       </div>
       <div
+        v-show="appliedCountry === '7'"
         class="sort_item_box"
         data-option="7"
+        :class="{ on: appliedCountry === '7' }"
       >
         <p class="total_search"><span class="col_red">영국</span>의 조회 결과입니다.</p>
         <table class="table_list tb_type2">
@@ -1160,8 +1275,10 @@ function go(target: string) {
         </table>
       </div>
       <div
+        v-show="appliedCountry === '8'"
         class="sort_item_box"
         data-option="8"
+        :class="{ on: appliedCountry === '8' }"
       >
         <p class="total_search"><span class="col_red">우즈베키스탄</span>의 조회 결과입니다.</p>
         <table class="table_list tb_type2">
@@ -1220,8 +1337,10 @@ function go(target: string) {
         </table>
       </div>
       <div
+        v-show="appliedCountry === '9'"
         class="sort_item_box"
         data-option="9"
+        :class="{ on: appliedCountry === '9' }"
       >
         <p class="total_search"><span class="col_red">인도</span>의 조회 결과입니다.</p>
         <table class="table_list tb_type2">
@@ -1288,8 +1407,10 @@ function go(target: string) {
         </table>
       </div>
       <div
+        v-show="appliedCountry === '10'"
         class="sort_item_box"
         data-option="10"
+        :class="{ on: appliedCountry === '10' }"
       >
         <p class="total_search"><span class="col_red">일본</span>의 조회 결과입니다.</p>
         <table class="table_list tb_type2">
@@ -1363,8 +1484,10 @@ function go(target: string) {
         </table>
       </div>
       <div
+        v-show="appliedCountry === '11'"
         class="sort_item_box"
         data-option="11"
+        :class="{ on: appliedCountry === '11' }"
       >
         <p class="total_search"><span class="col_red">중국</span>의 조회 결과입니다.</p>
         <table class="table_list tb_type2">
@@ -1424,8 +1547,10 @@ function go(target: string) {
         </table>
       </div>
       <div
+        v-show="appliedCountry === '12'"
         class="sort_item_box"
         data-option="12"
+        :class="{ on: appliedCountry === '12' }"
       >
         <p class="total_search"><span class="col_red">캄보디아</span>의 조회 결과입니다.</p>
         <table class="table_list tb_type2">
@@ -1485,8 +1610,10 @@ function go(target: string) {
         </table>
       </div>
       <div
+        v-show="appliedCountry === '13'"
         class="sort_item_box"
         data-option="13"
+        :class="{ on: appliedCountry === '13' }"
       >
         <p class="total_search"><span class="col_red">태국</span>의 조회 결과입니다.</p>
         <table class="table_list tb_type2">
@@ -1546,8 +1673,10 @@ function go(target: string) {
         </table>
       </div>
       <div
+        v-show="appliedCountry === '14'"
         class="sort_item_box"
         data-option="14"
+        :class="{ on: appliedCountry === '14' }"
       >
         <p class="total_search"><span class="col_red">터키</span>의 조회 결과입니다.</p>
         <table class="table_list tb_type2">
@@ -1616,8 +1745,10 @@ function go(target: string) {
         </table>
       </div>
       <div
+        v-show="appliedCountry === '15'"
         class="sort_item_box"
         data-option="15"
+        :class="{ on: appliedCountry === '15' }"
       >
         <p class="total_search"><span class="col_red">프랑스</span>의 조회 결과입니다.</p>
         <table class="table_list tb_type2">
@@ -1695,8 +1826,10 @@ function go(target: string) {
         </table>
       </div>
       <div
+        v-show="appliedCountry === '16'"
         class="sort_item_box"
         data-option="16"
+        :class="{ on: appliedCountry === '16' }"
       >
         <p class="total_search"><span class="col_red">필리핀</span>의 조회 결과입니다.</p>
         <table class="table_list tb_type2">
@@ -1756,8 +1889,10 @@ function go(target: string) {
         </table>
       </div>
       <div
+        v-show="appliedCountry === '17'"
         class="sort_item_box"
         data-option="17"
+        :class="{ on: appliedCountry === '17' }"
       >
         <p class="total_search"><span class="col_red">호주</span>의 조회 결과입니다.</p>
         <table class="table_list tb_type2">
@@ -1826,8 +1961,10 @@ function go(target: string) {
         </table>
       </div>
       <div
+        v-show="appliedCountry === '18'"
         class="sort_item_box"
         data-option="18"
+        :class="{ on: appliedCountry === '18' }"
       >
         <p class="total_search"><span class="col_red">홍콩</span>의 조회 결과입니다.</p>
         <table class="table_list tb_type2">
