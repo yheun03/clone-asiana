@@ -470,13 +470,15 @@ function go(target: string) {
             투어를 이용하실 수 있습니다.
           </p>
           <div class="mar_to20">
-            <button
+            <a
               title="새 창 열림"
               class="btn_popup"
-              type="button"
+              href="https://www.airport.kr/ap_ko/943/subview.do"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               자세히 보기
-            </button>
+            </a>
           </div>
           <div class="mz_common_slick_frame img_all mar_to30">
             <ul class="mz_slick2 mz_slick_common slick-initialized slick-slider slick-dotted">
@@ -690,13 +692,15 @@ function go(target: string) {
             있습니다.
           </p>
           <div class="mar_to20">
-            <button
+            <a
               title="새 창 열림"
               class="btn_popup"
-              type="button"
+              href="https://www.k-stopover.com/#/main"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               자세히 보기
-            </button>
+            </a>
           </div>
           <div class="mz_common_slick_frame img_all mar_to30">
             <ul class="mz_slick3 mz_slick_common slick-initialized slick-slider slick-dotted">
@@ -973,13 +977,15 @@ function go(target: string) {
             가격으로 안락한 휴식의 시간을 누리실 수 있습니다.
           </p>
           <div class="mar_to20">
-            <button
+            <a
               title="새 창 열림"
               class="btn_popup"
-              type="button"
+              href="https://www.airport.kr/ap_ko/1008/subview.do?enc=Zm5jdDF8QEB8JTJGZmFjaWxpdHlJbmZvJTJGYXBfa28lMkYyNSUyRmxpc3QuZG8lM0ZzcmNoVGVybWluYWxJZCUzRFAwMSUyNnNyY2hDb2x1bW4lM0R1c2VyJTI2c3JjaFRyZnN0blluJTNEWSUyNnNyY2hMY2xhcyUzRDElMjZzcmNoTWxzZmMlM0QlMjZzcmNoU2NsYXMlM0QlMjZzcmNoV3JkJTNEJTI2"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               자세히 보기
-            </button>
+            </a>
           </div>
           <div class="mz_common_slick_frame img_all mar_to30">
             <ul class="mz_slick5 mz_slick_common slick-initialized slick-slider slick-dotted">
