@@ -3,10 +3,20 @@ import type { GuidePage } from '~/types/guide'
 import { image } from '~/constants/assets'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
-function showNotice() {
-  window.alert(
-    '현재 시스템 점검으로 항공권 예매 서비스가 중단되었습니다. 잠시 후 이용해 주시기 바랍니다.',
-  )
+const country = ref('')
+const category = ref('')
+const appliedCountry = ref('KR')
+const appliedCategory = ref('')
+function search() {
+  if (!country.value || !category.value) {
+    window.alert('국가와 신고서를 선택해 주세요.')
+    return
+  }
+  appliedCountry.value = country.value
+  appliedCategory.value = category.value
+}
+function print() {
+  window.print()
 }
 </script>
 
@@ -31,11 +41,12 @@ function showNotice() {
       <form
         id="frmSearch"
         name="search"
-        @submit.prevent="showNotice()"
+        @submit.prevent="search"
       >
         <div class="total_search_input alC">
           <div class="error_Msg_wrap alL">
             <select
+              v-model="country"
               name="trgtNationCd"
               class="white _nationList"
               style="width: 290px"
@@ -136,6 +147,7 @@ function showNotice() {
           </div>
 
           <select
+            v-model="category"
             name="categoryCd"
             class="white _categoryList"
             style="width: 290px"
@@ -153,13 +165,17 @@ function showNotice() {
           <button
             class="btn_S red _load"
             type="button"
+            @click="search"
           >
             검색
           </button>
         </div>
       </form>
 
-      <div class="declaration_area">
+      <div
+        v-show="appliedCountry === 'KR' && (!appliedCategory || appliedCategory === 'immgrtn01')"
+        class="declaration_area"
+      >
         <p class="total_search">
           <span class="\'col_red\'">대한민국</span>의 입국신고서 검색 결과입니다.
         </p>
@@ -216,7 +232,10 @@ function showNotice() {
         </div>
       </div>
 
-      <div class="declaration_area">
+      <div
+        v-show="appliedCountry === 'KR' && (!appliedCategory || appliedCategory === 'immgrtn03')"
+        class="declaration_area"
+      >
         <p class="total_search">
           <span class="\'col_red\'">대한민국</span>의 세관신고서 검색 결과입니다.
         </p>
@@ -263,7 +282,10 @@ function showNotice() {
         </div>
       </div>
 
-      <div class="declaration_area">
+      <div
+        v-show="appliedCountry === 'KR' && (!appliedCategory || appliedCategory === 'immgrtn06')"
+        class="declaration_area"
+      >
         <p class="total_search">
           <span class="\'col_red\'">대한민국</span>의 건강상태질문서 검색 결과입니다.
         </p>
@@ -314,10 +336,17 @@ function showNotice() {
           class="btn_L red _print"
           title="새창열림"
           type="button"
+          @click="print"
         >
           인쇄
         </button>
       </div>
     </div>
-  </AppOriginalGuide>
+    <p
+      v-if="appliedCountry !== 'KR'"
+      class="original-guide__unavailable"
+    >
+      선택한 국가의 신고서 본문은 보존되지 않았습니다.
+    </p></AppOriginalGuide
+  >
 </template>
