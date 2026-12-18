@@ -1,0 +1,79 @@
+# 아시아나항공 홈페이지 아카이브
+
+> 아시아나항공 한국어 홈페이지의 디자인과 항공권 예약, 공항 안내, 기내 서비스 화면을 보존한 비공식 아카이브입니다. 실제 예약, 결제와 발권은 제공하지 않습니다.
+
+## 자료 범위
+
+2026년 12월 16일에 보존한 HTML, 이미지와 스타일을 Vue로 재현한 프로젝트입니다. 아시아나항공의 공식 서비스가 아니며, 현재 운항과 요금에 대한 근거로 사용할 수 없습니다.
+
+## 주요 링크
+
+- [홈](https://yheun03.github.io/cloneAsiana/): 홈페이지 보존 화면
+- [사이트 맵](https://yheun03.github.io/cloneAsiana/sitemap/): 프로젝트 설명과 안내 페이지 목록
+- [XML sitemap](https://yheun03.github.io/cloneAsiana/sitemap.xml): 색인 대상 주소
+
+## 보존된 안내
+
+- [신용카드 혜택](https://yheun03.github.io/cloneAsiana/guide/credit-cards/)
+- [예약 안내](https://yheun03.github.io/cloneAsiana/guide/ticket-information/)
+- [운임 안내](https://yheun03.github.io/cloneAsiana/guide/fares/)
+- [운항 노선](https://yheun03.github.io/cloneAsiana/guide/routes/)
+- [여행 정보](https://yheun03.github.io/cloneAsiana/guide/destinations/)
+- [객실승무원 여행일기](https://yheun03.github.io/cloneAsiana/guide/cabin-diary/)
+- [사전 체크인](https://yheun03.github.io/cloneAsiana/guide/online-check-in/)
+- [공항 체크인](https://yheun03.github.io/cloneAsiana/guide/airport-check-in/)
+- [국내선 비상구 우선 배정](https://yheun03.github.io/cloneAsiana/guide/exit-seat/)
+- [유료 좌석](https://yheun03.github.io/cloneAsiana/guide/paid-seats/)
+- [사전 좌석 배정](https://yheun03.github.io/cloneAsiana/guide/advance-seats/)
+- [이용 안내](https://yheun03.github.io/cloneAsiana/guide/baggage-guide/)
+- [위탁 수하물](https://yheun03.github.io/cloneAsiana/guide/checked-baggage/)
+- [휴대 수하물](https://yheun03.github.io/cloneAsiana/guide/cabin-baggage/)
+- [운송제한 물품](https://yheun03.github.io/cloneAsiana/guide/restricted-items/)
+- [수하물 보상](https://yheun03.github.io/cloneAsiana/guide/baggage-compensation/)
+- [도움이 필요한 고객](https://yheun03.github.io/cloneAsiana/guide/special-assistance/)
+- [고령자 고객](https://yheun03.github.io/cloneAsiana/guide/elderly-passenger/)
+- [임신 중인 승객](https://yheun03.github.io/cloneAsiana/guide/pregnant-passenger/)
+- [유/소아 동반 고객](https://yheun03.github.io/cloneAsiana/guide/traveling-with-minors/)
+- [혼자 여행하는 어린이/청소년](https://yheun03.github.io/cloneAsiana/guide/unaccompanied-minor/)
+- [반려동물 동반](https://yheun03.github.io/cloneAsiana/guide/pets/)
+- [의료도움이 필요한 고객](https://yheun03.github.io/cloneAsiana/guide/medical-assistance/)
+- [출입국 규정 정보](https://yheun03.github.io/cloneAsiana/guide/immigration/)
+- [출입국 신고서](https://yheun03.github.io/cloneAsiana/guide/declarations/)
+- [공항 안내](https://yheun03.github.io/cloneAsiana/guide/airport/)
+- [탑승수속 절차](https://yheun03.github.io/cloneAsiana/guide/boarding-procedure/)
+- [라운지 이용](https://yheun03.github.io/cloneAsiana/guide/lounge/)
+- [인천공항 환승프로그램](https://yheun03.github.io/cloneAsiana/guide/incheon-transit/)
+- [코트룸 서비스](https://yheun03.github.io/cloneAsiana/guide/coatroom/)
+- [클래스별안내](https://yheun03.github.io/cloneAsiana/guide/cabin-classes/)
+- [기내식/음료](https://yheun03.github.io/cloneAsiana/guide/meals/)
+- [기내서비스순서](https://yheun03.github.io/cloneAsiana/guide/service-order/)
+- [기내유실물조회](https://yheun03.github.io/cloneAsiana/guide/lost-property/)
+- [기내 엔터테인먼트](https://yheun03.github.io/cloneAsiana/guide/entertainment/)
+- [기내환경 및 에티켓](https://yheun03.github.io/cloneAsiana/guide/cabin-etiquette/)
+- [국제선 기내면세품](https://yheun03.github.io/cloneAsiana/guide/duty-free/)
+- [스타링크 기내 Wi-Fi](https://yheun03.github.io/cloneAsiana/guide/starlink-wifi/)
+- [A380-800](https://yheun03.github.io/cloneAsiana/guide/a380-800/)
+- [A350-900](https://yheun03.github.io/cloneAsiana/guide/a350-900/)
+- [B777-200ER](https://yheun03.github.io/cloneAsiana/guide/b777-200er/)
+- [A330-300](https://yheun03.github.io/cloneAsiana/guide/a330-300/)
+- [A321-neo](https://yheun03.github.io/cloneAsiana/guide/a321-neo/)
+- [A321-200](https://yheun03.github.io/cloneAsiana/guide/a321-200/)
+- [A380 비즈니스 스위트 좌석](https://yheun03.github.io/cloneAsiana/guide/business-suite/)
+- [엑스트라 레그룸 좌석](https://yheun03.github.io/cloneAsiana/guide/extra-legroom/)
+- [듀오 좌석](https://yheun03.github.io/cloneAsiana/guide/duo-seat/)
+- [프런트 존](https://yheun03.github.io/cloneAsiana/guide/front-zone/)
+- [업그레이드 스탠바이](https://yheun03.github.io/cloneAsiana/guide/upgrade-standby/)
+- [기내 Wi-Fi](https://yheun03.github.io/cloneAsiana/guide/cabin-wifi/)
+- [도움이 필요한 고객](https://yheun03.github.io/cloneAsiana/guide/paid-assistance/)
+- [매직보딩패스](https://yheun03.github.io/cloneAsiana/guide/magic-pass/)
+- [회원안내](https://yheun03.github.io/cloneAsiana/guide/membership/)
+- [특별 프로그램](https://yheun03.github.io/cloneAsiana/guide/special-programs/)
+- [내 마일리지 찾기](https://yheun03.github.io/cloneAsiana/guide/find-mileage/)
+- [아시아나항공](https://yheun03.github.io/cloneAsiana/guide/earn-mileage/)
+- [스타얼라이언스/제휴항공사](https://yheun03.github.io/cloneAsiana/guide/partner-mileage/)
+- [마일리지 적립 제휴사](https://yheun03.github.io/cloneAsiana/guide/earn-partners/)
+- [누락 마일리지 적립](https://yheun03.github.io/cloneAsiana/guide/missing-mileage/)
+- [아시아나항공](https://yheun03.github.io/cloneAsiana/guide/mileage-tickets/)
+- [대한항공/스타얼라이언스/제휴항공사](https://yheun03.github.io/cloneAsiana/guide/partner-awards/)
+- [마일리지사용몰](https://yheun03.github.io/cloneAsiana/guide/mileage-mall/)
+- [캐시 앤 마일즈](https://yheun03.github.io/cloneAsiana/guide/cash-miles/)
