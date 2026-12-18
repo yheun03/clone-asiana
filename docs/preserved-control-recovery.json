@@ -1,0 +1,894 @@
+{
+  "baselineCommit": "61b0ffb",
+  "baselineUnavailableNodes": 96,
+  "outcomeCounts": {
+    "still-unavailable": 51,
+    "partial-popup": 36,
+    "reconstructed-calendar": 6,
+    "validation-only": 1,
+    "original-external-link": 1,
+    "empty-scaffold-removed": 1
+  },
+  "outcomes": [
+    {
+      "file": "app/components/pages/original/AppOriginalAirport.vue",
+      "line": 159,
+      "label": "지도 보기",
+      "id": "btn_Map",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 100,
+      "label": "조회하기",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 112,
+      "label": "처음",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 118,
+      "label": "이전",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 124,
+      "label": "1",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 130,
+      "label": "2",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 135,
+      "label": "3",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 140,
+      "label": "4",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 145,
+      "label": "5",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 150,
+      "label": "6",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 155,
+      "label": "7",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 160,
+      "label": "8",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 165,
+      "label": "9",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 170,
+      "label": "10",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 175,
+      "label": "다음",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 181,
+      "label": "맨끝",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 223,
+      "label": "추천 0",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalCabinDiary.vue",
+      "line": 238,
+      "label": "현재 추천수 0",
+      "id": "voteScrapLink",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 305,
+      "label": "다시, 바르셀로나 조회수 14,171",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 323,
+      "label": "싱가포르의 이국적인 거리들 조회수 7,996",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 341,
+      "label": "뉴욕, 거리에서 만나는 예술작품들의 세계 조회수 5,550",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 361,
+      "label": "노스쇼어(North shore)로 떠나는 하루, 하와이 조회수 4,118",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 381,
+      "label": "친숙한 듯 낯선 그 신비로운 매력 속으로, 이스탄불 조회수 3,378",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 401,
+      "label": "로마의 골목 식당 조회수 4,154",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 419,
+      "label": "로맨틱 뉴욕 조회수 3,204",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 437,
+      "label": "24시간 반짝이는 도시 'LA' 조회수 3,795",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 455,
+      "label": "그들이 사랑했던 파리 조회수 3,157",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 509,
+      "label": "추천 0",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalDestinations.vue",
+      "line": 524,
+      "label": "현재 추천수 0",
+      "id": "voteScrapLink",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 240,
+      "label": "처음",
+      "id": "firstPage",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 249,
+      "label": "이전",
+      "id": "prevPage",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 259,
+      "label": "1",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 264,
+      "label": "2",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 269,
+      "label": "3",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 274,
+      "label": "4",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 281,
+      "label": "다음",
+      "id": "nextPage",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 289,
+      "label": "맨끝",
+      "id": "lastPage",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 364,
+      "label": "KB국민카드 1,500원당 2~3마일",
+      "id": "btn_layerPopup_PEA_0000000000000019",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 카드사명, 적립 문구, 로고 연결. 확인 가능한 9개 카드사 고객센터 추가. 상세 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 387,
+      "label": "광주은행 1,000원당 1마일",
+      "id": "btn_layerPopup_PEA_0000000000000034",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 카드사명, 적립 문구, 로고 연결. 확인 가능한 9개 카드사 고객센터 추가. 상세 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 410,
+      "label": "NH농협카드 1,000원당 최대 3마일",
+      "id": "btn_layerPopup_PEA_0000000000000035",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 카드사명, 적립 문구, 로고 연결. 확인 가능한 9개 카드사 고객센터 추가. 상세 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 433,
+      "label": "롯데카드 1,000원당 최대 2마일",
+      "id": "btn_layerPopup_PEA_0000000000000032",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 카드사명, 적립 문구, 로고 연결. 확인 가능한 9개 카드사 고객센터 추가. 상세 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 456,
+      "label": "비씨카드 바로카드, 우리은행, IBK기업은행, 제주은행, 부산/경남은행, SC제일은행",
+      "id": "btn_layerPopup_PEA_0000000000000028",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 카드사명, 적립 문구, 로고 연결. 확인 가능한 9개 카드사 고객센터 추가. 상세 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 485,
+      "label": "삼성카드",
+      "id": "btn_layerPopup_PEA_0000000000000030",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 카드사명, 적립 문구, 로고 연결. 확인 가능한 9개 카드사 고객센터 추가. 상세 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 508,
+      "label": "신한카드",
+      "id": "btn_layerPopup_PEA_0000000000000021",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 카드사명, 적립 문구, 로고 연결. 확인 가능한 9개 카드사 고객센터 추가. 상세 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 531,
+      "label": "JB전북은행 1,000원당 최대 5마일",
+      "id": "btn_layerPopup_PEA_0000000000000037",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 카드사명, 적립 문구, 로고 연결. 확인 가능한 9개 카드사 고객센터 추가. 상세 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 554,
+      "label": "하나카드 1,000원당 최대 5마일",
+      "id": "btn_layerPopup_PEA_0000000000000031",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 카드사명, 적립 문구, 로고 연결. 확인 가능한 9개 카드사 고객센터 추가. 상세 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 577,
+      "label": "한국씨티은행 1,500원당 1마일",
+      "id": "btn_layerPopup_PEA_0000000000000027",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 카드사명, 적립 문구, 로고 연결. 확인 가능한 9개 카드사 고객센터 추가. 상세 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 600,
+      "label": "현대카드 1,000원당 0.8~1마일",
+      "id": "btn_layerPopup_PEA_0000000000000029",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 카드사명, 적립 문구, 로고 연결. 확인 가능한 9개 카드사 고객센터 추가. 상세 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 623,
+      "label": "우체국체크카드 2,500원당 1마일",
+      "id": "btn_layerPopup_CM201907300001143704",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 카드사명, 적립 문구, 로고 연결. 확인 가능한 9개 카드사 고객센터 추가. 상세 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 704,
+      "label": "더보기",
+      "id": "BTN_MORE_LIFE",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 786,
+      "label": "검색",
+      "id": "searchBtn",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 822,
+      "label": "가나다순",
+      "id": "searchOrder1",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalEarnPartners.vue",
+      "line": 829,
+      "label": "ABC순",
+      "id": "searchOrder2",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalFares.vue",
+      "line": 68,
+      "label": "일반운임 및 요금표",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalLostProperty.vue",
+      "line": 45,
+      "label": "시작일 선택 달력보기",
+      "id": "",
+      "status": "reconstructed-calendar",
+      "detail": "보존 SCSS와 이미지, 기존 예매 날짜 계산 패턴으로 날짜 선택, 월 이동, 초기화, 닫기 구성. 열린 원본 달력 캡처는 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalLostProperty.vue",
+      "line": 65,
+      "label": "달력 새로고침",
+      "id": "",
+      "status": "reconstructed-calendar",
+      "detail": "보존 SCSS와 이미지, 기존 예매 날짜 계산 패턴으로 날짜 선택, 월 이동, 초기화, 닫기 구성. 열린 원본 달력 캡처는 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalLostProperty.vue",
+      "line": 71,
+      "label": "닫기",
+      "id": "",
+      "status": "reconstructed-calendar",
+      "detail": "보존 SCSS와 이미지, 기존 예매 날짜 계산 패턴으로 날짜 선택, 월 이동, 초기화, 닫기 구성. 열린 원본 달력 캡처는 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalLostProperty.vue",
+      "line": 95,
+      "label": "종료일 선택 달력보기",
+      "id": "",
+      "status": "reconstructed-calendar",
+      "detail": "보존 SCSS와 이미지, 기존 예매 날짜 계산 패턴으로 날짜 선택, 월 이동, 초기화, 닫기 구성. 열린 원본 달력 캡처는 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalLostProperty.vue",
+      "line": 115,
+      "label": "달력 새로고침",
+      "id": "",
+      "status": "reconstructed-calendar",
+      "detail": "보존 SCSS와 이미지, 기존 예매 날짜 계산 패턴으로 날짜 선택, 월 이동, 초기화, 닫기 구성. 열린 원본 달력 캡처는 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalLostProperty.vue",
+      "line": 121,
+      "label": "닫기",
+      "id": "",
+      "status": "reconstructed-calendar",
+      "detail": "보존 SCSS와 이미지, 기존 예매 날짜 계산 패턴으로 날짜 선택, 월 이동, 초기화, 닫기 구성. 열린 원본 달력 캡처는 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalLostProperty.vue",
+      "line": 193,
+      "label": "조회하기",
+      "id": "",
+      "status": "validation-only",
+      "detail": "날짜 입력과 기간 검증 추가. 실제 검색 응답은 미보존 안내 유지."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMagicPass.vue",
+      "line": 380,
+      "label": "적용",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMagicPass.vue",
+      "line": 733,
+      "label": "이동",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMagicPass.vue",
+      "line": 811,
+      "label": "접기",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMagicPass.vue",
+      "line": 821,
+      "label": "공유하기",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMagicPass.vue",
+      "line": 831,
+      "label": "facebook공유하기",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMagicPass.vue",
+      "line": 840,
+      "label": "twitter공유하기",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMagicPass.vue",
+      "line": 850,
+      "label": "kakaoTalk공유하기",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMagicPass.vue",
+      "line": 861,
+      "label": "이메일보내기",
+      "id": "_layer-mail",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMileageMall.vue",
+      "line": 220,
+      "label": "공지사항 더보기",
+      "id": "noti_more",
+      "status": "original-external-link",
+      "detail": "동일 보존 문서 헤더의 공지사항 목록 주소로 연결. 외부 접속은 검증하지 않음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalMileageMall.vue",
+      "line": 1427,
+      "label": "",
+      "id": "",
+      "status": "still-unavailable",
+      "detail": "보존 자료에 상세 본문 또는 서버 응답이 없습니다."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 148,
+      "label": "에게안항공, A3 Aegean Airlines",
+      "id": "btn_layerPopup_SYS0562",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 170,
+      "label": "에어캐나다, AC Air Canada",
+      "id": "btn_layerPopup_SYS0537",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 192,
+      "label": "에어인디아, AI Air India",
+      "id": "btn_layerPopup_SYS0539",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 214,
+      "label": "아비앙카항공, AV Avianca",
+      "id": "btn_layerPopup_SYS0554",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 236,
+      "label": "에바항공, BR Eva Air",
+      "id": "btn_layerPopup_SYS0543",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 257,
+      "label": "에어차이나, CA Air China",
+      "id": "btn_layerPopup_SYS0536",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 279,
+      "label": "코파항공, CM Copa Airlines",
+      "id": "btn_layerPopup_SYS0552",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 301,
+      "label": "에티오피아항공, ET Ethiopian Airlines",
+      "id": "btn_layerPopup_SYS0551",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 323,
+      "label": "루프트한자, LH Lufthansa",
+      "id": "btn_layerPopup_SYS0560",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 345,
+      "label": "LOT 폴란드항공, LO LOT Polish Airlines",
+      "id": "btn_layerPopup_SYS0549",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 367,
+      "label": "스위스항공, LX Swiss Airlines",
+      "id": "btn_layerPopup_SYS0559",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 389,
+      "label": "이집트에어, MS Egypt Air",
+      "id": "btn_layerPopup_SYS0545",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 411,
+      "label": "전일본공수, NH All Nippon Airways",
+      "id": "btn_layerPopup_SYS0550",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 433,
+      "label": "에어뉴질랜드, NZ Air New Zealand",
+      "id": "btn_layerPopup_SYS0546",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 455,
+      "label": "오스트리아항공, OS Austrian Airlines",
+      "id": "btn_layerPopup_SYS0553",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 477,
+      "label": "크로아티아항공, OU Croatia Airlines",
+      "id": "btn_layerPopup_SYS0538",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 499,
+      "label": "사우스아프리카항공, SA South African Airways",
+      "id": "btn_layerPopup_SYS0541",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 521,
+      "label": "브뤼셀항공, SN Brussels Airlines",
+      "id": "btn_layerPopup_SYS0555",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 543,
+      "label": "싱가포르항공, SQ Singapore Airlines",
+      "id": "btn_layerPopup_SYS0540",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 565,
+      "label": "타이항공, TG Thai Airways",
+      "id": "btn_layerPopup_SYS0548",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 587,
+      "label": "터키항공, TK Turkish Airlines",
+      "id": "btn_layerPopup_SYS0544",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 609,
+      "label": "탑포르투칼, TP Tap Portugal",
+      "id": "btn_layerPopup_SYS0561",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 631,
+      "label": "유나이티드항공, UA United Airlines",
+      "id": "btn_layerPopup_SYS0547",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 653,
+      "label": "심천항공, ZH Shenzhen Airlines",
+      "id": "btn_layerPopup_SYS0542",
+      "status": "partial-popup",
+      "detail": "보존 팝업 틀과 목록의 이름, 영문명, 항공사 코드, 로고 연결. 상세 적립률과 약관 없음."
+    },
+    {
+      "file": "app/components/pages/original/AppOriginalPartnerMileage.vue",
+      "line": 769,
+      "label": "홈페이지 바로가기",
+      "id": "airlineHref",
+      "status": "empty-scaffold-removed",
+      "detail": "항공사 홈페이지 주소가 없으므로 빈 주소 행 제거. 외부 주소를 추측하지 않음."
+    }
+  ],
+  "currentStaticAudit": {
+    "scope": "app/**/*.vue",
+    "files": 89,
+    "controls": 2003,
+    "candidates": 5,
+    "items": [
+      {
+        "file": "app/components/pages/original/AppOriginalA321200.vue",
+        "line": 65,
+        "kind": "empty-handler",
+        "label": "174 석",
+        "attributes": {
+          "title": "선택됨",
+          "style": "height: 33px",
+          "href": "#",
+          "@click.prevent": ""
+        }
+      },
+      {
+        "file": "app/components/pages/original/AppOriginalA350900.vue",
+        "line": 65,
+        "kind": "empty-handler",
+        "label": "311 석",
+        "attributes": {
+          "title": "선택됨",
+          "href": "#",
+          "@click.prevent": ""
+        }
+      },
+      {
+        "file": "app/components/pages/original/AppOriginalA380800.vue",
+        "line": 69,
+        "kind": "empty-handler",
+        "label": "495 석",
+        "attributes": {
+          "title": "선택됨",
+          "style": "height: 33px",
+          "href": "#",
+          "@click.prevent": ""
+        }
+      },
+      {
+        "file": "app/components/pages/original/AppOriginalLounge.vue",
+        "line": 49,
+        "kind": "empty-handler",
+        "label": "국내외 라운지 안내",
+        "attributes": {
+          "title": "선택됨",
+          "style": "height: 63px",
+          "href": "#",
+          "@click.prevent": ""
+        }
+      },
+      {
+        "file": "app/components/pages/original/AppOriginalRoutes.vue",
+        "line": 97,
+        "kind": "empty-handler",
+        "label": "아시아나항공",
+        "attributes": {
+          "title": "선택됨",
+          "style": "height: 46px",
+          "href": "#",
+          "@click.prevent": ""
+        }
+      }
+    ]
+  },
+  "sourceEvidence": {
+    "airline": "reference/archive/2026-12-16/page-dom/65-8f9e8eab6c.json",
+    "cardList": "reference/archive/2026-12-16/page-dom/66-1d6eb8a764.json",
+    "cardContacts": "reference/archive/2026-12-16/page-dom/3-bde9685e55.json",
+    "calendar": "reference/calendar.scss",
+    "notice": "reference/archive/2026-12-16/page-dom/70-88c29812c3.json"
+  },
+  "limitations": [
+    "항공사 및 카드별 상세 본문 전체가 복구된 것은 아닙니다.",
+    "달력 표는 보존 SCSS와 기존 날짜 계산 방식을 사용한 재구성입니다.",
+    "외부 사이트와 문서의 응답은 검증하지 않았습니다.",
+    "96개는 템플릿의 정적 컨트롤 수이며 실제 사용 가능한 기능 수가 아닙니다."
+  ],
+  "implementationCommits": [
+    {
+      "commit": "cdc83fe",
+      "message": "fix: 제휴항공사 24개 팝업에 보존 이름과 코드 및 로고 복원",
+      "files": [
+        "app/components/pages/original/AppOriginalPartnerMileage.vue",
+        "app/data/preserved-airline-partners.json"
+      ]
+    },
+    {
+      "commit": "1b41d45",
+      "message": "fix: 적립 신용카드 팝업과 보존 고객센터 정보 연결",
+      "files": [
+        "app/components/pages/original/AppOriginalEarnPartners.vue",
+        "app/data/preserved-card-partners.json"
+      ]
+    },
+    {
+      "commit": "fa17e02",
+      "message": "fix: 유실물 조회의 보존 달력 스타일과 날짜 선택 동작 복원",
+      "files": [
+        "app/components/pages/original/AppOriginalLostProperty.vue",
+        "app/assets/styles/pages/_lost-property.scss",
+        "app/assets/styles/main.scss"
+      ]
+    },
+    {
+      "commit": "4be715f",
+      "message": "fix: 마일리지 사용몰 공지 더보기를 원본 목록 주소에 연결",
+      "files": ["app/components/pages/original/AppOriginalMileageMall.vue"]
+    }
+  ]
+}
