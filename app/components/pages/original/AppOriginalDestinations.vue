@@ -4,14 +4,14 @@ import { image } from '~/constants/assets'
 import { sourceRoute } from '~/utils/source-route'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
+const archiveDialog = useState<string>('archive-dialog', () => '')
+const region = ref(0)
 function go(target: string) {
   const to = sourceRoute(target)
   navigateTo(to, { external: /^https?:/.test(to) })
 }
 function showNotice() {
-  window.alert(
-    '현재 시스템 점검으로 항공권 예매 서비스가 중단되었습니다. 잠시 후 이용해 주시기 바랍니다.',
-  )
+  archiveDialog.value = '조회 안내'
 }
 </script>
 
@@ -302,7 +302,10 @@ function showNotice() {
         <div class="cabin_list">
           <ul id="_cabinList">
             <li>
-              <a href="#CM202404250002495180">
+              <a
+                href="#CM202404250002495180"
+                @click.prevent="archiveDialog = '다시, 바르셀로나 조회수 14,171'"
+              >
                 <img
                   alt=""
                   :src="
@@ -317,7 +320,10 @@ function showNotice() {
             </li>
 
             <li>
-              <a href="#CM202002280001199238">
+              <a
+                href="#CM202002280001199238"
+                @click.prevent="archiveDialog = '싱가포르의 이국적인 거리들 조회수 7,996'"
+              >
                 <img
                   alt=""
                   :src="
@@ -332,7 +338,12 @@ function showNotice() {
             </li>
 
             <li>
-              <a href="#CM202002270001198990">
+              <a
+                href="#CM202002270001198990"
+                @click.prevent="
+                  archiveDialog = '뉴욕, 거리에서 만나는 예술작품들의 세계 조회수 5,550'
+                "
+              >
                 <img
                   alt=""
                   :src="
@@ -347,7 +358,12 @@ function showNotice() {
             </li>
 
             <li>
-              <a href="#CM202001160001192508">
+              <a
+                href="#CM202001160001192508"
+                @click.prevent="
+                  archiveDialog = '노스쇼어(North shore)로 떠나는 하루, 하와이 조회수 4,118'
+                "
+              >
                 <img
                   alt=""
                   :src="
@@ -362,7 +378,12 @@ function showNotice() {
             </li>
 
             <li>
-              <a href="#CM202001160001192493">
+              <a
+                href="#CM202001160001192493"
+                @click.prevent="
+                  archiveDialog = '친숙한 듯 낯선 그 신비로운 매력 속으로, 이스탄불 조회수 3,378'
+                "
+              >
                 <img
                   alt=""
                   :src="
@@ -377,7 +398,10 @@ function showNotice() {
             </li>
 
             <li>
-              <a href="#CM201912240001163077">
+              <a
+                href="#CM201912240001163077"
+                @click.prevent="archiveDialog = '로마의 골목 식당 조회수 4,154'"
+              >
                 <img
                   alt=""
                   :src="
@@ -392,7 +416,10 @@ function showNotice() {
             </li>
 
             <li>
-              <a href="#CM201912240001163070">
+              <a
+                href="#CM201912240001163070"
+                @click.prevent="archiveDialog = '로맨틱 뉴욕 조회수 3,204'"
+              >
                 <img
                   alt=""
                   :src="
@@ -407,7 +434,10 @@ function showNotice() {
             </li>
 
             <li>
-              <a href="#CM201911180001153320">
+              <a
+                href="#CM201911180001153320"
+                @click.prevent="archiveDialog = '24시간 반짝이는 도시 LA 조회수 3,795'"
+              >
                 <img
                   alt=""
                   :src="
@@ -422,7 +452,10 @@ function showNotice() {
             </li>
 
             <li>
-              <a href="#CM201911180001153314">
+              <a
+                href="#CM201911180001153314"
+                @click.prevent="archiveDialog = '그들이 사랑했던 파리 조회수 3,157'"
+              >
                 <img
                   alt=""
                   :src="
@@ -476,6 +509,7 @@ function showNotice() {
                   <button
                     class="recommend"
                     type="button"
+                    @click.prevent="archiveDialog = '추천 0'"
                   >
                     <span class="hidden">추천</span><span class="recommend_cnt _layer-data">0</span>
                   </button>
@@ -491,7 +525,7 @@ function showNotice() {
                 id="voteScrapLink"
                 class="bg-like recommend"
                 href="#"
-                @click.prevent=""
+                @click.prevent="archiveDialog = '현재 추천수 0'"
               >
                 <span class="hidden">현재 추천수</span
                 ><span
@@ -537,79 +571,92 @@ function showNotice() {
           <div class="flights_list national">
             <div class="list_nation">
               <ul>
-                <li class="active">
+                <li :class="{ active: region === 0 }">
                   <a
                     id="cntnnt"
                     data-cntnnt="KR"
-                    title="선택됨"
                     href="#"
-                    @click.prevent=""
+                    :aria-selected="region === 0"
+                    :title="region === 0 ? '선택됨' : undefined"
+                    @click.prevent="region = 0"
                   >
                     한국
                   </a>
                 </li>
 
-                <li>
+                <li :class="{ active: region === 1 }">
                   <a
                     id="cntnnt"
                     data-cntnnt="NA"
                     href="#"
-                    @click.prevent=""
+                    :aria-selected="region === 1"
+                    :title="region === 1 ? '선택됨' : undefined"
+                    @click.prevent="region = 1"
                   >
                     동북아시아
                   </a>
                 </li>
 
-                <li>
+                <li :class="{ active: region === 2 }">
                   <a
                     id="cntnnt"
                     data-cntnnt="EA"
                     href="#"
-                    @click.prevent=""
+                    :aria-selected="region === 2"
+                    :title="region === 2 ? '선택됨' : undefined"
+                    @click.prevent="region = 2"
                   >
                     동남아시아
                   </a>
                 </li>
 
-                <li>
+                <li :class="{ active: region === 3 }">
                   <a
                     id="cntnnt"
                     data-cntnnt="US"
                     href="#"
-                    @click.prevent=""
+                    :aria-selected="region === 3"
+                    :title="region === 3 ? '선택됨' : undefined"
+                    @click.prevent="region = 3"
                   >
                     미주
                   </a>
                 </li>
 
-                <li>
+                <li :class="{ active: region === 4 }">
                   <a
                     id="cntnnt"
                     data-cntnnt="EU"
                     href="#"
-                    @click.prevent=""
+                    :aria-selected="region === 4"
+                    :title="region === 4 ? '선택됨' : undefined"
+                    @click.prevent="region = 4"
                   >
                     유럽
                   </a>
                 </li>
 
-                <li>
+                <li :class="{ active: region === 5 }">
                   <a
                     id="cntnnt"
                     data-cntnnt="AU"
                     href="#"
-                    @click.prevent=""
+                    :aria-selected="region === 5"
+                    :title="region === 5 ? '선택됨' : undefined"
+                    @click.prevent="region = 5"
                   >
                     대양주
                   </a>
                 </li>
 
-                <li>
+                <li :class="{ active: region === 6 }">
                   <a
                     id="cntnnt"
                     data-cntnnt="RU"
                     href="#"
-                    @click.prevent=""
+                    :aria-selected="region === 6"
+                    :title="region === 6 ? '선택됨' : undefined"
+                    @click.prevent="region = 6"
                   >
                     몽골/중앙아시아
                   </a>
@@ -617,15 +664,19 @@ function showNotice() {
               </ul>
             </div>
 
-            <div class="list_airport">
+            <div
+              class="list_airport"
+              :style="{ display: region === 0 ? 'block' : 'none' }"
+            >
               <div class="national_listbox active">
                 <h6>취항지</h6>
                 <ul class="city_list">
                   <li>
                     <a
                       data-travelcd="PUS"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=PUS"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">부산</span>
                       <span class="abbr">PUS</span>
@@ -635,8 +686,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="SEL"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=SEL"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">서울</span>
                       <span class="abbr">SEL</span>
@@ -646,8 +698,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="CJU"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=CJU"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">제주</span>
                       <span class="abbr">CJU</span>
@@ -657,15 +710,19 @@ function showNotice() {
               </div>
             </div>
 
-            <div class="list_airport">
-              <div class="national_listbox">
+            <div
+              class="list_airport"
+              :style="{ display: region === 1 ? 'block' : 'none' }"
+            >
+              <div class="national_listbox active">
                 <h6>취항지</h6>
                 <ul class="city_list">
                   <li>
                     <a
                       data-travelcd="CAN"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=CAN"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">광저우(廣州)</span>
                       <span class="abbr">CAN</span>
@@ -675,8 +732,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="NGO"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=NGO"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">나고야</span>
                       <span class="abbr">NGO</span>
@@ -686,8 +744,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="NKG"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=NKG"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">난징(南京)</span>
                       <span class="abbr">NKG</span>
@@ -697,8 +756,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="DLC"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=DLC"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">다롄(大連)</span>
                       <span class="abbr">DLC</span>
@@ -708,8 +768,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="TYO"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=TYO"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">도쿄</span>
                       <span class="abbr">TYO</span>
@@ -719,8 +780,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="KMI"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=KMI"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">미야자키</span>
                       <span class="abbr">KMI</span>
@@ -730,8 +792,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="PEK"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=PEK"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">베이징(北京)</span>
                       <span class="abbr">PEK</span>
@@ -741,8 +804,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="CTS"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=CTS"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">삿포로(치토세)</span>
                       <span class="abbr">CTS</span>
@@ -752,8 +816,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="SHA"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=SHA"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">상하이(上海)</span>
                       <span class="abbr">SHA</span>
@@ -763,8 +828,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="SHE"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=SHE"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">선양(瀋陽)</span>
                       <span class="abbr">SHE</span>
@@ -774,8 +840,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="SDJ"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=SDJ"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">센다이</span>
                       <span class="abbr">SDJ</span>
@@ -785,8 +852,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="XIY"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=XIY"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">시안(西安)</span>
                       <span class="abbr">XIY</span>
@@ -796,8 +864,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="YNJ"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=YNJ"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">옌지(延吉)</span>
                       <span class="abbr">YNJ</span>
@@ -807,8 +876,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="YNT"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=YNT"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">옌타이(煙臺)</span>
                       <span class="abbr">YNT</span>
@@ -818,8 +888,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="OSA"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=OSA"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">오사카</span>
                       <span class="abbr">OSA</span>
@@ -829,8 +900,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="OKA"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=OKA"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">오키나와</span>
                       <span class="abbr">OKA</span>
@@ -840,8 +912,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="WEH"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=WEH"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">웨이하이(威海)</span>
                       <span class="abbr">WEH</span>
@@ -851,8 +924,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="CGQ"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=CGQ"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">창춘(長春)</span>
                       <span class="abbr">CGQ</span>
@@ -862,8 +936,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="TFU"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=TFU"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">청두(成都)/톈푸</span>
                       <span class="abbr">TFU</span>
@@ -873,8 +948,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="TAO"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=TAO"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">칭다오(靑島)</span>
                       <span class="abbr">TAO</span>
@@ -884,8 +960,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="TPE"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=TPE"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">타이베이</span>
                       <span class="abbr">TPE</span>
@@ -895,8 +972,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="TSN"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=TSN"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">톈진(天津)</span>
                       <span class="abbr">TSN</span>
@@ -906,8 +984,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="HRB"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=HRB"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">하얼빈(哈爾濱)</span>
                       <span class="abbr">HRB</span>
@@ -917,8 +996,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="HGH"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=HGH"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">항저우(杭州)</span>
                       <span class="abbr">HGH</span>
@@ -928,8 +1008,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="HKG"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=HKG"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">홍콩</span>
                       <span class="abbr">HKG</span>
@@ -939,8 +1020,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="FUK"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=FUK"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">후쿠오카</span>
                       <span class="abbr">FUK</span>
@@ -950,15 +1032,19 @@ function showNotice() {
               </div>
             </div>
 
-            <div class="list_airport">
-              <div class="national_listbox">
+            <div
+              class="list_airport"
+              :style="{ display: region === 2 ? 'block' : 'none' }"
+            >
+              <div class="national_listbox active">
                 <h6>취항지</h6>
                 <ul class="city_list">
                   <li>
                     <a
                       data-travelcd="DAD"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=DAD"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">다낭</span>
                       <span class="abbr">DAD</span>
@@ -968,8 +1054,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="MNL"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=MNL"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">마닐라</span>
                       <span class="abbr">MNL</span>
@@ -979,8 +1066,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="BKK"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=BKK"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">방콕</span>
                       <span class="abbr">BKK</span>
@@ -990,8 +1078,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="CEB"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=CEB"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">세부</span>
                       <span class="abbr">CEB</span>
@@ -1001,8 +1090,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="SIN"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=SIN"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">싱가포르</span>
                       <span class="abbr">SIN</span>
@@ -1012,8 +1102,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="CGK"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=CGK"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">자카르타</span>
                       <span class="abbr">CGK</span>
@@ -1023,8 +1114,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="CRK"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=CRK"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">클라크필드</span>
                       <span class="abbr">CRK</span>
@@ -1034,8 +1126,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="HKT"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=HKT"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">푸껫</span>
                       <span class="abbr">HKT</span>
@@ -1045,8 +1138,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="KTI"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=KTI"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">프놈펜</span>
                       <span class="abbr">KTI</span>
@@ -1056,8 +1150,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="HAN"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=HAN"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">하노이</span>
                       <span class="abbr">HAN</span>
@@ -1067,8 +1162,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="SGN"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=SGN"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">호찌민</span>
                       <span class="abbr">SGN</span>
@@ -1078,15 +1174,19 @@ function showNotice() {
               </div>
             </div>
 
-            <div class="list_airport">
-              <div class="national_listbox">
+            <div
+              class="list_airport"
+              :style="{ display: region === 3 ? 'block' : 'none' }"
+            >
+              <div class="national_listbox active">
                 <h6>취항지</h6>
                 <ul class="city_list">
                   <li>
                     <a
                       data-travelcd="NYC"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=NYC"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">뉴욕</span>
                       <span class="abbr">NYC</span>
@@ -1096,8 +1196,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="LAX"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=LAX"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">로스앤젤레스</span>
                       <span class="abbr">LAX</span>
@@ -1107,8 +1208,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="SFO"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=SFO"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">샌프란시스코</span>
                       <span class="abbr">SFO</span>
@@ -1118,8 +1220,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="SEA"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=SEA"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">시애틀</span>
                       <span class="abbr">SEA</span>
@@ -1129,15 +1232,19 @@ function showNotice() {
               </div>
             </div>
 
-            <div class="list_airport">
-              <div class="national_listbox">
+            <div
+              class="list_airport"
+              :style="{ display: region === 4 ? 'block' : 'none' }"
+            >
+              <div class="national_listbox active">
                 <h6>취항지</h6>
                 <ul class="city_list">
                   <li>
                     <a
                       data-travelcd="LON"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=LON"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">런던</span>
                       <span class="abbr">LON</span>
@@ -1147,8 +1254,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="ROM"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=ROM"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">로마</span>
                       <span class="abbr">ROM</span>
@@ -1158,8 +1266,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="BCN"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=BCN"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">바르셀로나</span>
                       <span class="abbr">BCN</span>
@@ -1169,8 +1278,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="IST"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=IST"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">이스탄불</span>
                       <span class="abbr">IST</span>
@@ -1180,8 +1290,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="PAR"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=PAR"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">파리</span>
                       <span class="abbr">PAR</span>
@@ -1191,8 +1302,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="FRA"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=FRA"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">프랑크푸르트</span>
                       <span class="abbr">FRA</span>
@@ -1202,15 +1314,19 @@ function showNotice() {
               </div>
             </div>
 
-            <div class="list_airport">
-              <div class="national_listbox">
+            <div
+              class="list_airport"
+              :style="{ display: region === 5 ? 'block' : 'none' }"
+            >
+              <div class="national_listbox active">
                 <h6>취항지</h6>
                 <ul class="city_list">
                   <li>
                     <a
                       data-travelcd="SYD"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=SYD"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">시드니</span>
                       <span class="abbr">SYD</span>
@@ -1220,15 +1336,19 @@ function showNotice() {
               </div>
             </div>
 
-            <div class="list_airport">
-              <div class="national_listbox">
+            <div
+              class="list_airport"
+              :style="{ display: region === 6 ? 'block' : 'none' }"
+            >
+              <div class="national_listbox active">
                 <h6>취항지</h6>
                 <ul class="city_list">
                   <li>
                     <a
                       data-travelcd="ALA"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=ALA"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">알마티</span>
                       <span class="abbr">ALA</span>
@@ -1238,8 +1358,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="UBN"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=UBN"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">울란바타르</span>
                       <span class="abbr">UBN</span>
@@ -1249,8 +1370,9 @@ function showNotice() {
                   <li>
                     <a
                       data-travelcd="TAS"
-                      href="#"
-                      @click.prevent=""
+                      href="https://flyasiana.com/C/KR/KO/booking/travel/sub?travelCd=TAS"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <span class="cname">타슈켄트</span>
                       <span class="abbr">TAS</span>
