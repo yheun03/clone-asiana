@@ -4,6 +4,7 @@ import { image } from '~/constants/assets'
 import { sourceRoute } from '~/utils/source-route'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
+const archiveDialog = useState<string>('archive-dialog', () => '')
 const route = useRoute()
 const activeTab = computed(() => Math.max(0, Math.min(2, Number(route.query.tab) || 0)))
 function go(target: string) {
@@ -147,7 +148,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0562"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '에게안항공, A3 Aegean Airlines'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -169,7 +170,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0537"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '에어캐나다, AC Air Canada'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -191,7 +192,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0539"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '에어인디아, AI Air India'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -213,7 +214,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0554"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '아비앙카항공, AV Avianca'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -235,7 +236,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0543"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '에바항공, BR Eva Air'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -256,7 +257,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0536"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '에어차이나, CA Air China'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -278,7 +279,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0552"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '코파항공, CM Copa Airlines'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -300,7 +301,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0551"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '에티오피아항공, ET Ethiopian Airlines'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -322,7 +323,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0560"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '루프트한자, LH Lufthansa'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -344,7 +345,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0549"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = 'LOT 폴란드항공, LO LOT Polish Airlines'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -366,7 +367,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0559"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '스위스항공, LX Swiss Airlines'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -388,7 +389,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0545"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '이집트에어, MS Egypt Air'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -410,7 +411,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0550"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '전일본공수, NH All Nippon Airways'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -432,7 +433,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0546"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '에어뉴질랜드, NZ Air New Zealand'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -454,7 +455,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0553"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '오스트리아항공, OS Austrian Airlines'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -476,7 +477,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0538"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '크로아티아항공, OU Croatia Airlines'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -498,7 +499,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0541"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '사우스아프리카항공, SA South African Airways'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -520,7 +521,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0555"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '브뤼셀항공, SN Brussels Airlines'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -542,7 +543,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0540"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '싱가포르항공, SQ Singapore Airlines'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -564,7 +565,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0548"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '타이항공, TG Thai Airways'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -586,7 +587,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0544"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '터키항공, TK Turkish Airlines'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -608,7 +609,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0561"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '탑포르투칼, TP Tap Portugal'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -630,7 +631,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0547"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '유나이티드항공, UA United Airlines'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -652,7 +653,7 @@ function go(target: string) {
                   <a
                     id="btn_layerPopup_SYS0542"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '심천항공, ZH Shenzhen Airlines'"
                   >
                     <div class="alliance_logo">
                       <img
@@ -771,7 +772,7 @@ function go(target: string) {
                     title="새창열림"
                     class="link_popup"
                     href="#"
-                    @click.prevent=""
+                    @click.prevent="archiveDialog = '홈페이지 바로가기'"
                   >
                     홈페이지 바로가기
                   </a>
