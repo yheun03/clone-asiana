@@ -4,7 +4,12 @@ import { image } from '~/constants/assets'
 import { sourceRoute } from '~/utils/source-route'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
-const selected = ref<Record<string, number>>({ 'tab-0': 0 })
+const selected = ref<Record<string, number>>({
+  'seat-step-0': 0,
+  'seat-step-1': 0,
+  'seat-step-2': 0,
+  'tab-0': 0,
+})
 function go(target: string) {
   const to = sourceRoute(target)
   navigateTo(to, { external: /^https?:/.test(to) })
@@ -189,17 +194,21 @@ function go(target: string) {
               <ol class="step_slide_menu_new">
                 <li>
                   <a
-                    class="on"
-                    title="선택됨"
                     href="#"
-                    @click.prevent=""
+                    :class="{ on: selected['seat-step-0'] === 0 }"
+                    :aria-selected="selected['seat-step-0'] === 0"
+                    :title="selected['seat-step-0'] === 0 ? '선택됨' : undefined"
+                    @click.prevent="selected['seat-step-0'] = 0"
                     ><span>01</span></a
                   >
                 </li>
                 <li>
                   <a
                     href="#"
-                    @click.prevent=""
+                    :class="{ on: selected['seat-step-0'] === 1 }"
+                    :aria-selected="selected['seat-step-0'] === 1"
+                    :title="selected['seat-step-0'] === 1 ? '선택됨' : undefined"
+                    @click.prevent="selected['seat-step-0'] = 1"
                     ><span>02</span></a
                   >
                 </li>
@@ -207,13 +216,16 @@ function go(target: string) {
               <a
                 class="btn_arr before"
                 href="#"
-                @click.prevent=""
+                @click.prevent="selected['seat-step-0'] = (selected['seat-step-0']! + 1) % 2"
                 ><span class="hidden">이전으로</span></a
               >
               <div class="step_slide_content_new">
                 <div class="left">
                   <div class="left_inner">
-                    <div class="step_slide_cont">
+                    <div
+                      v-show="selected['seat-step-0'] === 0"
+                      class="step_slide_cont"
+                    >
                       <img
                         class="img_100"
                         alt=""
@@ -224,7 +236,10 @@ function go(target: string) {
                         "
                       />
                     </div>
-                    <div class="step_slide_cont blind">
+                    <div
+                      v-show="selected['seat-step-0'] === 1"
+                      class="step_slide_cont"
+                    >
                       <img
                         class="img_100"
                         alt=""
@@ -241,7 +256,7 @@ function go(target: string) {
               <a
                 class="btn_arr next"
                 href="#"
-                @click.prevent=""
+                @click.prevent="selected['seat-step-0'] = (selected['seat-step-0']! + 1) % 2"
                 ><span class="hidden">다음으로</span></a
               >
             </div>
@@ -283,17 +298,21 @@ function go(target: string) {
               <ol class="step_slide_menu_new">
                 <li>
                   <a
-                    class="on"
-                    title="선택됨"
                     href="#"
-                    @click.prevent=""
+                    :class="{ on: selected['seat-step-1'] === 0 }"
+                    :aria-selected="selected['seat-step-1'] === 0"
+                    :title="selected['seat-step-1'] === 0 ? '선택됨' : undefined"
+                    @click.prevent="selected['seat-step-1'] = 0"
                     ><span>01</span></a
                   >
                 </li>
                 <li>
                   <a
                     href="#"
-                    @click.prevent=""
+                    :class="{ on: selected['seat-step-1'] === 1 }"
+                    :aria-selected="selected['seat-step-1'] === 1"
+                    :title="selected['seat-step-1'] === 1 ? '선택됨' : undefined"
+                    @click.prevent="selected['seat-step-1'] = 1"
                     ><span>02</span></a
                   >
                 </li>
@@ -301,13 +320,16 @@ function go(target: string) {
               <a
                 class="btn_arr before"
                 href="#"
-                @click.prevent=""
+                @click.prevent="selected['seat-step-1'] = (selected['seat-step-1']! + 1) % 2"
                 ><span class="hidden">이전으로</span></a
               >
               <div class="step_slide_content_new">
                 <div class="left">
                   <div class="left_inner">
-                    <div class="step_slide_cont">
+                    <div
+                      v-show="selected['seat-step-1'] === 0"
+                      class="step_slide_cont"
+                    >
                       <img
                         class="img_100"
                         alt=""
@@ -318,7 +340,10 @@ function go(target: string) {
                         "
                       />
                     </div>
-                    <div class="step_slide_cont blind">
+                    <div
+                      v-show="selected['seat-step-1'] === 1"
+                      class="step_slide_cont"
+                    >
                       <img
                         class="img_100"
                         alt=""
@@ -335,7 +360,7 @@ function go(target: string) {
               <a
                 class="btn_arr next"
                 href="#"
-                @click.prevent=""
+                @click.prevent="selected['seat-step-1'] = (selected['seat-step-1']! + 1) % 2"
                 ><span class="hidden">다음으로</span></a
               >
             </div>
@@ -371,24 +396,31 @@ function go(target: string) {
               <ol class="step_slide_menu_new">
                 <li>
                   <a
-                    class="on"
-                    title="선택됨"
                     href="#"
-                    @click.prevent=""
+                    :class="{ on: selected['seat-step-2'] === 0 }"
+                    :aria-selected="selected['seat-step-2'] === 0"
+                    :title="selected['seat-step-2'] === 0 ? '선택됨' : undefined"
+                    @click.prevent="selected['seat-step-2'] = 0"
                     ><span>01</span></a
                   >
                 </li>
                 <li>
                   <a
                     href="#"
-                    @click.prevent=""
+                    :class="{ on: selected['seat-step-2'] === 1 }"
+                    :aria-selected="selected['seat-step-2'] === 1"
+                    :title="selected['seat-step-2'] === 1 ? '선택됨' : undefined"
+                    @click.prevent="selected['seat-step-2'] = 1"
                     ><span>02</span></a
                   >
                 </li>
                 <li>
                   <a
                     href="#"
-                    @click.prevent=""
+                    :class="{ on: selected['seat-step-2'] === 2 }"
+                    :aria-selected="selected['seat-step-2'] === 2"
+                    :title="selected['seat-step-2'] === 2 ? '선택됨' : undefined"
+                    @click.prevent="selected['seat-step-2'] = 2"
                     ><span>03</span></a
                   >
                 </li>
@@ -396,13 +428,16 @@ function go(target: string) {
               <a
                 class="btn_arr before"
                 href="#"
-                @click.prevent=""
+                @click.prevent="selected['seat-step-2'] = (selected['seat-step-2']! + 2) % 3"
                 ><span class="hidden">이전으로</span></a
               >
               <div class="step_slide_content_new">
                 <div class="left">
                   <div class="left_inner">
-                    <div class="step_slide_cont">
+                    <div
+                      v-show="selected['seat-step-2'] === 0"
+                      class="step_slide_cont"
+                    >
                       <img
                         class="img_100"
                         alt=""
@@ -413,7 +448,10 @@ function go(target: string) {
                         "
                       />
                     </div>
-                    <div class="step_slide_cont blind">
+                    <div
+                      v-show="selected['seat-step-2'] === 1"
+                      class="step_slide_cont"
+                    >
                       <img
                         class="img_100"
                         alt=""
@@ -424,7 +462,10 @@ function go(target: string) {
                         "
                       />
                     </div>
-                    <div class="step_slide_cont blind">
+                    <div
+                      v-show="selected['seat-step-2'] === 2"
+                      class="step_slide_cont"
+                    >
                       <img
                         class="img_100"
                         alt=""
@@ -441,7 +482,7 @@ function go(target: string) {
               <a
                 class="btn_arr next"
                 href="#"
-                @click.prevent=""
+                @click.prevent="selected['seat-step-2'] = (selected['seat-step-2']! + 1) % 3"
                 ><span class="hidden">다음으로</span></a
               >
             </div>
