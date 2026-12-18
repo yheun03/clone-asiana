@@ -3,6 +3,18 @@ import type { GuidePage } from '~/types/guide'
 import { sourceRoute } from '~/utils/source-route'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
+const route = useRoute()
+const airport = ref({
+  code: typeof route.query.airportCd === 'string' ? route.query.airportCd : 'ICN',
+  name:
+    typeof route.query.airportCd === 'string' && route.query.airportCd !== 'ICN'
+      ? route.query.airportCd
+      : '인천 공항',
+})
+function chooseAirport(value: { code: string; name: string }) {
+  airport.value = value
+  popup.value = ''
+}
 function go(target: string) {
   const to = sourceRoute(target)
   navigateTo(to, { external: /^https?:/.test(to) })
@@ -28,6 +40,7 @@ function showNotice() {
     ></form>
     <h3>라운지 이용</h3>
     <div
+      v-if="airport.code === 'ICN'"
       class="tab_wrap3"
       data-tabtype="link"
     >
@@ -91,10 +104,10 @@ function showNotice() {
                   <li>
                     전세계 스타얼라이언스 라운지를 확인하시기 바랍니다. &nbsp;<a
                       title="새창"
-                      url="http://www.staralliance.com"
                       class="link_popup"
-                      href="#"
-                      @click.prevent=""
+                      href="http://www.staralliance.com/en/web/staralliance/lounge-finder"
+                      target="_blank"
+                      rel="noopener noreferrer"
                       >스타얼라이언스 라운지</a
                     >
                   </li>
@@ -127,7 +140,7 @@ function showNotice() {
                   id="airportNm1"
                   class="placeholder"
                 >
-                  공항 선택
+                  {{ airport.name }}
                 </span>
               </button>
 
@@ -135,6 +148,7 @@ function showNotice() {
                 id="search"
                 class="btn_M red"
                 type="button"
+                @click="popup = 'allAirport'"
               >
                 조회
               </button>
@@ -147,7 +161,7 @@ function showNotice() {
               <span
                 id="airportNm2"
                 class="col_red"
-                >인천 공항</span
+                >{{ airport.name }}</span
               >
               라운지에 대한 조회 결과입니다.
             </p>
@@ -286,5 +300,22 @@ function showNotice() {
         </div>
       </div>
     </div>
+    <p
+      v-if="airport.code !== 'ICN'"
+      class="original-guide__unavailable"
+    >
+      선택하신 공항의 상세 본문은 보존되지 않았습니다.<button
+        class="btn_M white mar_le15"
+        @click="popup = 'allAirport'"
+      >
+        공항 다시 선택
+      </button>
+    </p>
+    <AppOriginalAirportDialog
+      :open="popup === 'allAirport'"
+      :selected-code="airport.code"
+      @close="popup = ''"
+      @select="chooseAirport"
+    />
   </AppOriginalGuide>
 </template>
