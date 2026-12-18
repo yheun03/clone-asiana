@@ -4,6 +4,20 @@ import { image } from '~/constants/assets'
 import { sourceRoute } from '~/utils/source-route'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
+const archiveDialog = useState<string>('archive-dialog', () => '')
+const route = useRoute()
+const airport = ref({
+  code: typeof route.query.airportCd === 'string' ? route.query.airportCd : 'ICN',
+  name:
+    typeof route.query.airportCd === 'string' && route.query.airportCd !== 'ICN'
+      ? route.query.airportCd
+      : '인천 공항',
+})
+function chooseAirport(value: { code: string; name: string }) {
+  airport.value = value
+  popup.value = ''
+}
+const selected = ref<Record<string, number>>({ 'controls-0': 0 })
 function go(target: string) {
   const to = sourceRoute(target)
   navigateTo(to, { external: /^https?:/.test(to) })
@@ -46,13 +60,14 @@ function showNotice() {
           id="airportNm1"
           class="placeholder"
         >
-          공항 선택
+          {{ airport.name }}
         </span>
       </button>
       <button
         id="search"
         class="btn_M red"
         type="button"
+        @click="popup = 'allAirport'"
       >
         조회
       </button>
@@ -64,47 +79,60 @@ function showNotice() {
       <span
         id="airportNm2"
         class="col_red"
-        >인천 공항</span
-      >의 조회 결과입니다.
+        >{{ airport.name }}</span>의 조회 결과입니다.
     </p>
-    <div class="tab_wrap3">
+    <div
+      v-if="airport.code === 'ICN'"
+      class="tab_wrap3"
+    >
       <ul class="tab_head t4">
-        <li class="on">
+        <li :class="{ on: selected['controls-0'] === 0 }">
           <a
-            title="선택됨"
             style="height: 63px"
             href="#"
-            @click.prevent=""
+            :aria-selected="selected['controls-0'] === 0"
+            :title="selected['controls-0'] === 0 ? '선택됨' : undefined"
+            @click.prevent="selected['controls-0'] = 0"
             ><span>공항정보</span></a
           >
         </li>
-        <li>
+        <li :class="{ on: selected['controls-0'] === 1 }">
           <a
             style="height: 63px"
             href="#"
-            @click.prevent=""
+            :aria-selected="selected['controls-0'] === 1"
+            :title="selected['controls-0'] === 1 ? '선택됨' : undefined"
+            @click.prevent="selected['controls-0'] = 1"
             ><span>체크인</span></a
           >
         </li>
-        <li>
+        <li :class="{ on: selected['controls-0'] === 2 }">
           <a
             style="height: 63px"
             href="#"
-            @click.prevent=""
+            :aria-selected="selected['controls-0'] === 2"
+            :title="selected['controls-0'] === 2 ? '선택됨' : undefined"
+            @click.prevent="selected['controls-0'] = 2"
             ><span>라운지</span></a
           >
         </li>
-        <li>
+        <li :class="{ on: selected['controls-0'] === 3 }">
           <a
             style="height: 63px"
             href="#"
-            @click.prevent=""
+            :aria-selected="selected['controls-0'] === 3"
+            :title="selected['controls-0'] === 3 ? '선택됨' : undefined"
+            @click.prevent="selected['controls-0'] = 3"
             ><span>환승절차</span></a
           >
         </li>
       </ul>
       <div class="tab_content pad_to15">
-        <div class="tab_cont on">
+        <div
+          v-show="selected['controls-0'] === 0"
+          class="tab_cont"
+          :class="{ on: selected['controls-0'] === 0 }"
+        >
           <div class="inner">
             <h4 class="hidden">공항정보</h4>
             <div class="line_row_wrap bor_no">
@@ -132,7 +160,7 @@ function showNotice() {
                         id="btn_Map"
                         class="link_popup"
                         href="#"
-                        @click.prevent="popup = 'Map'"
+                        @click.prevent="archiveDialog = '지도 보기'"
                         >지도 보기</a
                       >
                     </li>
@@ -162,7 +190,11 @@ function showNotice() {
           </div>
         </div>
 
-        <div class="tab_cont">
+        <div
+          v-show="selected['controls-0'] === 1"
+          class="tab_cont"
+          :class="{ on: selected['controls-0'] === 1 }"
+        >
           <div class="inner">
             <h4 class="hidden">체크인</h4>
             <div class="line_row_wrap bor_no">
@@ -272,11 +304,11 @@ function showNotice() {
                   <ul class="list_type2 no_bullet">
                     <li>
                       <a
-                        url="http://www.iatatravelcentre.com/passport-visa-health-travel-document-requirements.htm"
                         class="btn_arrow"
                         title="새창열림"
-                        href="#"
-                        @click.prevent=""
+                        href="http://www.iatatravelcentre.com/passport-visa-health-travel-document-requirements.htm"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         >비자정보 안내</a
                       >
                     </li>
@@ -303,7 +335,11 @@ function showNotice() {
           </div>
         </div>
 
-        <div class="tab_cont">
+        <div
+          v-show="selected['controls-0'] === 2"
+          class="tab_cont"
+          :class="{ on: selected['controls-0'] === 2 }"
+        >
           <div class="inner">
             <h4 class="hidden">라운지</h4>
             <div class="line_row_wrap bor_no">
@@ -379,7 +415,11 @@ function showNotice() {
           </div>
         </div>
 
-        <div class="tab_cont">
+        <div
+          v-show="selected['controls-0'] === 3"
+          class="tab_cont"
+          :class="{ on: selected['controls-0'] === 3 }"
+        >
           <div class="inner">
             <h4 class="hidden">환승절차</h4>
             <div class="line_row_wrap bor_no">
@@ -524,5 +564,17 @@ function showNotice() {
         </div>
       </div>
     </div>
+    <p
+      v-if="airport.code !== 'ICN'"
+      class="original-guide__unavailable"
+    >
+      선택하신 공항의 상세 본문은 보존되지 않았습니다.
+    </p>
+    <AppOriginalAirportDialog
+      :open="popup === 'allAirport'"
+      :selected-code="airport.code"
+      @close="popup = ''"
+      @select="chooseAirport"
+    />
   </AppOriginalGuide>
 </template>
