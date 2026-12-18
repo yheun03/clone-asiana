@@ -296,11 +296,11 @@ const popup = ref('')
                 <td>국민카드</td>
                 <td>
                   <a
-                    href="#"
-                    url="http://www.kbcard.com"
-                    target="_blank"
                     title="새창으로 이동"
                     class="link_popup"
+                    href="http://www.kbcard.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     http://www.kbcard.com
                   </a>
@@ -312,11 +312,11 @@ const popup = ref('')
                 <td>씨티카드</td>
                 <td>
                   <a
-                    href="#"
-                    url="http://www.citibank.co.kr"
-                    target="_blank"
                     title="새창으로 이동"
                     class="link_popup"
+                    href="http://www.citibank.co.kr/"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     http://www.citibank.co.kr
                   </a>
@@ -328,11 +328,11 @@ const popup = ref('')
                 <td>비씨카드</td>
                 <td>
                   <a
-                    href="#"
-                    url="http://www.bccard.com"
-                    target="_blank"
                     title="새창으로 이동"
                     class="link_popup"
+                    href="http://www.bccard.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     http://www.bccard.com
                   </a>
@@ -344,11 +344,11 @@ const popup = ref('')
                 <td>삼성카드</td>
                 <td>
                   <a
-                    href="#"
-                    url="http://www.samsungcard.com"
-                    target="_blank"
                     title="새창으로 이동"
                     class="link_popup"
+                    href="http://www.samsungcard.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     http://www.samsungcard.com
                   </a>
@@ -360,11 +360,11 @@ const popup = ref('')
                 <td>롯데카드</td>
                 <td>
                   <a
-                    href="#"
-                    url="http://www.lottecard.co.kr"
-                    target="_blank"
                     title="새창으로 이동"
                     class="link_popup"
+                    href="http://www.lottecard.co.kr/"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     http://www.lottecard.co.kr
                   </a>
@@ -376,11 +376,11 @@ const popup = ref('')
                 <td>NH농협카드</td>
                 <td>
                   <a
-                    href="#"
-                    url="http://card.nonghyup.com"
-                    target="_blank"
                     title="새창으로 이동"
                     class="link_popup"
+                    href="http://card.nonghyup.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     http://card.nonghyup.com
                   </a>
@@ -392,11 +392,11 @@ const popup = ref('')
                 <td>하나카드</td>
                 <td>
                   <a
-                    href="#"
-                    url="http://www.hanaskcard.com"
-                    target="_blank"
                     title="새창으로 이동"
                     class="link_popup"
+                    href="http://www.hanaskcard.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     http://www.hanaskcard.com
                   </a>
@@ -408,11 +408,11 @@ const popup = ref('')
                 <td>현대카드</td>
                 <td>
                   <a
-                    href="#"
-                    url="http://www.hyundaicard.com"
-                    target="_blank"
                     title="새창으로 이동"
                     class="link_popup"
+                    href="http://www.hyundaicard.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     http://www.hyundaicard.com
                   </a>
@@ -424,11 +424,11 @@ const popup = ref('')
                 <td>신한카드</td>
                 <td>
                   <a
-                    href="#"
-                    url="http://www.shinhancard.com"
-                    target="_blank"
                     title="새창으로 이동"
                     class="link_popup"
+                    href="http://www.shinhancard.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     http://www.shinhancard.com
                   </a>
