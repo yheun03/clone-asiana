@@ -4,6 +4,7 @@ import { image } from '~/constants/assets'
 import { sourceRoute } from '~/utils/source-route'
 defineProps<{ page: GuidePage }>()
 const popup = ref('')
+const tooltip = ref(-1)
 const route = useRoute()
 const activeTab = computed(() => Math.max(0, Math.min(1, Number(route.query.tab) || 0)))
 const selected = ref<Record<string, number>>({
@@ -255,12 +256,14 @@ function go(target: string) {
                           <a
                             class="btn_info"
                             href="#"
-                            @click.prevent=""
+                            :aria-expanded="tooltip === 0"
+                            @click.prevent="tooltip = tooltip === 0 ? -1 : 0"
                             >도움말</a
                           >
                           <div
                             class="layer_tooltip type2"
                             style="width: 280px"
+                            :style="{ display: tooltip === 0 ? 'block' : 'none' }"
                           >
                             <div class="inner">
                               <p class="fsz_18">
@@ -271,7 +274,7 @@ function go(target: string) {
                             <a
                               class="tooltip_close"
                               href="#"
-                              @click.prevent=""
+                              @click.prevent="tooltip = -1"
                             >
                               <span class="hidden">닫기</span>
                             </a>
@@ -282,12 +285,14 @@ function go(target: string) {
                           <a
                             class="btn_info"
                             href="#"
-                            @click.prevent=""
+                            :aria-expanded="tooltip === 1"
+                            @click.prevent="tooltip = tooltip === 1 ? -1 : 1"
                             >도움말</a
                           >
                           <div
                             class="layer_tooltip type2"
                             style="min-width: 190px"
+                            :style="{ display: tooltip === 1 ? 'block' : 'none' }"
                           >
                             <div class="inner">
                               <p class="fsz_18">
@@ -298,7 +303,7 @@ function go(target: string) {
                             <a
                               class="tooltip_close"
                               href="#"
-                              @click.prevent=""
+                              @click.prevent="tooltip = -1"
                             >
                               <span class="hidden">닫기</span>
                             </a>
