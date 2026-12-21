@@ -1,5 +1,5 @@
 # GitHub Pages project path: install this policy at the host root to control crawlers.
 User-agent: *
-Allow: /asiana/
+Allow: /clone-asiana/
 
-Sitemap: https://yheun03.github.io/asiana/sitemap.xml
+Sitemap: https://yheun03.github.io/clone-asiana/sitemap.xml

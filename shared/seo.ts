@@ -1,7 +1,7 @@
 import navigation from '../app/data/navigation.json' with { type: 'json' }
 import originals from '../app/data/original-pages.json' with { type: 'json' }
 
-export const siteUrl = 'https://yheun03.github.io/asiana/'
+export const siteUrl = 'https://yheun03.github.io/clone-asiana/'
 export const siteName = '아시아나항공 홈페이지 아카이브'
 export const siteDescription =
   '아시아나항공 한국어 홈페이지의 디자인과 항공권 예약, 공항 안내, 기내 서비스 화면을 보존한 비공식 아카이브입니다. 실제 예약, 결제와 발권은 제공하지 않습니다.'

@@ -4,7 +4,7 @@ import ghPages from 'gh-pages'
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url))
 const repository = 'yheun03/asiana'
-const baseURL = '/asiana/'
+const baseURL = '/clone-asiana/'
 const buildOnly = process.argv.includes('--build-only')
 const pagesEndpoint = `repos/${repository}/pages`
 
@@ -85,7 +85,7 @@ async function deploy() {
       )
     }
   }
-  console.log('배포 업로드 완료: https://yheun03.github.io/asiana/')
+  console.log('배포 업로드 완료: https://yheun03.github.io/clone-asiana/')
   console.log('GitHub Pages의 빌드가 끝나면 변경 내용이 공개됩니다.')
 }
 

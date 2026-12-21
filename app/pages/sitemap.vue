@@ -36,7 +36,7 @@ const sections = [...new Set(navigation.map((item) => item.section))]
             >원본 아시아나항공 웹사이트</a
           >와
           <a
-            href="https://github.com/yheun03/asiana"
+            href="https://github.com/yheun03/clone-asiana"
             target="_blank"
             rel="noopener noreferrer"
             >프로젝트 저장소</a

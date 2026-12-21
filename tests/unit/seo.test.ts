@@ -4,7 +4,7 @@ import { createSitemap, escapeXml, getSeoPage, getSitemapPages, siteUrl } from '
 describe('검색용 URL과 색인 정책', () => {
   it('홈과 GitHub Pages 기본 경로를 중복 없이 정규화한다', () => {
     expect(getSeoPage('/').canonical).toBe(siteUrl)
-    expect(getSeoPage('/asiana/guide/airport/').canonical).toBe(`${siteUrl}guide/airport/`)
+    expect(getSeoPage('/clone-asiana/guide/airport/').canonical).toBe(`${siteUrl}guide/airport/`)
   })
 
   it('같은 정적 HTML을 사용하는 탭과 추적 매개변수는 기본 페이지로 통합한다', () => {
