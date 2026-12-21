@@ -12,7 +12,7 @@ const publicFile = (name: string) => fileURLToPath(new URL(`../public/${name}`, 
 writeFileSync(publicFile('sitemap.xml'), createSitemap())
 writeFileSync(
   publicFile('robots.txt'),
-  `# GitHub Pages project path: install this policy at the host root to control crawlers.\nUser-agent: *\nAllow: /cloneAsiana/\n\nSitemap: ${siteUrl}sitemap.xml\n`,
+  `# GitHub Pages project path: install this policy at the host root to control crawlers.\nUser-agent: *\nAllow: /asiana/\n\nSitemap: ${siteUrl}sitemap.xml\n`,
 )
 writeFileSync(
   publicFile('llms.txt'),

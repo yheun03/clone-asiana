@@ -13,10 +13,10 @@
 
 공개 주소:
 
-- [홈](https://yheun03.github.io/cloneAsiana/)
-- [XML sitemap](https://yheun03.github.io/cloneAsiana/sitemap.xml)
-- [사람이 읽는 사이트 맵](https://yheun03.github.io/cloneAsiana/sitemap/)
-- [텍스트 안내](https://yheun03.github.io/cloneAsiana/llms.txt)
+- [홈](https://yheun03.github.io/asiana/)
+- [XML sitemap](https://yheun03.github.io/asiana/sitemap.xml)
+- [사람이 읽는 사이트 맵](https://yheun03.github.io/asiana/sitemap/)
+- [텍스트 안내](https://yheun03.github.io/asiana/llms.txt)
 
 ## 빌드와 자동 생성
 
@@ -28,9 +28,9 @@
 
 코드 변경과 배포만으로 검색 결과의 노출 시점이나 순위를 정할 수 없습니다. 검색엔진 계정의 소유권 인증과 sitemap 제출은 별도 단계이며, 이 작업에서 제출 완료로 처리하지 않습니다.
 
-1. [Google Search Console](https://search.google.com/search-console/)에서 URL 접두어 속성 `https://yheun03.github.io/cloneAsiana/`를 등록합니다.
+1. [Google Search Console](https://search.google.com/search-console/)에서 URL 접두어 속성 `https://yheun03.github.io/asiana/`를 등록합니다.
 2. HTML 태그 인증을 선택하고 발급된 메타 태그의 `content` 값을 `NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION` 환경변수에 지정한 뒤 `npm run deploy`로 배포합니다. 이미 다른 방식으로 인증했다면 생략합니다.
-3. 소유권 확인 후 Sitemaps 메뉴에 `https://yheun03.github.io/cloneAsiana/sitemap.xml`을 제출합니다. URL 검사에서 홈의 색인 생성도 요청할 수 있습니다.
+3. 소유권 확인 후 Sitemaps 메뉴에 `https://yheun03.github.io/asiana/sitemap.xml`을 제출합니다. URL 검사에서 홈의 색인 생성도 요청할 수 있습니다.
 4. [Bing Webmaster Tools](https://www.bing.com/webmasters/)에서도 같은 sitemap을 제출합니다. 메타 태그를 사용하는 경우 `NUXT_PUBLIC_BING_SITE_VERIFICATION` 값을 지정합니다.
 5. [네이버 서치어드바이저](https://searchadvisor.naver.com/) 인증 태그는 `NUXT_PUBLIC_NAVER_SITE_VERIFICATION` 값으로 지정할 수 있습니다. 실제 사이트 등록 가능 범위는 등록 화면에서 확인합니다.
 
@@ -38,12 +38,12 @@
 
 ## GitHub Pages의 robots.txt 위치
 
-프로젝트가 `/cloneAsiana/` 아래에 있으므로 이 저장소가 제공하는 `/cloneAsiana/robots.txt`는 도메인 전체에 적용되는 robots.txt가 아닙니다. 크롤러가 읽는 위치는 `https://yheun03.github.io/robots.txt`입니다.
+프로젝트가 `/asiana/` 아래에 있으므로 이 저장소가 제공하는 `/asiana/robots.txt`는 도메인 전체에 적용되는 robots.txt가 아닙니다. 크롤러가 읽는 위치는 `https://yheun03.github.io/robots.txt`입니다.
 
 이 작업은 다른 저장소나 도메인 루트의 정책을 변경하지 않습니다. 루트 robots.txt를 관리한다면 기존 규칙을 유지한 채 다음 줄을 추가할 수 있습니다.
 
 ```text
-Sitemap: https://yheun03.github.io/cloneAsiana/sitemap.xml
+Sitemap: https://yheun03.github.io/asiana/sitemap.xml
 ```
 
 루트 파일을 변경하지 않더라도 Search Console과 Bing Webmaster Tools에 sitemap을 직접 제출할 수 있습니다. 개별 페이지의 색인 정책은 HTML robots 메타로 제공합니다.
@@ -60,7 +60,7 @@ Sitemap: https://yheun03.github.io/cloneAsiana/sitemap.xml
 - GitHub Pages 정적 생성 통과
 - 색인 대상 HTML 65개에서 canonical, robots, 설명, OG와 JSON-LD를 검사
 - 로그인, 예매, 결제, 마이페이지와 스케줄 데모의 `noindex` 검사
-- 실제 `/cloneAsiana/` 경로의 정적 브라우저에서 사이트 맵과 공항 안내 이동 및 메타 정보 확인
+- 실제 `/asiana/` 경로의 정적 브라우저에서 사이트 맵과 공항 안내 이동 및 메타 정보 확인
 
 ## 배포 확인
 
